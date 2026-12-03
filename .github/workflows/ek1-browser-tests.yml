@@ -51,12 +51,12 @@ jobs:
         run: node .github/tests/ek1-composition-browser.mjs
       - name: Package exactly the tested source
         run: git archive --format=zip --prefix=EK-1-v1.0.1/ --output=EK-1-v1.0.1-offline.zip HEAD
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: EK-1-v1.0.1-offline
           path: EK-1-v1.0.1-offline.zip
           retention-days: 30
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: EK-1-browser-screenshots
