@@ -74,7 +74,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: EK-1-v1.0.1-offline
       - name: Publish exact tested package
