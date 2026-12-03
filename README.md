@@ -4,9 +4,9 @@
 
 No downloads needed to play online. No installation, accounts, or music theory required. Just pick a voice and make some noise! 🎶
 
-[**▶ Play on McRetro.net**](https://mcretro.net/homepages/ek-1/) | [**📦 Download v1.0.1**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.0.1)
+▶ [**Play on McRetro.net**](https://mcretro.net/homepages/ek-1/) | 📦 [**Download v1.0.1**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.0.1)
 
-## ✨ What's inside?
+## ✨ What's Inside?
 
 | | |
 | --- | --- |
@@ -19,7 +19,7 @@ No downloads needed to play online. No installation, accounts, or music theory r
 | 💾 **Save your music** | Editable projects, MIDI, WAV, and MP3 |
 | 🌙 **Make it yours** | Light and dark modes, effects, and remembered layout |
 
-## 🚀 Play offline
+## 🚀 Play Offline
 
 1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.0.1/EK-1-v1.0.1-offline.zip).
 2. Extract the whole ZIP.
@@ -29,17 +29,17 @@ Keep all the supporting files together. Your computer keyboard works too: **B** 
 
 🎧 Main volume starts at 50%. Keep your device or headphone volume low when getting started.
 
-## 🎻 More sounds, please!
+## 🎻 More Sounds, Please!
 
 Try [**FluidR3 GM**](https://www.pianobooster.org/download.html), a free SoundFont by Frank Wen (MIT licence, approximately 148 MB). Download it separately and select **OPEN SOUNDFONT** in EK-1.
 
 Your SoundFont stays on your device. No sound banks are bundled or automatically downloaded.
 
-## 🎶 Make a song!
+## 🎶 Make a Song!
 
 Pick Pop, Rock, Disco, Ska, Reggae, or Electronic in Song Builder, then generate an arrangement. Change the chords, edit the melody, adjust the mix, and export your masterpiece. No need to start with an empty score!
 
-## 📚 The useful bits
+## 📚 The Useful Bits
 
 - [Quick-start guide](START-HERE.txt) - get playing
 - [Complete user guide](USER-GUIDE.md) - controls, formats, and technical limitations
@@ -47,7 +47,7 @@ Pick Pop, Rock, Disco, Ska, Reggae, or Electronic in Song Builder, then generate
 - [Changelog](CHANGELOG.md) - what's new
 - [Report an issue](https://github.com/NixMcRetro/EK-1/issues) - something not quite right?
 
-## ❤️ Open source
+## ❤️ Open Source
 
 Made by Nix McRetro and contributors. Inspired by classic home keyboards, with no affiliation to Casio or Yamaha.
 
