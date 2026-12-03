@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Verify distributed files and licensing
@@ -51,12 +51,12 @@ jobs:
         run: node .github/tests/ek1-composition-browser.mjs
       - name: Package exactly the tested source
         run: git archive --format=zip --prefix=EK-1-v1.0.1/ --output=EK-1-v1.0.1-offline.zip HEAD
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: EK-1-v1.0.1-offline
           path: EK-1-v1.0.1-offline.zip
           retention-days: 30
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: EK-1-browser-screenshots
@@ -73,8 +73,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
         with:
           name: EK-1-v1.0.1-offline
       - name: Publish exact tested package
