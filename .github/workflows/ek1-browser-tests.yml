@@ -5,15 +5,23 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_version:
+        description: 'Exact version to publish from main (leave blank for verification only)'
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
   group: ek1-check-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_version == '' }}
 jobs:
   offline:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      version: ${{ steps.package.outputs.version }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
@@ -50,13 +58,31 @@ jobs:
       - name: Composition, project and audio export
         run: node .github/tests/ek1-composition-browser.mjs
       - name: Package exactly the tested source
-        run: git archive --format=zip --prefix=EK-1-v1.0.1/ --output=EK-1-v1.0.1-offline.zip HEAD
-      - uses: actions/upload-artifact@v6
+        id: package
+        env:
+          REQUESTED_VERSION: ${{ inputs.publish_version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ -n "$REQUESTED_VERSION" ]]; then
+            test "$GITHUB_REF" = refs/heads/main
+            test "$REQUESTED_VERSION" = "$version"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          zip="EK-1-v$version-offline.zip"
+          git archive --format=zip --prefix="EK-1-v$version/" --output="$zip" HEAD
+          sha256sum "$zip" > "$zip.sha256"
+      - uses: actions/upload-artifact@v7
         with:
-          name: EK-1-v1.0.1-offline
-          path: EK-1-v1.0.1-offline.zip
+          name: EK-1-offline
+          path: |
+            EK-1-v${{ steps.package.outputs.version }}-offline.zip
+            EK-1-v${{ steps.package.outputs.version }}-offline.zip.sha256
+          if-no-files-found: error
           retention-days: 30
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: EK-1-browser-screenshots
@@ -64,24 +90,55 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # Publish only the explicitly authorised first stable release, from a
-  # successful main-branch run. No publish permissions on PR test jobs.
-  release-v1:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'EK-1 v1.0.1')
+  # Exercise the release download on every test run without write permissions.
+  verify-package:
     needs: offline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: EK-1-offline
+      - name: Verify downloaded tested package
+        env:
+          VERSION: ${{ needs.offline.outputs.version }}
+        run: |
+          sha256sum -c "EK-1-v$VERSION-offline.zip.sha256"
+          unzip -t "EK-1-v$VERSION-offline.zip"
+
+  # No implicit releases from commit messages or normal CI.
+  publish-release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_version != ''
+    needs: [offline, verify-package]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
-          name: EK-1-v1.0.1-offline
+          name: EK-1-offline
       - name: Publish exact tested package
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.offline.outputs.version }}
+          REQUESTED_VERSION: ${{ inputs.publish_version }}
+        shell: bash
         run: |
-          test "$(node -p "require('./package.json').version")" = "1.0.1"
-          test -f EK-1-v1.0.1-offline.zip
-          sha256sum EK-1-v1.0.1-offline.zip > EK-1-v1.0.1-offline.zip.sha256
-          gh release create v1.0.1 EK-1-v1.0.1-offline.zip EK-1-v1.0.1-offline.zip.sha256 --target "$GITHUB_SHA" --title "EK-1 v1.0.1" --notes-file RELEASE-NOTES.md
+          set -euo pipefail
+          test "$VERSION" = "$REQUESTED_VERSION"
+          test "$VERSION" = "$(node -p "require('./package.json').version")"
+          tag="v$VERSION"
+          zip="EK-1-$tag-offline.zip"
+          sha256sum -c "$zip.sha256"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it." >&2
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          else
+            status=$?
+            test "$status" = 2
+          fi
+          grep -Fxq "# EK-1 $tag" RELEASE-NOTES.md
+          gh release create "$tag" "$zip" "$zip.sha256" --target "$GITHUB_SHA" --title "EK-1 $tag" --notes-file RELEASE-NOTES.md
