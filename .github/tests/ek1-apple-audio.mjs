@@ -13,6 +13,8 @@ for (const [name,type] of Object.entries({chromium,webkit})) {
     await page.addInitScript(()=>{
       const Audio=window.AudioContext||window.webkitAudioContext;
       const resume=Audio.prototype.resume;
+      const analyser=Audio.prototype.createAnalyser;
+      Audio.prototype.createAnalyser=function(...args){window.__audioContext=this;return analyser.apply(this,args);};
       window.__rejectOnce=true;
       Audio.prototype.resume=function(...args){
         window.__audioContext=this;
