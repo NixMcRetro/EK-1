@@ -1,11 +1,3 @@
-# EK-1 v1.0.1
+# EK-1 v1.0.2
 
-- SoundFont output trim restored to unity.
-- Improved demo and auto-accompaniment balance.
-- Independent BACKING VOLUME, starting at 80%.
-- Automatic bar-aligned demo looping without an intentional restart gap, with an option to play once.
-- Reduce FM lead gain to 40% to better balance accompaniment.
-- Sampled accompaniment when a SoundFont is loaded; built-in drums if no percussion bank is present.
-- Master volume remains 50%; existing peak protection is unchanged.
-
-Extract the complete offline ZIP and open index.html. No bundled SoundFonts or new dependencies. GPL-3.0-or-later; third-party notices retained.
+Apple audio compatibility maintenance candidate. Adds explicit touch audio activation and retry after an interrupted or blocked audio context. Classic, FM, and SoundFont engines retain their existing synthesis and offline architecture. No changes to the frozen v1.0.1 release. Physical iPhone and iPad validation remains necessary; no claim of universal iOS compatibility.

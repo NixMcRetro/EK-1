@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Electronic Keyboard (Model EK-1) v1.0.1. Original, offline-capable Web Audio instrument. */
+/* Electronic Keyboard (Model EK-1) v1.0.2. Original, offline-capable Web Audio instrument. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const VERSION = '1.0.1';
+  const VERSION = '1.0.2';
   const FIRST = 48, LAST = 96, STEPS_PER_BAR = 16;
   const SHARPS = new Set([1, 3, 6, 8, 10]);
   const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -182,11 +182,22 @@
     const index=demoIndex(tr),song=SONGS[index];
     show(String(index+1).padStart(2,'0')+' '+song.title.toUpperCase(),'DEMO - '+(tr.sampleBank?'SF':'CLASSIC')+' - BAR '+bar+'/'+song.bars+(melodyOff?' - MELODY OFF':'')+(tr.repeatCount?' - LOOP '+(tr.repeatCount+1):''));
   }
+  function reflectAudioRecovery() {
+    $('audioRecovery').hidden = paused || (ctx ? ctx.state === 'running' : !navigator.maxTouchPoints);
+  }
+  function audioStateChanged() {
+    reflectAudioRecovery();
+    if (!paused && ctx.state === 'interrupted') show('AUDIO INTERRUPTED', 'TAP ENABLE AUDIO TO RESUME');
+    if (ctx.state === 'running' && /^AUDIO (BLOCKED|INTERRUPTED)$/.test($('displayMain').textContent)) {
+      show(voiceLabel(), transport ? 'AUDIO RESUMED' : 'READY TO PLAY');
+    }
+  }
   async function audio() {
     if (!ctx) {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) { show('AUDIO NOT SUPPORTED', 'Use a browser with Web Audio'); return false; }
       ctx = new Audio();
+      ctx.addEventListener('statechange', audioStateChanged);
       outputMeter=ctx.createAnalyser();outputMeter.fftSize=2048;outputMeter.connect(ctx.destination);
       outputStage=EK1Levels.create(ctx,outputMeter,volume,effects);
       master=outputStage.input;
@@ -197,10 +208,16 @@
     }
     if (!paused && ctx.state !== 'running') {
       // Firefox can leave resume() pending under autoplay rules. Do not deadlock UI.
-      ctx.resume().catch(() => show('AUDIO BLOCKED', 'ALLOW SOUND IN YOUR BROWSER'));
-      setTimeout(() => {
-        if (ctx && !paused && ctx.state !== 'running') show('AUDIO BLOCKED', 'CLICK A KEY OR ALLOW SOUND');
-      }, 900);
+      const context = ctx;
+      reflectAudioRecovery();
+      const blocked = () => {
+        if (ctx === context && !paused && context.state !== 'running') {
+          reflectAudioRecovery();
+          show(context.state === 'interrupted' ? 'AUDIO INTERRUPTED' : 'AUDIO BLOCKED', 'TAP ENABLE AUDIO TO RESUME');
+        }
+      };
+      context.resume().then(audioStateChanged, blocked);
+      setTimeout(blocked, 900);
     }
     return true;
   }
@@ -209,6 +226,7 @@
     $('displaySub').textContent = sub;
   }
   function reflectButtons() {
+    reflectAudioRecovery();
     $('playDemo').textContent = transport?.type === 'demo' ? 'DEMO ■' : 'DEMO';
     $('playDemo').disabled = bankLoading || recording;
     $('pause').disabled=!transport||recording||bankLoading||pauseBusy;
@@ -937,7 +955,12 @@
         element.setPointerCapture(event.pointerId);
         press(midi, pointerToken);
       });
-      for (const type of ['pointerup','pointercancel','lostpointercapture']) element.addEventListener(type, () => release(pointerToken));
+      element.addEventListener('pointerup', event => {
+        // A touch pointerup may carry activation that pointerdown did not.
+        if (event.pointerType !== 'mouse' && ctx && !paused && ctx.state !== 'running') void audio();
+        release(pointerToken);
+      });
+      for (const type of ['pointercancel','lostpointercapture']) element.addEventListener(type, () => release(pointerToken));
       element.addEventListener('keydown', event => {
         if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) { event.preventDefault(); press(midi, 'focus-' + midi); }
       });
@@ -1097,6 +1120,7 @@
     $('playMidi').addEventListener('click', playMidi);
     $('saveMidi').addEventListener('click', () => { if(importedMidi)downloadMidi(importedMidi.bytes,midiName); });
     $('exportTake').addEventListener('click', exportTakeMidi);
+    $('audioRecovery').addEventListener('click', () => { if (!paused) void audio(); });
     buildKeys(); setupKeyboardShortcuts(); setupKeyboardNavigation(); reflectButtons();
   }
   initialize();
