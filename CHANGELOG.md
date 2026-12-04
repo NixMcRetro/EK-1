@@ -2,6 +2,13 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.0.2] - Apple audio recovery candidate
+
+- Add an explicit Enable Audio gesture for touch devices and blocked or interrupted contexts.
+- Retry audio activation on touch release without changing note pitch, scheduling, or SoundFont processing.
+- Exercise the real Classic, FM, and SoundFont engines in mobile WebKit and Chromium.
+- The published v1.0.1 package remains unchanged until an independently verified release is approved.
+
 ## [1.0.1] - SoundFont and accompaniment balance
 
 - Raise SoundFont engine trim to unity, with the existing shared peak ceiling and 50% master default unchanged.

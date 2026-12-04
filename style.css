@@ -542,3 +542,6 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
 @media(max-width:760px){.appearance-bar select{min-height:36px}}
 
 .backing-setting{flex:1 1 100%;min-height:0;gap:2px;margin-top:2px}.backing-setting input{margin:0}.backing-setting .setting-title{font-size:9px}
+
+/* Explicit user-gesture recovery for mobile audio interruptions. */
+.instrument #audioRecovery { width:100%; min-height:44px; margin-top:6px; }

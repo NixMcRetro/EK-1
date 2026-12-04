@@ -1,6 +1,6 @@
 # 🎹 EK-1 User Guide
 
-**Version 1.0.1 | Free, open-source, offline browser instrument**
+**Version 1.0.2 candidate | Free, open-source, offline browser instrument**
 
 EK-1 brings the feel of a classic home keyboard to your browser. Play a few notes, experiment with instruments, enjoy the built-in demo songs, or make a song of your own. No music theory required.
 
@@ -96,3 +96,7 @@ Third-party software retains its own licences. See [Third-party notices](THIRD-P
 EK-1 is inspired by classic home keyboards and is not affiliated with Casio or Yamaha.
 
 Made by Nix McRetro and contributors.
+
+### Touch Audio Recovery
+
+On touch devices, use ENABLE AUDIO when shown. If Safari interrupts sound after switching apps or locking the screen, return to EK-1 and tap ENABLE AUDIO again. Intentional Pause still uses RESUME. Use the device's output volume and check audio routing if silence persists.

@@ -39,6 +39,8 @@ jobs:
         run: node .github/tests/ek1-preferences.mjs
       - name: Direct-file keyboard regression
         run: node .github/tests/ek1-browser-smoke.mjs
+      - name: Touch audio activation and interruption recovery
+        run: node .github/tests/ek1-apple-audio.mjs
       - name: FM rendering
         run: node .github/tests/ek1-fm-audio.mjs
       - name: Direct-file SoundFont regression

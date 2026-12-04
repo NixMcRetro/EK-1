@@ -1,4 +1,4 @@
-EK-1 v1.0.1 - offline release
+EK-1 v1.0.2 - offline release candidate
 
 1. Extract the entire ZIP (do not open the HTML inside a ZIP preview).
 2. Double-click index.html. Keep the other files and folders beside it.
@@ -31,3 +31,5 @@ Original EK-1 code: GPL-3.0-or-later, without warranty. See LICENSE,
 THIRD-PARTY-NOTICES.txt, licenses/ and vendor/sources/ for licence and source information.
 See GitHub Actions for release verification. Native macOS Safari and
 physical touch hardware are not yet independently tested.
+
+On touch devices tap ENABLE AUDIO before playing if shown. If audio is interrupted, tap ENABLE AUDIO again after returning to the instrument.
