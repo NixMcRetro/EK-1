@@ -11,6 +11,12 @@ for (const [name,type] of Object.entries({chromium,webkit})) {
     const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:name==='webkit'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(()=>{
+      // Linux WebKit's mobile emulation can dispatch touch events without
+      // reporting the physical iPhone's maxTouchPoints. Explicitly model it
+      // when neither native touch capability signal is exposed.
+      if (!navigator.maxTouchPoints && !matchMedia('(any-pointer: coarse)').matches) {
+        Object.defineProperty(navigator,'maxTouchPoints',{configurable:true,value:5});
+      }
       const Audio=window.AudioContext||window.webkitAudioContext;
       const resume=Audio.prototype.resume;
       const analyser=Audio.prototype.createAnalyser;
@@ -25,7 +31,9 @@ for (const [name,type] of Object.entries({chromium,webkit})) {
     await page.goto(pathToFileURL(resolve('index.html')).href);
     await page.waitForFunction(()=>!!window.EK1);
     const unlock=page.locator('#audioRecovery');
+    assert.equal(await unlock.isVisible(),true,name+': touch devices must offer Enable Audio before the first gesture');
     await unlock.tap();
+    await page.waitForFunction(()=>!!window.__audioContext);
     // The first real context may already be running on permissive desktop builds.
     // Explicitly suspend it below to verify deterministic blocked recovery.
     await page.evaluate(async()=>{await window.__audioContext.suspend();window.__rejectOnce=true;});

@@ -183,7 +183,8 @@
     show(String(index+1).padStart(2,'0')+' '+song.title.toUpperCase(),'DEMO - '+(tr.sampleBank?'SF':'CLASSIC')+' - BAR '+bar+'/'+song.bars+(melodyOff?' - MELODY OFF':'')+(tr.repeatCount?' - LOOP '+(tr.repeatCount+1):''));
   }
   function reflectAudioRecovery() {
-    $('audioRecovery').hidden = paused || (ctx ? ctx.state === 'running' : !navigator.maxTouchPoints);
+    const touch = navigator.maxTouchPoints > 0 || window.matchMedia('(any-pointer: coarse)').matches;
+    $('audioRecovery').hidden = paused || (ctx ? ctx.state === 'running' : !touch);
   }
   function audioStateChanged() {
     reflectAudioRecovery();
@@ -219,6 +220,7 @@
       context.resume().then(audioStateChanged, blocked);
       setTimeout(blocked, 900);
     }
+    reflectAudioRecovery();
     return true;
   }
   function show(main, sub) {
