@@ -127,6 +127,8 @@ h1 {
   display: block; font: 700 10px/1.4 "Courier New", Courier, monospace;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* MIDI details need room for elapsed time, channels, loop and tempo on small displays. */
+#displaySub.midi-details { white-space: normal; overflow-wrap: anywhere; }
 .printed-banks { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
 .printed-bank { min-width: 0; }
 .printed-bank h2 {
