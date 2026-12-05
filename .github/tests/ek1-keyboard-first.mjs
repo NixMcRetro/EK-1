@@ -34,10 +34,20 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
    assert.match(await page.locator('#bankStatus').innerText(),/Custom-SoundFont/);assert.match(await page.locator('#midiStatus').innerText(),/Imported-MIDI/);
    await page.locator('#playMidi').click();await page.waitForFunction(()=>EK1.state.transport==='midi'&&document.activeElement===document.querySelector('.keyboard-scroll'));
    assert.equal(await page.locator('#playMidi').innerText(),'STOP MIDI');
+   // A transport flag alone is not evidence of audible playback. Require actual
+   // score advancement and analyser output before capturing the playing state.
+   const recovery=page.locator('#audioRecovery');
+   if(await recovery.isVisible())await recovery.click();
+   await page.waitForFunction(()=>EK1.state.midiPosition>.15&&EK1.outputRms()>.0001,null,{timeout:15000});
+   await recovery.waitFor({state:'hidden'});
+   await page.waitForFunction(()=>document.querySelector('#displayMain').textContent.startsWith('Imported-MIDI'));
+   const before=await page.evaluate(()=>EK1.state.audioTime);
+   await page.waitForFunction(t=>EK1.state.audioTime>t+.05,before);
+   await page.locator('.keyboard-scroll').focus();
    await page.keyboard.down('q');await page.waitForFunction(()=>document.querySelector('[data-midi="65"]').classList.contains('pressed'));await page.keyboard.up('q');
    assert.equal(await page.evaluate(()=>EK1.state.engine),'soundfont');assert.equal(await page.evaluate(()=>EK1.state.transport),'midi');
    await screenshot('playing');
-   await page.locator('#pause').click();await page.waitForFunction(()=>EK1.state.paused);await screenshot('paused');
+   await page.locator('#pause').click();await page.waitForFunction(()=>EK1.state.paused&&document.querySelector('#displaySub').textContent.startsWith('PAUSED'));await screenshot('paused');
    await page.locator('#playMidi').click();assert.equal(await page.evaluate(()=>EK1.state.transport),'stopped');
    await page.locator('[data-panel="midi-options"] > summary').click();
    assert(await page.locator('#midiOverride').isVisible());assert(await page.locator('#midiLegend').isVisible());

@@ -35,6 +35,18 @@ jobs:
           node .github/tests/ek1-musical-arrangement.mjs
       - run: npm install --ignore-scripts
       - run: npx playwright install --with-deps chromium firefox webkit
+      # Headless Firefox needs an audio sink to advance the real-time clock.
+      # Use an isolated, ephemeral sink on the existing Linux runner.
+      - name: Provide headless audio output
+        run: |
+          if ! command -v pulseaudio >/dev/null || ! command -v pactl >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y pulseaudio pulseaudio-utils
+          fi
+          pulseaudio --check || pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=ek1_ci
+          pactl set-default-sink ek1_ci
+          pactl info
       - name: Appearance and remembered layout
         run: node .github/tests/ek1-preferences.mjs
       - name: Keyboard-first layout and imported files
