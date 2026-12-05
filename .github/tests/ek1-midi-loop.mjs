@@ -17,6 +17,8 @@ try{
  const bytes=EK1MIDI.encodeTake([{midi:60,t:0,length:.45,tone:0},{midi:64,t:.45,length:.45,tone:10}]);
  await page.locator('#midiFile').setInputFiles({name:'loop.mid',mimeType:'audio/midi',buffer:Buffer.from(bytes)});
  await page.waitForFunction(()=>EK1.state.midiNotes===2);
+ assert.equal(await page.locator('#displayMain').textContent(),'loop');
+ assert.match(await page.locator('#displaySub').textContent(),/MIDI READY/);
  for(const sampled of [false,true]){
   if(sampled){await page.locator('#bankFile').setInputFiles({name:'fixture.sf2',mimeType:'application/octet-stream',buffer:testSoundFont()});await page.waitForFunction(()=>EK1.state.soundfont&&!EK1.state.bankLoading);}
   await page.locator('#midiLoop').check();await page.locator('#midiReturn').check();
@@ -25,6 +27,7 @@ try{
   await page.waitForFunction(()=>EK1.state.transport==='midi'&&document.activeElement===document.querySelector('.keyboard-scroll'));
   assert(await page.evaluate(()=>{const r=document.querySelector('#keys').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}),'keyboard visible');
   await page.waitForFunction(()=>EK1.state.midiRepeats>=1);
+  await page.waitForFunction(()=>document.querySelector('#displayMain').textContent==='loop'&&/MIDI 0:\d{2}\//.test(document.querySelector('#displaySub').textContent));
   assert.equal(await page.evaluate(()=>EK1.state.midiOverride),'all');
   await page.locator('#pause').click();await page.waitForFunction(()=>EK1.state.paused);
   const before=await page.evaluate(()=>EK1.state.midiRepeats);await page.waitForTimeout(1400);
