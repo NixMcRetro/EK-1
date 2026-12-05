@@ -12,6 +12,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);assert.equal(await page.locator('details[open]').count(),5);
   assert.equal(await page.locator('#themePreference').inputValue(),'system');
+  assert.equal(await page.locator('.nameplate #themePreference').count(),1);
+  assert.equal(await page.locator('.demo-group .select-wrap > span').count(),0);
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
   const initial=await page.locator('.key.white').first().evaluate(el=>getComputedStyle(el).backgroundImage);
   await page.emulateMedia({colorScheme:'dark'});
@@ -39,6 +41,9 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   for(const width of [1280,768,390]){
     await page.setViewportSize({width,height:900});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'dark layout overflow '+width);
+    assert(await page.locator('.demo-group').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'demo controls overflow '+width);
+    await page.locator('.nameplate #themePreference').scrollIntoViewIfNeeded();
+    assert(await page.locator('.nameplate #themePreference').isVisible());
   }
   assert.deepEqual(errors,[]);
   const blocked=await browser.newPage({colorScheme:'light'});
