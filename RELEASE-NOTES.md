@@ -1,3 +1,5 @@
 # EK-1 v1.0.2
 
-Apple audio compatibility maintenance candidate. Adds explicit touch audio activation and retry after an interrupted or blocked audio context. Classic, FM, and SoundFont engines retain their existing synthesis and offline architecture. No changes to the frozen v1.0.1 release. Physical iPhone and iPad validation remains necessary; no claim of universal iOS compatibility.
+Development candidate. Adds explicit touch audio activation and recovery from interrupted or blocked audio contexts, a compact appearance selector, and adjustable tempo for original demos and imported MIDI. Tempo changes preserve pitch and relative MIDI tempo changes; original MIDI bytes and Song Builder's separate tempo remain intact. The MIDI LCD includes filename, original score position, channels, loop and effective BPM, including while paused.
+
+Classic, FM and SoundFont engines retain their original synthesis and offline architecture. Playback follows the audio clock, with browser timer and buffering limits; live sample-accurate synchronisation is not provided. Physical iPhone and iPad validation remains necessary. Published v1.0.1 is unchanged until this candidate is independently verified.
