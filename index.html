@@ -24,7 +24,6 @@
 </head>
 <body>
 <main class="workbench">
-  <div class="appearance-bar"><label for="themePreference">Appearance</label><select id="themePreference" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
   <section class="instrument" aria-labelledby="instrumentTitle">
     <header class="nameplate">
       <div class="maker">
@@ -35,6 +34,7 @@
         <span class="model-number">MODEL EK-1</span>
         <span class="product-spec">49 KEYS - DIGITAL SOUND</span>
         <span class="version">v1.0.2</span>
+        <label class="appearance-control" for="themePreference"><span>APPEARANCE</span><select id="themePreference" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
       </div>
     </header>
 
@@ -89,7 +89,7 @@
           <section class="control-group demo-group" aria-labelledby="demoHeading">
             <h2 id="demoHeading">DEMONSTRATION</h2>
             <div class="control-row">
-              <label class="select-wrap" for="demoSong"><span>SONG BANK</span><select id="demoSong" aria-label="Choose demo song"></select></label>
+              <label class="select-wrap demo-song-select" for="demoSong"><select id="demoSong" aria-label="Choose demo song"></select></label>
               <button id="prevDemo" type="button" class="arrow-button" aria-label="Previous demo song">◀</button>
               <button id="playDemo" type="button" class="demo-button">DEMO</button>
               <button id="nextDemo" type="button" class="arrow-button" aria-label="Next demo song">▶</button>
