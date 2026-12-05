@@ -563,3 +563,31 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
   .demo-group .control-row button,.demo-group select { min-height: 44px; }
 }
 @media(max-width:360px){.appearance-control { flex-direction: column; align-items: flex-end; gap: 2px; }}
+
+/* Keyboard-first performance surface. All file controls keep their original listeners. */
+.button-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.button-panel .rhythm-group{padding-right:0;border-right:0}
+.button-panel .record-group,.button-panel .media-group{grid-column:auto;border-top:1px solid #626963;padding-top:9px}
+.button-panel .record-group{border-right:1px solid #6b706a;padding-right:9px}
+.media-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.media-cell{min-width:0}
+.media-cell .control-row button{white-space:normal;max-width:100%}
+.media-cell p,.file-status{margin:5px 0 0;color:#d0dbca;font:11px/1.4 Arial,Helvetica,sans-serif;overflow-wrap:anywhere;min-width:0}
+.file-status:empty{margin:0}
+.utility-panel{display:block;margin:10px 4px 0;padding:8px 0 0;border:0;border-top:1px solid #a5aaa0;color:#303933;font:13px/1.5 Arial,Helvetica,sans-serif}
+.utility-panel>summary{font-size:12px;font-weight:800;letter-spacing:.04em;cursor:pointer;padding:6px 0;min-height:32px}
+.utility-panel[open]>summary{margin-bottom:7px}
+.utility-panel>.midi-controls,.utility-panel>.midi-playback-options,.utility-panel>.midi-voice-options,.utility-panel>.midi-note,.utility-panel>.midi-legend{margin:8px 0}
+.utility-panel>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+:root[data-theme="dark"] .utility-panel{color:var(--page-ink);border-color:var(--page-border)}
+:root[data-theme="dark"] .utility-panel a{color:var(--page-accent)}
+@media(max-width:900px) and (min-width:621px){.media-grid{grid-template-columns:1fr}}
+@media(max-width:620px){
+  .button-panel{grid-template-columns:minmax(0,1fr);gap:9px}
+  .button-panel .control-group{border:0;padding:0 0 8px;border-bottom:1px solid #6b706a}
+  .button-panel .media-group{border:0;padding:0}
+  .media-grid{grid-template-columns:1fr;gap:8px}
+  .media-cell .control-row button{flex:1 1 auto}
+  .button-panel .control-row button{min-height:44px}
+  .utility-panel>summary{min-height:44px;display:list-item;align-content:center}
+}

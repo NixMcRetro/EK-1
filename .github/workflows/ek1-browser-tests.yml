@@ -37,6 +37,8 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Appearance and remembered layout
         run: node .github/tests/ek1-preferences.mjs
+      - name: Keyboard-first layout and imported files
+        run: node .github/tests/ek1-keyboard-first.mjs
       - name: Direct-file keyboard regression
         run: node .github/tests/ek1-browser-smoke.mjs
       - name: Touch audio activation and interruption recovery

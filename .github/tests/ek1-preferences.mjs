@@ -10,7 +10,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  try{
   const page=await browser.newPage({viewport:{width:1280,height:900},colorScheme:'light'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(url);assert.equal(await page.locator('details[open]').count(),5);
+  await page.goto(url);assert.equal(await page.locator('.utility-panel[open]').count(),0);
   assert.equal(await page.locator('#themePreference').inputValue(),'system');
   assert.equal(await page.locator('.nameplate #themePreference').count(),1);
   assert.equal(await page.locator('.demo-group .select-wrap > span').count(),0);
@@ -24,6 +24,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   assert.equal(await page.locator('.key.white').first().evaluate(el=>getComputedStyle(el).backgroundImage),initial);
   assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(32, 38, 35)');
+  await page.locator('[data-panel="song-builder"] > summary').click();
+  await page.locator('[data-panel="sound-options"] > summary').click();
   await page.locator('[data-panel="mixer"] > summary').click();
   await page.locator('[data-panel="sound-options"] > summary').click();
   await page.locator('[data-panel="song-builder"] > summary').click();
@@ -49,9 +51,11 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   const blocked=await browser.newPage({colorScheme:'light'});
   await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled');},configurable:true}));
   const failures=[];blocked.on('pageerror',e=>failures.push(e.message));
-  await blocked.goto(url);assert.equal(await blocked.locator('details[open]').count(),5);
+  await blocked.goto(url);assert.equal(await blocked.locator('.utility-panel[open]').count(),0);
   await blocked.locator('#themePreference').selectOption('dark');
   assert.equal(await blocked.locator('html').getAttribute('data-theme'),'dark');
+  await blocked.locator('[data-panel="sound-options"] > summary').click();
+  assert(await blocked.locator('#effect-reverb').isVisible());
   await blocked.locator('[data-panel="sound-options"] > summary').click();
   assert(!(await blocked.locator('#effect-reverb').isVisible()));assert.deepEqual(failures,[]);
   console.log('PASS',name,'themes, panel defaults, local persistence when available and storage fallback');

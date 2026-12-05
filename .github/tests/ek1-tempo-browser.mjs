@@ -21,6 +21,8 @@ for(const [name,type] of Object.entries({chromium,webkit})){
   const page=await browser.newPage({acceptDownloads:true});const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(pathToFileURL(resolve('index.html')).href);
+ await page.locator('[data-panel="sound-options"] > summary').click();
+ await page.locator('[data-panel="midi-options"] > summary').click();
   const state=()=>page.evaluate(()=>EK1.state);
   const setTempo=async bpm=>page.locator('#tempo').evaluate((el,bpm)=>{el.value=String(bpm);el.dispatchEvent(new Event('input',{bubbles:true}));},bpm);
   await page.locator('#demoLoop').uncheck();

@@ -36,6 +36,7 @@ for(const [name,type] of Object.entries({chromium,webkit})){
    }};
   });
   await page.goto(pathToFileURL(resolve('index.html')).href);
+ await page.locator('[data-panel="midi-options"] > summary').click();
   const change=async bpm=>page.locator('#tempo').evaluate((el,bpm)=>{el.value=String(bpm);el.dispatchEvent(new Event('input',{bubbles:true}));},bpm);
   await page.locator('#midiLoop').uncheck();await page.locator('#midiReturn').uncheck();
   // Delay first note so the selected tempo applies before any onset.

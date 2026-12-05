@@ -38,13 +38,14 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       assert.equal(await page.locator('.speaker-grille').count(), 2);
       assert.equal(await page.locator('.display-well').count(), 1);
       assert.equal(await page.locator('.printed-bank').count(), 2);
-      assert.equal(await page.locator('.instrument .control-group').count(), 3);
+      assert.equal(await page.locator('.instrument .control-group').count(), 4);
       assert.equal(await page.locator('#keys .key').count(), 49);
       assert.equal(await page.locator('#sharpLabels .rail-note').count(),20);
       assert.equal(await page.locator('#naturalLabels .rail-note').count(),29);
       assert.equal(await page.locator('#naturalLabels [data-note="60"]').innerText(),'C4');
       assert.equal(await page.locator('#sharpLabels [data-note="61"]').innerText(),'C#4');
-      assert.equal(await page.locator('details[open]').count(),5);
+      assert.equal(await page.locator('.utility-panel[open]').count(),0);
+      for(const id of ['openBank','openMidi','playMidi','exportTake'])assert.equal(await page.locator('.instrument #'+id).count(),1);
       const alignment=await page.evaluate(()=>[48,49,60,61,72,73,96].map(n=>{
         const rail=document.querySelector('[data-note="'+n+'"]').getBoundingClientRect();
         const key=document.querySelector('#keys [data-midi="'+n+'"]').getBoundingClientRect();
@@ -93,6 +94,10 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       assert.match(await page.locator('#displaySub').innerText(),/DEMO/);
       await page.locator('#melodyOff').click();
       assert.equal(await page.locator('#melodyOff').getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('#melodyOff').innerText(),'MELODY OFF');
+      await page.locator('#melodyOff').click();
+      assert.equal(await page.locator('#melodyOff').innerText(),'MELODY ON');
+      assert.equal(await page.locator('#melodyOff').getAttribute('aria-pressed'),'false');
       await page.locator('#nextDemo').click();
       await page.waitForFunction(() => EK1.state.transport === 'demo' && EK1.state.demoIndex === 1);
       await page.locator('#stop').click();
@@ -151,6 +156,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       await page.locator('#stop').click();
       assert.equal(await page.evaluate(()=>EK1.state.transport),'stopped');
       assert.equal(await page.locator('.channel-lit').count(),0);
+      await page.locator('[data-panel="midi-options"] > summary').click();
       const copyDownload=page.waitForEvent('download');
       await page.locator('#saveMidi').click();
       const copy=await copyDownload;

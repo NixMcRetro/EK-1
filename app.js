@@ -242,6 +242,7 @@
     $('record').textContent = recording ? '■ STOP REC' : '● REC';
     $('record').setAttribute('aria-pressed', String(recording));
     $('melodyOff').setAttribute('aria-pressed', String(melodyOff));
+    $('melodyOff').textContent = melodyOff ? 'MELODY OFF' : 'MELODY ON';
     $('accomp').setAttribute('aria-pressed', String(autoChord));
     $('playTake').disabled = take.length === 0 || recording;
     $('clearTake').disabled = take.length === 0 || recording;
@@ -974,8 +975,8 @@
   }
   function exportTakeMidi(){
     if(!take.length||recording)return;
-    try{downloadMidi(EK1MIDI.encodeTake(take),'EK-1-recording.mid');midiMessage('Recording exported as MIDI.');}
-    catch(e){midiMessage('Could not export recording: '+e.message);}
+    try{downloadMidi(EK1MIDI.encodeTake(take),'EK-1-recording.mid');$('takeStatus').textContent='Recording exported as MIDI.';}
+    catch(e){$('takeStatus').textContent='Could not export recording: '+e.message;}
   }
   function voiceLabel(){
     if(engine==='soundfont'&&bank)return bank.selected.name.toUpperCase();
@@ -1053,7 +1054,7 @@
     stopTransport(false);stopHeld();bank.destroy();clearBankFavourites();bank=null;bankFileRef=null;
     if(engine==='soundfont')engine='classic';
     rebuildVoices();updateFM();
-    bankMessage('20 built-in voices. Add a local SoundFont to expand the voice menu.');
+    bankMessage('20 built-in voices');
     show(voiceLabel(),'READY TO PLAY');
   }
   function buildKeys() {

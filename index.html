@@ -93,7 +93,7 @@
               <button id="prevDemo" type="button" class="arrow-button" aria-label="Previous demo song">◀</button>
               <button id="playDemo" type="button" class="demo-button">DEMO</button>
               <button id="nextDemo" type="button" class="arrow-button" aria-label="Next demo song">▶</button>
-              <button id="melodyOff" type="button" aria-pressed="false">MELODY OFF</button>
+              <button id="melodyOff" type="button" aria-pressed="false" aria-label="Mute demo melody" title="Toggle the demo melody only">MELODY ON</button>
             </div>
           </section>
 
@@ -111,11 +111,35 @@
           </section>
 
           <section class="control-group record-group" aria-labelledby="recordHeading">
-            <h2 id="recordHeading">ONE-TOUCH RECORDING</h2>
+            <h2 id="recordHeading">RECORDING</h2>
             <div class="control-row">
               <button id="record" type="button" aria-pressed="false">● REC</button>
               <button id="playTake" type="button" disabled>PLAY BACK</button>
               <button id="clearTake" type="button" disabled>CLEAR</button>
+              <button id="exportTake" type="button" disabled>EXPORT MIDI</button>
+            </div>
+            <p id="takeStatus" class="file-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="control-group media-group" aria-label="SoundFont and MIDI files">
+            <div class="media-grid">
+              <div class="media-cell">
+                <h2 id="bankHeading">SOUND LIBRARY</h2>
+                <div class="control-row">
+                <input id="bankFile" type="file" accept=".sf2,.sf3" hidden>
+                <button id="openBank" type="button">OPEN SOUNDFONT</button>
+                </div>
+                <p id="bankStatus" role="status" aria-live="polite">20 built-in voices</p>
+              </div>
+              <div class="media-cell">
+                <h2 id="midiHeading">MIDI SONGS</h2>
+                <div class="control-row">
+                <input id="midiFile" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
+                <button id="openMidi" type="button">OPEN MIDI</button>
+                <button id="playMidi" type="button" disabled>PLAY MIDI</button>
+                </div>
+                <p id="midiStatus" role="status" aria-live="polite">No MIDI loaded</p>
+              </div>
             </div>
           </section>
         </div>
@@ -137,44 +161,27 @@
     <div class="mobile-key-nav" aria-label="Move along the on-screen keyboard"><button id="keyLeft" type="button">◀ LOWER KEYS</button><span>SWIPE KEYS TO SCROLL</span><button id="keyRight" type="button">HIGHER KEYS ▶</button></div>
   </section>
 
-  <section class="midi-strip soundfont-strip" aria-labelledby="bankHeading">
-    <div class="midi-info"><h2 id="bankHeading">SOUND LIBRARY / SOUNDFONTS</h2><p id="bankStatus" role="status" aria-live="polite">20 built-in voices. Add a local SoundFont to expand the voice menu.</p></div>
-    <div class="midi-controls">
-      <input id="bankFile" type="file" accept=".sf2,.sf3" hidden>
-      <button id="openBank" type="button">OPEN SOUNDFONT</button>
-      <button id="closeBank" type="button" disabled>REMOVE SOUNDFONT</button>
-    </div>
+  <details class="sound-options utility-panel" data-panel="sound-options"><summary>Sound Options</summary>
+    <div class="midi-controls"><button id="closeBank" type="button" disabled>REMOVE SOUNDFONT</button></div>
     <p id="demoSound" class="midi-note" role="status" aria-live="polite">Demo playback: Classic</p>
-    <details class="sound-options" data-panel="sound-options" open><summary>Sound options</summary>
       <div class="sound-options-row"><button id="favouriteVoice" type="button" aria-pressed="false">FAVOURITE CURRENT VOICE</button><label>FAVOURITES <select id="favouriteList" disabled aria-label="Favourite instruments"><option value="">No favourites yet</option></select></label></div>
       <div class="sound-options-row"><label>ROOM REVERB <output id="effect-reverbValue" for="effect-reverb">0%</output><input id="effect-reverb" type="range" min="0" max="100" value="0"></label><label>CHORUS <output id="effect-chorusValue" for="effect-chorus">0%</output><input id="effect-chorus" type="range" min="0" max="100" value="0"></label></div>
       <label class="demo-follow"><input type="checkbox" id="demoFollow" checked> Demo melody follows selected voice</label>
       <label class="demo-follow"><input type="checkbox" id="demoLoop" checked> Loop demonstration song</label>
       <p class="midi-note">Effects apply to playback and audio exports, not MIDI. Favourites and effects are session-only. Replacing a SoundFont clears its favourites.</p>
-    </details>
-    <p class="midi-note">Recommended: <a href="https://www.pianobooster.org/download.html" target="_blank" rel="noopener noreferrer">FluidR3 GM</a> by Frank Wen (external download, 148 MB, MIT). Download the SF2 file separately, extract if necessary, then choose OPEN SOUNDFONT. No banks are included or fetched automatically.</p>
+        <p class="midi-note">Recommended: <a href="https://www.pianobooster.org/download.html" target="_blank" rel="noopener noreferrer">FluidR3 GM</a> by Frank Wen (external download, 148 MB, MIT). Download the SF2 file separately, extract if necessary, then choose OPEN SOUNDFONT. No banks are included or fetched automatically.</p>
+  </details>
 
-  </section>
-
-  <section class="midi-strip" aria-labelledby="midiHeading">
-    <div class="midi-info">
-      <h2 id="midiHeading">MIDI SONGS</h2>
-      <p id="midiStatus" role="status" aria-live="polite">Open a MIDI file to listen or play along.</p>
-    </div>
-    <div class="midi-controls">
-      <input id="midiFile" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
-      <button id="openMidi" type="button">OPEN MIDI</button>
-      <button id="playMidi" type="button" disabled>PLAY MIDI</button>
-      <button id="saveMidi" type="button" disabled>SAVE MIDI COPY</button>
-      <button id="exportTake" type="button" disabled>EXPORT RECORDING</button>
-    </div>
+  <details class="utility-panel midi-strip" data-panel="midi-options">
+    <summary>MIDI Options</summary>
+    <div class="midi-controls"><button id="saveMidi" type="button" disabled>SAVE MIDI COPY</button></div>
     <div class="midi-playback-options"><label><input type="checkbox" id="midiLoop" checked> Loop MIDI</label><label><input type="checkbox" id="midiReturn" checked> Return to keyboard on playback</label></div>
     <div id="midiVoiceOptions" class="midi-voice-options" hidden><label for="midiOverride">MIDI VOICE <select id="midiOverride"><option value="original">Original instruments</option></select></label><p class="midi-note">Choose which melodic channels follow VOICE. Changes apply to the next notes, without restarting playback.</p></div>
     <div id="midiLegend" class="midi-legend" aria-label="MIDI channel colours" hidden></div>
     <p class="midi-note">Key colours identify MIDI channels. Shared pitches show split colours; percussion and out-of-range notes are not lit.</p>
-  </section>
+  </details>
 
-  <details class="song-builder" data-panel="song-builder" open>
+  <details class="song-builder utility-panel" data-panel="song-builder">
     <summary>SONG BUILDER <span>Make your own music</span></summary>
     <p class="compose-intro">Choose a style, generate an arrangement, and edit any chord or melody note. Play it back or save a MIDI file.</p>
     <div class="compose-settings">
@@ -205,10 +212,10 @@
 
 
 
-  <div class="under-keyboard">
+  <details class="under-keyboard utility-panel" data-panel="playing-help"><summary>Playing Help</summary>
     <p class="play-hint"><strong>Just play.</strong> Use the keys above, or your computer keyboard: <kbd>C</kbd> = A3, <kbd>V</kbd> = B3, <kbd>B</kbd> = middle C, <kbd>N</kbd> = D4. The two rows continue from F3 to E5. Use <kbd>,</kbd> and <kbd>.</kbd> to shift the computer keyboard by an octave.</p>
     <p class="small-print">Choose a voice and play, or press DEMO for one of five original songs. AUTO CHORD uses the lowest octave. Recording is temporary until you close or reload the page.</p>
-  </div>
+  </details>
   <footer><p>Electronic Keyboard - Model EK-1 - &copy; 2026 NixMcRetro and contributors.</p><p>Original application: <a href="LICENSE">GPL-3.0-or-later</a>, without warranty. <a href="https://github.com/NixMcRetro/EK-1">Source code</a> - <a href="THIRD-PARTY-NOTICES.txt">Licences and credits</a>.</p><p>MP3 encoding: <a href="https://lame.sourceforge.io/">LAME</a> / <a href="https://github.com/zhuker/lamejs">lamejs 1.2.1</a> (LGPL). Encoder source included in the offline ZIP. Not affiliated with Casio or Yamaha.</p></footer>
 </main>
 </body>
