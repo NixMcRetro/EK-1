@@ -225,7 +225,9 @@
   }
   function show(main, sub) {
     $('displayMain').textContent = main;
+    $('displayMain').title = main;
     $('displaySub').textContent = sub;
+    $('displaySub').title = sub;
   }
   function reflectButtons() {
     reflectAudioRecovery();
@@ -677,6 +679,18 @@
   }
   // File selection never uploads data; the codec processes bytes in this tab.
   function midiMessage(text) { $('midiStatus').textContent = text; }
+  function midiClock(seconds) {
+    const s=Math.max(0,Math.floor(seconds));
+    return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  }
+  function midiDisplay(tr) {
+    if(!tr||tr.type!=='midi'||tr.composing||tr.song!==importedMidi||paused||ctx.state!=='running')return;
+    const title=midiName.replace(/\.midi?$/i,'').trim()||'MIDI PLAYBACK';
+    const elapsed=Math.min(tr.song.duration,Math.max(0,ctx.currentTime-tr.start));
+    const sub='MIDI '+midiClock(elapsed)+'/'+midiClock(tr.song.duration)+' - '+tr.song.channels.length+' CH'+(tr.repeatCount?' - LOOP '+(tr.repeatCount+1):'');
+    // Avoid mutating the live region on every scheduler tick.
+    if($('displayMain').textContent!==title||$('displaySub').textContent!==sub)show(title,sub);
+  }
   async function openMidi(file) {
     if (!file || recording) return;
     const id=++importRequest;
@@ -688,7 +702,7 @@
       importedMidi=parsed; midiName=file.name;renderMidiLegend(parsed);
       const seconds=Math.round(parsed.duration), length=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
       midiMessage(midiName+' | '+parsed.notes.length+' notes | '+parsed.channels.length+' parts | '+length);
-      show('MIDI READY', 'PRESS PLAY MIDI');
+      show(midiName.replace(/\.midi?$/i,'')||'MIDI READY', 'MIDI READY - '+parsed.channels.length+' CH - '+length);
     } catch(e) {
       if(id===importRequest)midiMessage('Could not open MIDI: '+e.message+(importedMidi?' (previous song kept)':''));
     }
@@ -739,7 +753,7 @@
       transport=makeMidiTransport('midi',tr.song,tr.sampleBank,createBus());
       transport.repeatCount=count;
       loop=setInterval(midiTick,25);reflectButtons();
-      show('MIDI PLAYBACK','LOOP '+(count+1)+' - PLAY ALONG');
+      midiDisplay(transport);
       midiTick();return;
     }
     stopTransport(false);show('MIDI FINISHED','PRESS PLAY TO REPEAT');
@@ -755,6 +769,7 @@
     const tr=transport;
     if(paused||!tr||(tr.type!=='midi'&&!tr.sampleBank))return;
     const now=ctx.currentTime;
+    midiDisplay(tr);
     if(tr.sampleBank){
       // Dispatch a single chronological queue. Offs precede ons at a shared
       // tick; no early note-on can overtake a still-pending note-off.
@@ -829,7 +844,7 @@
     stopTransport(false);
     transport=makeMidiTransport('midi',importedMidi,bank,createBus());transport.repeatCount=0;
     loop=setInterval(midiTick,25);reflectButtons();
-    show('MIDI PLAYBACK','PLAY ALONG ON THE KEYS');midiTick();
+    midiDisplay(transport);midiTick();
     if($('midiReturn').checked)returnToKeyboard();
   }
   async function playComposition(bytes){
