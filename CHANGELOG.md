@@ -2,6 +2,12 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.0.3] - Computer Keyboard Layout Candidate
+
+- Restore the original two-row C4-B5 layout with Z as middle C and Q as C5; retain octave shifts and full 49-key touch/mouse access.
+- Move octave shortcuts to [ and ]; keep the on-screen controls and release held computer notes when changing octave.
+- Increase shortcut letter legibility at the key tips and update the guide and mapping regression tests.
+
 ## [1.0.2] - Audio recovery, tempo and layout candidate
 
 - Add an explicit Enable Audio gesture for touch devices and blocked or interrupted contexts.

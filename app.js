@@ -1,16 +1,17 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Electronic Keyboard (Model EK-1) v1.0.2. Original, offline-capable Web Audio instrument. */
+/* Electronic Keyboard (Model EK-1) v1.0.3. Original, offline-capable Web Audio instrument. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const VERSION = '1.0.2';
+  const VERSION = '1.0.3';
   const FIRST = 48, LAST = 96, STEPS_PER_BAR = 16;
   const SHARPS = new Set([1, 3, 6, 8, 10]);
   const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   const CHANNEL_COLORS=['#e6af42','#6db4e4','#e68275','#9dc66e','#b6a0e3','#65c4b8','#e7a1c2','#c6bd76','#e69a51','#a3a9b1','#79a5ee','#dba5ec','#83c997','#dc8caa','#91b9ba','#d1a979'];
   let keyboardOctave=0;
-  const SHORTCUT_BASE=53;
-  const SHORTCUTS=['z','s','x','d','c','f','v','b','h','n','j','m','q','2','w','3','e','4','r','t','6','y','7','u'];
+  const SHORTCUT_BASE=60;
+  // Original piano-style rows: Z and Q start C4 and C5.
+  const SHORTCUTS=['z','s','x','d','c','v','g','b','h','n','j','m','q','2','w','3','e','r','5','t','6','y','7','u'];
   const TONES = [
     { name: 'Grand Piano', wave: 'triangle', harmonics: [1, .22, .08], attack: .006, release: .25, cutoff: 4200 },
     { name: 'Electric Piano', wave: 'sine', harmonics: [1, .45, .12], attack: .006, release: .33, cutoff: 5900 },
@@ -1152,7 +1153,7 @@
     updateKeyboardMapping();
     document.addEventListener('keydown', event => {
       if (event.repeat || event.ctrlKey || event.altKey || event.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName) || event.target.isContentEditable) return;
-      if(event.key===','||event.key==='.'){event.preventDefault();shiftKeyboardOctave(event.key===','?-1:1);return;}
+      if(event.key==='['||event.key===']'){event.preventDefault();shiftKeyboardOctave(event.key==='['?-1:1);return;}
       const index=SHORTCUTS.indexOf(event.key.toLowerCase());if(index<0)return;
       const midi=SHORTCUT_BASE+index+keyboardOctave*12;if(midi<FIRST||midi>LAST)return;
       event.preventDefault();

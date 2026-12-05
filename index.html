@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#343837">
   <meta name="description" content="Electronic Keyboard EK-1. A playable 49-key home keyboard with twenty built-in voices, six rhythms and five original demo songs.">
-  <title>Electronic Keyboard EK-1 v1.0.2</title>
+  <title>Electronic Keyboard EK-1 v1.0.3</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./preferences.js" defer></script>
   <script src="./midi.js" defer></script>
@@ -33,7 +33,7 @@
       <div class="model-meta">
         <span class="model-number">MODEL EK-1</span>
         <span class="product-spec">49 KEYS - DIGITAL SOUND</span>
-        <span class="version">v1.0.2</span>
+        <span class="version">v1.0.3</span>
         <label class="appearance-control" for="themePreference"><span>APPEARANCE</span><select id="themePreference" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
       </div>
     </header>
@@ -157,7 +157,7 @@
       <div class="keys" id="keys" role="group" aria-label="Playable piano keyboard from C3 to C7"></div>
       <div class="key-label-rail" id="naturalLabels" aria-hidden="true"></div>
     </div>
-    <div class="keyboard-lip"><span>EK-1 - 49 KEY</span><div class="octave-controls" aria-label="Computer keyboard octave"><button id="octaveDown" type="button" title="Lower computer keyboard octave (comma)" aria-label="Lower computer keyboard octave">◀ ,</button><span>OCTAVE <output id="octaveValue" aria-live="polite">0</output></span><button id="octaveUp" type="button" title="Raise computer keyboard octave (period)" aria-label="Raise computer keyboard octave">. ▶</button></div><span>POLYPHONIC</span></div>
+    <div class="keyboard-lip"><span>EK-1 - 49 KEY</span><div class="octave-controls" aria-label="Computer keyboard octave"><button id="octaveDown" type="button" title="Lower computer keyboard octave ([)" aria-label="Lower computer keyboard octave" aria-keyshortcuts="[">◀ [</button><span>OCTAVE <output id="octaveValue" aria-live="polite">0</output></span><button id="octaveUp" type="button" title="Raise computer keyboard octave (])" aria-label="Raise computer keyboard octave" aria-keyshortcuts="]">] ▶</button></div><span>POLYPHONIC</span></div>
     <div class="mobile-key-nav" aria-label="Move along the on-screen keyboard"><button id="keyLeft" type="button">◀ LOWER KEYS</button><span>SWIPE KEYS TO SCROLL</span><button id="keyRight" type="button">HIGHER KEYS ▶</button></div>
   </section>
 
@@ -213,7 +213,7 @@
 
 
   <details class="under-keyboard utility-panel" data-panel="playing-help"><summary>Playing Help</summary>
-    <p class="play-hint"><strong>Just play.</strong> Use the keys above, or your computer keyboard: <kbd>C</kbd> = A3, <kbd>V</kbd> = B3, <kbd>B</kbd> = middle C, <kbd>N</kbd> = D4. The two rows continue from F3 to E5. Use <kbd>,</kbd> and <kbd>.</kbd> to shift the computer keyboard by an octave.</p>
+    <p class="play-hint"><strong>Just play.</strong> Use the keys above, or your computer keyboard: <kbd>Z</kbd> = middle C (C4), <kbd>X</kbd> = D4, <kbd>C</kbd> = E4, <kbd>Q</kbd> = C5. The two rows cover C4 to B5, including the black keys. Use <kbd>[</kbd> and <kbd>]</kbd> to shift the computer keyboard down or up an octave.</p>
     <p class="small-print">Choose a voice and play, or press DEMO for one of five original songs. AUTO CHORD uses the lowest octave. Recording is temporary until you close or reload the page.</p>
   </details>
   <footer><p>Electronic Keyboard - Model EK-1 - &copy; 2026 NixMcRetro and contributors.</p><p>Original application: <a href="LICENSE">GPL-3.0-or-later</a>, without warranty. <a href="https://github.com/NixMcRetro/EK-1">Source code</a> - <a href="THIRD-PARTY-NOTICES.txt">Licences and credits</a>.</p><p>MP3 encoding: <a href="https://lame.sourceforge.io/">LAME</a> / <a href="https://github.com/zhuker/lamejs">lamejs 1.2.1</a> (LGPL). Encoder source included in the offline ZIP. Not affiliated with Casio or Yamaha.</p></footer>
