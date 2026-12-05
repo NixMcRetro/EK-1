@@ -57,6 +57,8 @@ jobs:
         run: node .github/tests/ek1-midi-override.mjs
       - name: MIDI looping and keyboard navigation
         run: node .github/tests/ek1-midi-loop.mjs
+      - name: Adjustable demo and MIDI tempo
+        run: node .github/tests/ek1-tempo-browser.mjs
       - name: Composition, project and audio export
         run: node .github/tests/ek1-composition-browser.mjs
       - name: Package exactly the tested source
