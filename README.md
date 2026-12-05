@@ -1,4 +1,4 @@
-# 🎹 Electronic Keyboard (Model EK-1)
+# 🎹 Electronic Keyboard EK-1
 
 **A little bit of 1990s keyboard nostalgia, right in your browser.**
 
