@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 import assert from 'node:assert/strict';
+import {mkdirSync} from 'node:fs';
+mkdirSync('artifacts',{recursive:true});
 import {chromium,webkit} from 'playwright';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
@@ -56,10 +58,19 @@ for(const [name,type] of Object.entries({chromium,webkit})){
    assert.equal(Math.round((await state()).effectiveBpm),90);
    assert.equal(await page.locator('#displayMain').textContent(),'long-tempo-map-fixture');
    assert.match(await page.locator('#displaySub').textContent(),/90 BPM/);
-   await page.locator('#pause').click();await page.waitForFunction(()=>EK1.state.paused&&document.querySelector('#displayMain').textContent==='PAUSED');
+   if(mode==='soundfont')await page.locator('.display').screenshot({path:'artifacts/ek1-tempo-'+name+'-playing.png'});
+   await page.locator('#pause').click();await page.waitForFunction(()=>EK1.state.paused&&document.querySelector('#displaySub').textContent.startsWith('PAUSED - MIDI '));
+   assert.equal(await page.locator('#displayMain').textContent(),'long-tempo-map-fixture');
+   assert.match(await page.locator('#displaySub').textContent(),/90 BPM/);
    const before=await state();await setTempo(60);
    await page.waitForTimeout(250);const frozen=await state();
    assert.equal(frozen.scorePosition,before.scorePosition);assert.equal(frozen.tempoRate,1);assert.equal(frozen.scoreHeld,1);
+   assert.match(await page.locator('#displaySub').textContent(),/60 BPM/);
+   if(mode==='soundfont'){
+     await page.setViewportSize({width:390,height:900});
+     await page.locator('.display').screenshot({path:'artifacts/ek1-tempo-'+name+'-paused-mobile.png'});
+     await page.setViewportSize({width:1280,height:900});
+   }
    await page.locator('#pause').click();await page.waitForFunction(()=>!EK1.state.paused);
    await page.waitForFunction(()=>EK1.state.scorePosition>3.05&&EK1.state.scoreHeld===1);
    await page.waitForFunction(()=>EK1.state.midiRepeats===1);
