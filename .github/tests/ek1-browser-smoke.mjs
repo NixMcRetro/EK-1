@@ -144,12 +144,15 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       await page.locator('#playMidi').click();
       await page.waitForFunction(()=>EK1.state.transport==='midi');
       assert.equal(await page.locator('#midiLegend .channel-swatch').count(),2);
-      // Some headless browser runs have no advancing real-time audio clock.
-      const clock=await page.evaluate(()=>EK1.state.audioTime);await page.waitForTimeout(250);
-      if(await page.evaluate(t=>EK1.state.audioTime>t+.05,clock)){
-        await page.waitForFunction(()=>document.querySelector('[data-midi="60"]').dataset.channels?.split(',').length===2);
-        await page.waitForFunction(()=>document.querySelector('[data-midi="60"]').dataset.channels?.split(',').length===1);
-      }else{assert.notEqual(name,'chromium','Chromium must measure live MIDI lights');console.log('No live audio clock in '+name+'; MIDI legend checked, overlap verified in Chromium');}
+      // Allow the real audio context to resume, including explicit recovery when offered.
+      const recovery=page.locator('#audioRecovery');
+      if(await recovery.isVisible())await recovery.click();
+      const clock=await page.evaluate(()=>EK1.state.audioTime);
+      await page.waitForFunction(t=>EK1.state.audioTime>t+.05,clock,{timeout:15000});
+      await recovery.waitFor({state:'hidden'});
+      await page.waitForFunction(()=>document.querySelector('[data-midi="60"]').dataset.channels?.split(',').length===2);
+      await page.waitForFunction(()=>document.querySelector('[data-midi="60"]').dataset.channels?.split(',').length===1);
+      await page.locator('.keyboard-scroll').focus();
       await page.keyboard.down('q');
       await page.waitForFunction(()=>document.querySelector('[data-midi="65"]').classList.contains('pressed'));
       await page.keyboard.up('q');
