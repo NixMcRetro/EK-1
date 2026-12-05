@@ -51,6 +51,8 @@ Open a standard MIDI file, press PLAY MIDI, and watch its notes light up on the 
 - Pause and resume without restarting the song.
 - Keep the original instruments, or make all melodic channels or a specific channel follow VOICE. Drums remain unchanged.
 - Save a copy of the original MIDI without altering its bytes.
+- During a demonstration or imported MIDI playback, TEMPO starts at the original BPM. Moving it changes the playback rate, not pitch. Relative tempo changes in MIDI are preserved; the displayed BPM follows the current part of the score. Adjust while paused if desired. Stopping restores the separate rhythm tempo. Song Builder retains its own tempo setting.
+- The LCD retains the filename, original score elapsed/total time, channel count, current loop, and effective BPM, including when paused. Long filenames are abbreviated visually, with the full text available in the title tooltip.
 
 ## ✏️ Song Builder
 
@@ -83,7 +85,7 @@ Choose System, Light, or Dark from the Appearance selector. All five expandable 
 
 - Direct-file operation is tested with Chromium, Firefox, and WebKit on Linux through [GitHub Actions](https://github.com/NixMcRetro/EK-1/actions). Native macOS Safari and physical touch hardware have not been independently tested.
 - MIDI import supports formats 0 and 1, up to 8 MiB and 30 minutes, including tempo changes, sustain, volume, pan, expression, and program/bank selection. Full GM/GS/XG controllers, pitch bend, hardware MIDI, DX7 SysEx, and arbitrary MIDI editing are not implemented.
-- Repeated MIDI playback has a short release/restart gap, rather than guaranteed gapless looping. Percussion and out-of-range notes are not highlighted.
+- Repeated imported MIDI follows the score-time loop boundary, with song-channel controllers reset. Browser timer and audio-buffer latency still apply; this is not a sample-accurate clock, particularly in background tabs. Percussion and out-of-range notes are not highlighted.
 - The bundled SpessaSynth local bridge uses ScriptProcessorNode with a 2,048-frame buffer for direct-file compatibility. This may increase CPU load and latency.
 - The application is static HTML, CSS, and JavaScript. It can also be hosted unchanged; retain the relative paths, vendor sources, and licences. No runtime CDN, analytics, or automatic bank downloads.
 
