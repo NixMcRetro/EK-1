@@ -9,10 +9,12 @@ const browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-u
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(resolve('index.html')).href);
+ await page.locator('[data-panel="song-builder"] > summary').click();
+ await page.locator('[data-panel="sound-options"] > summary').click();
  async function pauseResume(kind){
   await page.waitForFunction(k=>EK1.state.transport===k,kind);
   await page.locator('#pause').click();
-  await page.waitForFunction(()=>EK1.state.paused&&document.querySelector('#displayMain').textContent==='PAUSED');
+  await page.waitForFunction(k=>EK1.state.paused&&(k==='midi'&&!EK1.state.composing?document.querySelector('#displaySub').textContent.startsWith('PAUSED - MIDI '):document.querySelector('#displayMain').textContent==='PAUSED'),kind);
   const before=await page.evaluate(()=>EK1.state.audioTime);
   await page.waitForTimeout(400);
   assert.equal(await page.evaluate(()=>EK1.state.audioTime),before,'audio clock frozen');

@@ -60,7 +60,7 @@
     }
     events.sort((a,b)=>a.tick-b.tick||a.serial-b.serial);
     const states=Array.from({length:16},()=>({program:0,bankMSB:0,bankLSB:0,sustain:false,held:new Map(),deferred:[]}));
-    const notes=[], controls=[];
+    const notes=[], controls=[], tempoMap=[{tick:0,time:0,us:500000}];
     let tick=0,time=0,us=500000;
     const advance=to=>{time+=(to-tick)*us/(division*1e6);tick=to;if(time>MAX_SECONDS)throw Error('MIDI playback is limited to 30 minutes.');};
     const finish=(n,at)=>{notes.push({...n,duration:Math.max(.01,at-n.time)});};
@@ -71,7 +71,13 @@
     };
     for(const e of events){
       advance(e.tick);
-      if(e.kind==='tempo'){us=e.us;continue;}
+      if(e.kind==='tempo'){
+        us=e.us;
+        const point={tick:e.tick,time,us};
+        if(tempoMap[tempoMap.length-1].tick===e.tick)tempoMap[tempoMap.length-1]=point;
+        else tempoMap.push(point);
+        continue;
+      }
       const ch=states[e.channel];
       if(e.kind==='program')ch.program=e.program;
       else if(e.kind==='on'){
@@ -96,7 +102,7 @@
     notes.sort((a,b)=>a.time-b.time||a.channel-b.channel);
     if(!notes.length)throw Error('This MIDI file has no playable notes.');
     const channels=[...new Set(notes.map(n=>n.channel))].sort((a,b)=>a-b);
-    return {format,division,tracks,notes,controls,channels,duration:Math.max(time,...notes.slice(-1).map(n=>n.time+n.duration)),bytes:bytes.slice()};
+    return {format,division,tracks,notes,controls,channels,tempoMap,duration:Math.max(time,...notes.slice(-1).map(n=>n.time+n.duration)),bytes:bytes.slice()};
   }
   function timeline(song){
     const events=[];
@@ -151,5 +157,27 @@
     const u32=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255];
     return Uint8Array.from([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,...u32(track.length),...track]);
   }
-  root.EK1MIDI=Object.freeze({parse,encodeTake,timeline,toneFor,drumFor,MAX_BYTES});
+  // Score time is seconds under the original tempo map. Audio-clock time
+  // advances independently; scaling score time never changes oscillator pitch.
+  function tempoAt(song,seconds){
+    const map=song.tempoMap;
+    if(!map?.length)return 120;
+    let lo=0,hi=map.length;
+    while(lo+1<hi){const mid=(lo+hi)>>1;if(map[mid].time<=seconds)lo=mid;else hi=mid;}
+    return 60000000/map[lo].us;
+  }
+  function transportClock(start,initialRate=1){
+    if(!Number.isFinite(start)||!Number.isFinite(initialRate)||initialRate<=0)throw Error('Invalid transport clock.');
+    let audio=start,score=0,rate=initialRate;
+    return Object.freeze({
+      scoreAt:at=>score+(at-audio)*rate,
+      audioAt:position=>audio+(position-score)/rate,
+      get rate(){return rate;},
+      setRate(next,at){
+        if(!Number.isFinite(next)||next<=0||!Number.isFinite(at)||at<audio)throw Error('Invalid transport rate change.');
+        score+=(at-audio)*rate;audio=at;rate=next;
+      }
+    });
+  }
+  root.EK1MIDI=Object.freeze({parse,encodeTake,timeline,toneFor,drumFor,tempoAt,transportClock,MAX_BYTES});
 })(globalThis);

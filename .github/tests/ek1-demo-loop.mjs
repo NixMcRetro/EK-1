@@ -8,6 +8,7 @@ const browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-u
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(resolve('index.html')).href);
+ await page.locator('[data-panel="sound-options"] > summary').click();
  assert(await page.locator('#demoLoop').isChecked());
  for(let i=0;i<5;i++){
    const score=await page.evaluate(i=>EK1.demoArrangement(i),i);

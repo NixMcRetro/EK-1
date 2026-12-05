@@ -2,11 +2,17 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
-## [1.0.2] - Apple audio recovery candidate
+## [1.0.2] - Audio recovery, tempo and layout candidate
 
 - Add an explicit Enable Audio gesture for touch devices and blocked or interrupted contexts.
 - Retry audio activation on touch release without changing note pitch, scheduling, or SoundFont processing.
 - Exercise the real Classic, FM, and SoundFont engines in mobile WebKit and Chromium.
+- Integrate the appearance selector into the instrument nameplate.
+- Add adjustable demo and imported MIDI tempo, preserving relative tempo changes and original MIDI bytes.
+- Retain filename, score time, channels, loop and effective BPM on the LCD during playback and pause.
+- Move SoundFont and MIDI loading and playback onto the instrument, compact recording and expose recording export.
+- Correct the demo melody state label; collapse secondary sound, MIDI, song and help utilities by default.
+- Preserve Song Builder's separate tempo and the existing audio engines.
 - The published v1.0.1 package remains unchanged until an independently verified release is approved.
 
 ## [1.0.1] - SoundFont and accompaniment balance

@@ -22,7 +22,9 @@ No installation, local server, account, terminal, or internet connection is requ
 - 12 Classic voices and eight original six-operator FM voices, with adjustable FM brightness, attack, and release.
 - Six rhythm styles, automatic chord accompaniment, five original demonstration songs, and recording/playback.
 - Pause, resume, stop, and play along with the demos. The selected demo repeats by default; uncheck Loop demonstration song in Sound options for one-shot playback. Repeats follow the original musical bar grid without an intentional restart gap, preserving release tails, your chosen voice, backing volume, and melody-off setting. SoundFont playback is still subject to browser scheduling and audio-buffer timing. The demo lead follows the selected voice by default, while the backing instruments retain their assignments. Switch this off in Sound options if you prefer the original lead.
-- Optional room reverb, chorus, and instrument favourites.
+- **MELODY ON / OFF** indicates the current demo melody state; it does not mute arbitrary imported MIDI parts.
+- Open **Sound Options** below the instrument for room reverb, chorus, favourites, demo settings, and removing a SoundFont. Open **MIDI Options** for channel overrides, loop and return settings, and saving the original MIDI. Song Builder and Playing Help also start collapsed; your disclosure preferences are remembered.
+- Open a SoundFont and MIDI in either order, choose your live VOICE, and press PLAY MIDI on the keyboard. MIDI uses the original instrument assignments unless explicitly overridden. The separate recording controls include EXPORT MIDI.
 - BACKING VOLUME (80% by default) balances demo backing and auto accompaniment independently of live melody. Loaded SoundFonts supply auto-accompaniment bass and chords, and percussion when the bank includes drums; otherwise built-in drums are used.
 
 | Computer key | Note or action |
@@ -39,7 +41,7 @@ The displayed piano pitches do not change when you shift the computer shortcuts.
 
 For a much larger instrument library, try **[FluidR3 GM](https://www.pianobooster.org/download.html)** by Frank Wen (MIT licence, approximately 148 MB).
 
-Download and extract the bank separately, then choose **OPEN SOUNDFONT** in Sound Library / SoundFonts. EK-1 supports local SF2 and SF3 files up to 512 MiB. No SoundFont is bundled, automatically downloaded, or uploaded.
+Download and extract the bank separately, then choose **OPEN SOUNDFONT** on the instrument. EK-1 supports local SF2 and SF3 files up to 512 MiB. No SoundFont is bundled, automatically downloaded, or uploaded.
 
 Loaded instruments appear in the VOICE menu and remain available when switching back to Classic or FM. MIDI songs, demo backing, and Song Builder also use the loaded bank. A non-GM bank may substitute missing instruments, and large banks can require considerably more memory than their file size.
 
@@ -51,6 +53,8 @@ Open a standard MIDI file, press PLAY MIDI, and watch its notes light up on the 
 - Pause and resume without restarting the song.
 - Keep the original instruments, or make all melodic channels or a specific channel follow VOICE. Drums remain unchanged.
 - Save a copy of the original MIDI without altering its bytes.
+- During a demonstration or imported MIDI playback, TEMPO starts at the original BPM. Moving it changes the playback rate, not pitch. Relative tempo changes in MIDI are preserved; the displayed BPM follows the current part of the score. Adjust while paused if desired. Stopping restores the separate rhythm tempo. Song Builder retains its own tempo setting.
+- The LCD retains the filename, original score elapsed/total time, channel count, current loop, and effective BPM, including when paused. Long filenames are abbreviated visually, with the full text available in the title tooltip.
 
 ## ✏️ Song Builder
 
@@ -83,7 +87,7 @@ Choose System, Light, or Dark from the Appearance selector. All five expandable 
 
 - Direct-file operation is tested with Chromium, Firefox, and WebKit on Linux through [GitHub Actions](https://github.com/NixMcRetro/EK-1/actions). Native macOS Safari and physical touch hardware have not been independently tested.
 - MIDI import supports formats 0 and 1, up to 8 MiB and 30 minutes, including tempo changes, sustain, volume, pan, expression, and program/bank selection. Full GM/GS/XG controllers, pitch bend, hardware MIDI, DX7 SysEx, and arbitrary MIDI editing are not implemented.
-- Repeated MIDI playback has a short release/restart gap, rather than guaranteed gapless looping. Percussion and out-of-range notes are not highlighted.
+- Repeated imported MIDI follows the score-time loop boundary, with song-channel controllers reset. Browser timer and audio-buffer latency still apply; this is not a sample-accurate clock, particularly in background tabs. Percussion and out-of-range notes are not highlighted.
 - The bundled SpessaSynth local bridge uses ScriptProcessorNode with a 2,048-frame buffer for direct-file compatibility. This may increase CPU load and latency.
 - The application is static HTML, CSS, and JavaScript. It can also be hosted unchanged; retain the relative paths, vendor sources, and licences. No runtime CDN, analytics, or automatic bank downloads.
 

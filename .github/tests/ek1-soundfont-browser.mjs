@@ -9,6 +9,7 @@ try{
  const page=await browser.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(resolve('index.html')).href);
+ await page.locator('[data-panel="sound-options"] > summary').click();
  await page.locator('#playDemo').click();await page.locator('#stop').click();
  const fixture=testSoundFont();
  await page.locator('#bankFile').setInputFiles({name:'test.sf2',mimeType:'application/octet-stream',buffer:fixture});

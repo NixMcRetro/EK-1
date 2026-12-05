@@ -20,6 +20,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   page.on('dialog',d=>d.accept());
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(pathToFileURL(resolve('index.html')).href);
+ await page.locator('[data-panel="song-builder"] > summary').click();
+ await page.locator('[data-panel="sound-options"] > summary').click();
   await page.waitForFunction(()=>!!window.EK1Composer&&!!window.EK1AudioExport);
   assert(await page.locator('#composeTracks').isVisible());
   assert(await page.locator('#projectSave').isVisible());
