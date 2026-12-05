@@ -21,7 +21,7 @@ try{
    await page.locator('#startRhythm').click();
    await page.waitForFunction(e=>EK1.state.accompanimentEngine===e,sampled?'soundfont':'classic');
    await page.locator('#accomp').click();
-   await page.locator('.keyboard-scroll').focus();await page.keyboard.down('z');await page.waitForTimeout(220);await page.keyboard.up('z');
+   await page.locator('.keyboard-scroll').focus();await page.keyboard.press('[');await page.keyboard.down('v');await page.waitForTimeout(220);await page.keyboard.up('v');await page.keyboard.press(']');
    if(sampled)await page.waitForFunction(()=>EK1.state.sampleChordKeys>0&&EK1.state.sampleBassKeys>0);
    const normal=await level();assert(normal.rms>.0001);
    await setBacking(0);await page.waitForTimeout(650);const muted=await level();assert(muted.rms<normal.rms*.12,'backing mute '+JSON.stringify({normal,muted}));

@@ -1,6 +1,6 @@
 # 🎹 EK-1 User Guide
 
-**Version 1.0.2 candidate | Free, open-source, offline browser instrument**
+**Version 1.0.3 candidate | Free, open-source, offline browser instrument**
 
 EK-1 brings the feel of a classic home keyboard to your browser. Play a few notes, experiment with instruments, enjoy the built-in demo songs, or make a song of your own. No music theory required.
 
@@ -29,11 +29,11 @@ No installation, local server, account, terminal, or internet connection is requ
 
 | Computer key | Note or action |
 | --- | --- |
-| C | A3 |
-| V | B3 |
-| B | C4 (middle C) |
-| Z to M and Q to U | Two rows of notes from F3 to E5 |
-| Comma / period | Shift the computer keyboard down / up an octave |
+| Z, X, C, V, B, N, M | C4, D4, E4, F4, G4, A4, B4 |
+| S, D, G, H, J | C♯4, D♯4, F♯4, G♯4, A♯4 |
+| Q, W, E, R, T, Y, U | C5, D5, E5, F5, G5, A5, B5 |
+| 2, 3, 5, 6, 7 | C♯5, D♯5, F♯5, G♯5, A♯5 |
+| `[` / `]` | Shift the computer keyboard down / up an octave |
 
 The displayed piano pitches do not change when you shift the computer shortcuts. Keys outside the displayed range are unavailable.
 

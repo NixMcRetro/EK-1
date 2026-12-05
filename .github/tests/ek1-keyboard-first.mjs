@@ -44,7 +44,7 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
    const before=await page.evaluate(()=>EK1.state.audioTime);
    await page.waitForFunction(t=>EK1.state.audioTime>t+.05,before);
    await page.locator('.keyboard-scroll').focus();
-   await page.keyboard.down('q');await page.waitForFunction(()=>document.querySelector('[data-midi="65"]').classList.contains('pressed'));await page.keyboard.up('q');
+   await page.keyboard.down('q');await page.waitForFunction(()=>document.querySelector('[data-midi="72"]').classList.contains('pressed'));await page.keyboard.up('q');
    assert.equal(await page.evaluate(()=>EK1.state.engine),'soundfont');assert.equal(await page.evaluate(()=>EK1.state.transport),'midi');
    await screenshot('playing');
    await page.locator('#pause').click();await page.waitForFunction(()=>EK1.state.paused&&document.querySelector('#displaySub').textContent.startsWith('PAUSED'));await screenshot('paused');

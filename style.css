@@ -280,8 +280,8 @@ input[type="range"]:disabled { cursor: not-allowed; }
 .key[data-midi="72"] .note,
 .key[data-midi="84"] .note,
 .key[data-midi="96"] .note { display: block; }
-.key .shortcut { font-size: 10px; opacity: .62; }
-.key.black .shortcut { opacity: .7; }
+.key .shortcut { font-size: 12px; font-weight: 800; line-height: 1.15; opacity: .95; pointer-events: none; }
+.key.black .shortcut { opacity: .95; }
 .key:focus-visible { outline: 3px solid #aa8650; outline-offset: -4px; z-index: 3; }
 .keyboard-lip {
   display: flex; justify-content: space-between;
