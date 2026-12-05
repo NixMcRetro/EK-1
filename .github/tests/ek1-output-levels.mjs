@@ -51,9 +51,29 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  // Chromium provides a measurable real-time output in CI.
  await page.locator('#volume').evaluate(el=>{el.value='100';el.dispatchEvent(new Event('input',{bubbles:true}));});
  const peaks=[];
+ // Unlock the real-time context with a physical key click before measurements.
+ // Do not count the warm-up note as part of any engine's peak measurement.
+ await page.locator('#keys [data-midi="65"]').click();
+ const recovery=page.locator('#audioRecovery');
+ if(await recovery.isVisible())await recovery.click();
+ const clock=await page.evaluate(()=>EK1.state.audioTime);
+ await page.waitForFunction(t=>EK1.state.audioTime>t+.05,clock,{timeout:15000});
+ await recovery.waitFor({state:'hidden'});
+ await page.locator('#stop').click();
+ await page.waitForFunction(()=>EK1.outputPeak()<.0001);
  async function measure(label){
   let peak=0;
-  for(let i=0;i<12;i++){await page.waitForTimeout(50);peak=Math.max(peak,await page.evaluate(()=>EK1.outputPeak()));}
+  const start=await page.evaluate(()=>EK1.state.audioTime);
+  // Measure at least 600 ms of rendered audio rather than wall-clock time.
+  // Keep checking every sample window, including during initial resume.
+  for(let i=0;i<300;i++){
+   await page.waitForTimeout(50);
+   const reading=await page.evaluate(()=>({time:EK1.state.audioTime,peak:EK1.outputPeak()}));
+   peak=Math.max(peak,reading.peak);
+   assert(peak<=.351,label+' exceeded ceiling '+peak);
+   if(reading.time-start>=.6)break;
+  }
+  assert(await page.evaluate(t=>EK1.state.audioTime-t>=.6,start),label+' audio clock did not advance');
   assert(peak>0.00001&&peak<=.351,label+' peak '+peak);peaks.push([label,peak]);
  }
  await page.locator('#tone').selectOption('0');await page.locator('.keyboard-scroll').focus();await page.keyboard.down('q');await measure('Classic');await page.keyboard.up('q');await page.locator('#stop').click();
