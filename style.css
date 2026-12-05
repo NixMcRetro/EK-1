@@ -546,7 +546,9 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
 /* Compact demonstration controls and integrated chassis appearance selector. */
 .model-meta { flex-wrap: wrap; justify-content: flex-end; }
 .appearance-control { display: inline-flex; align-items: center; gap: 6px; color: #cdd1c8; font-size: 9px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
-.appearance-control select { color: #e7e9e0; background: #434846; border: 1px solid #838e85; border-radius: 3px; min-height: 34px; padding: 4px 7px; font-size: 12px; letter-spacing: 0; }
+.appearance-control select { -webkit-appearance: none; appearance: none; color-scheme: dark; color: #e7e9e0; background: #434846 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23e7e9e0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center / 10px 7px; border: 1px solid #838e85; border-radius: 3px; min-height: 34px; padding: 4px 25px 4px 8px; font-size: 12px; letter-spacing: 0; cursor: pointer; }
+.appearance-control select:focus-visible { outline: 2px solid #ffe39a; outline-offset: 2px; }
+@media (forced-colors: active) { .appearance-control select { -webkit-appearance: auto; appearance: auto; background: Canvas; color: CanvasText; padding-inline: 8px; } }
 .demo-group .control-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr) minmax(0,2.5fr); }
 .demo-group .demo-song-select { grid-column: 1 / -1; }
 .demo-group .control-row button { min-width: 0; padding-inline: 4px; }
