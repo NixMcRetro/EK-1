@@ -835,6 +835,16 @@
     // timer delays. Skip stale cycles after a throttled tab rather than burst.
     if(repeat&&absolute>=(tr.cycle+1)*duration){
       releaseScoreNotes(tr);clearLamps();
+      // Imported MIDI starts each repeat with the same controller defaults
+      // as the first pass. Leave the independent live channel untouched.
+      if(tr.type==='midi'){
+        tr.sampleBank?.stopSong();
+        for(const c of tr.channelBuses){
+          c.volume=100;c.expression=127;
+          c.gain.gain.cancelScheduledValues(now);c.gain.gain.setValueAtTime(100/127,now);
+          if(c.pan){c.pan.pan.cancelScheduledValues(now);c.pan.pan.setValueAtTime(0,now);}
+        }
+      }
       tr.cycle=Math.floor(absolute/duration);tr.repeatCount=tr.cycle;
       tr.index=0;tr.start=tr.scoreClock.audioAt(tr.cycle*duration);tr.demoBar=0;
     }
@@ -1168,7 +1178,8 @@
     $('tempo').addEventListener('input', () => {
       if(transport?.scoreClock){
         const tr=transport, requested=Number($('tempo').value);
-        tr.scoreClock.setRate(requested/EK1MIDI.tempoAt(tr.song,scorePosition(tr)),Math.max(ctx.currentTime,tr.clockStart));
+        const rate=Math.max(.125,Math.min(8,requested/EK1MIDI.tempoAt(tr.song,scorePosition(tr))));
+        tr.scoreClock.setRate(rate,Math.max(ctx.currentTime,tr.clockStart));
         reflectTempo(tr);midiDisplay(tr);if(tr.type==='demo'&&!paused)demoDisplay(tr,tr.demoBar);
         return;
       }
