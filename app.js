@@ -223,7 +223,8 @@
     reflectAudioRecovery();
     return true;
   }
-  function show(main, sub) {
+  function show(main, sub, midiDetails=false) {
+    $('displaySub').classList.toggle('midi-details',midiDetails);
     $('displayMain').textContent = main;
     $('displayMain').title = main;
     $('displaySub').textContent = sub;
@@ -357,10 +358,18 @@
       if(!paused){
         stopHeld();bank?.stopLive();pauseDisplay=[$('displayMain').textContent,$('displaySub').textContent];
         paused=true;reflectButtons();await ctx.suspend();
-        if(transport===current&&paused)show('PAUSED','PRESS RESUME TO CONTINUE');
+        if(transport===current&&paused){
+          if(current.type==='midi'&&!current.composing)midiDisplay(current);
+          else show('PAUSED','PRESS RESUME TO CONTINUE');
+        }
       }else{
         await ctx.resume();
-        if(transport===current){paused=false;if(pauseDisplay)show(...pauseDisplay);pauseDisplay=null;}
+        if(transport===current){
+          paused=false;
+          if(current.type==='midi'&&!current.composing)midiDisplay(current);
+          else if(pauseDisplay)show(...pauseDisplay);
+          pauseDisplay=null;
+        }
       }
     }catch(e){paused=ctx.state==='suspended';show('AUDIO PAUSE UNAVAILABLE','PRESS STOP OR RESUME');}
     finally{pauseBusy=false;reflectButtons();}
@@ -684,12 +693,12 @@
     return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   }
   function midiDisplay(tr) {
-    if(!tr||tr.type!=='midi'||tr.composing||tr.song!==importedMidi||paused||ctx.state!=='running')return;
+    if(!tr||tr.type!=='midi'||tr.composing||tr.song!==importedMidi||(!paused&&ctx.state!=='running'))return;
     const title=midiName.replace(/\.midi?$/i,'').trim()||'MIDI PLAYBACK';
     const elapsed=Math.min(tr.song.duration,scorePosition(tr));
-    const sub='MIDI '+midiClock(elapsed)+'/'+midiClock(tr.song.duration)+' - '+tr.song.channels.length+' CH'+(tr.repeatCount?' - LOOP '+(tr.repeatCount+1):'')+(tr.scoreClock?' - '+Math.round(scoreBpm(tr))+' BPM':'');
+    const sub=(paused?'PAUSED - ':'')+'MIDI '+midiClock(elapsed)+'/'+midiClock(tr.song.duration)+' - '+tr.song.channels.length+' CH'+(tr.repeatCount?' - LOOP '+(tr.repeatCount+1):'')+(tr.scoreClock?' - '+Math.round(scoreBpm(tr))+' BPM':'');
     // Avoid mutating the live region on every scheduler tick.
-    if($('displayMain').textContent!==title||$('displaySub').textContent!==sub)show(title,sub);
+    if($('displayMain').textContent!==title||$('displaySub').textContent!==sub)show(title,sub,true);
   }
   async function openMidi(file) {
     if (!file || recording) return;
@@ -702,7 +711,7 @@
       importedMidi=parsed; midiName=file.name;renderMidiLegend(parsed);
       const seconds=Math.round(parsed.duration), length=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
       midiMessage(midiName+' | '+parsed.notes.length+' notes | '+parsed.channels.length+' parts | '+length);
-      show(midiName.replace(/\.midi?$/i,'')||'MIDI READY', 'MIDI READY - '+parsed.channels.length+' CH - '+length);
+      show(midiName.replace(/\.midi?$/i,'')||'MIDI READY', 'MIDI READY - '+parsed.channels.length+' CH - '+length,true);
     } catch(e) {
       if(id===importRequest)midiMessage('Could not open MIDI: '+e.message+(importedMidi?' (previous song kept)':''));
     }
