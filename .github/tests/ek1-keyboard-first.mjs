@@ -15,8 +15,12 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
    const page=await browser.newPage({viewport:{width,height:900},colorScheme:width===390?'dark':'light',acceptDownloads:true});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(pathToFileURL(resolve('index.html')).href);
-   const checkLayout=async()=>{assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'page overflow '+name+' '+width);assert(await page.locator('.faceplate').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'faceplate overflow');};
-   const screenshot=async state=>{await checkLayout();await page.screenshot({path:'artifacts/phase12-'+name+'-'+width+'-'+state+'.png',fullPage:true});};
+   const checkLayout=async()=>{
+    const dimensions=await page.evaluate(()=>{const el=document.querySelector('.faceplate'),r=el.getBoundingClientRect();return {page:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,face:el.clientWidth,scroll:el.scrollWidth,outside:[...el.querySelectorAll('*')].filter(x=>{const b=x.getBoundingClientRect();return b.width&&b.right>r.right+2;}).map(x=>x.id||x.className||x.tagName).slice(0,15)};});
+    assert(dimensions.page<=dimensions.viewport+2,'page overflow '+name+' '+width+' '+JSON.stringify(dimensions));
+    assert(dimensions.scroll<=dimensions.face+2,'faceplate overflow '+name+' '+width+' '+JSON.stringify(dimensions));
+   };
+   const screenshot=async state=>{await page.screenshot({path:'artifacts/phase12-'+name+'-'+width+'-'+state+'.png',fullPage:true});await checkLayout();};
    assert.equal(await page.locator('.utility-panel[open]').count(),0);
    for(const id of ['openBank','openMidi','playMidi','record','exportTake']){assert.equal(await page.locator('.instrument #'+id).count(),1);assert(await page.locator('#'+id).isVisible());}
    assert.equal(await page.locator('#melodyOff').innerText(),'MELODY ON');

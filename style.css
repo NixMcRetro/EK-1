@@ -591,3 +591,12 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
   .button-panel .control-row button{min-height:44px}
   .utility-panel>summary{min-height:44px;display:list-item;align-content:center}
 }
+
+/* Long song titles must not establish a grid's minimum intrinsic width. */
+.display-well,.display,.display-label,#displayMain,#displaySub{min-width:0;max-width:100%}
+.settings>*{min-width:0}
+.control-row #melodyOff[aria-pressed="true"]{background:#c69c83;color:#3d2822;border-bottom-color:#8c6956}
+.instrument .mobile-key-nav button{color:#f5f3ea}
+.instrument .mobile-key-nav span{color:#d0dbca}
+@media(max-width:900px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.upper-strip{grid-template-columns:minmax(0,1fr)}}

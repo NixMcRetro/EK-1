@@ -10,6 +10,8 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - Integrate the appearance selector into the instrument nameplate.
 - Add adjustable demo and imported MIDI tempo, preserving relative tempo changes and original MIDI bytes.
 - Retain filename, score time, channels, loop and effective BPM on the LCD during playback and pause.
+- Move SoundFont and MIDI loading and playback onto the instrument, compact recording and expose recording export.
+- Correct the demo melody state label; collapse secondary sound, MIDI, song and help utilities by default.
 - Preserve Song Builder's separate tempo and the existing audio engines.
 - The published v1.0.1 package remains unchanged until an independently verified release is approved.
 
