@@ -59,6 +59,9 @@ jobs:
         run: node .github/tests/ek1-midi-loop.mjs
       - name: Composition, project and audio export
         run: node .github/tests/ek1-composition-browser.mjs
+      - name: Read-only voice balance diagnostic
+        if: github.event_name == 'pull_request' && github.head_ref == 'ek1-voice-balance-audit'
+        run: node .github/tests/ek1-voice-balance-audit.mjs
       - name: Package exactly the tested source
         id: package
         env:
