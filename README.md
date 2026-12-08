@@ -4,7 +4,7 @@
 
 No downloads needed to play online. No installation, accounts, or music theory required. Just pick a voice and make some noise! 🎶
 
-▶ [**Play on McRetro.net**](https://mcretro.net/homepages/ek-1/) | 📦 [**Download v1.0.1**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.0.1)
+▶ [**Play on McRetro.net**](https://mcretro.net/homepages/ek-1/) | 📦 [**Download v1.0.2**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.0.2)
 
 ## ✨ What's Inside?
 
@@ -21,11 +21,11 @@ No downloads needed to play online. No installation, accounts, or music theory r
 
 ## 🚀 Play Offline
 
-1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.0.1/EK-1-v1.0.1-offline.zip).
+1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.0.2/EK-1-v1.0.2-offline.zip).
 2. Extract the whole ZIP.
 3. Double-click `index.html` and play!
 
-Keep all the supporting files together. Your computer keyboard works too: **B** is middle C, and comma / period shift the octave.
+Keep all the supporting files together. Your computer keyboard works too. The published v1.0.2 uses **B** for middle C and comma / period for octave shifts. The v1.0.3 development candidate restores **Z** for middle C and uses **[** / **]** for octave shifts.
 
 🎧 Main volume starts at 50%. Keep your device or headphone volume low when getting started.
 

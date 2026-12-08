@@ -1,4 +1,4 @@
-// Electronic Keyboard (Model EK-1) v1.0.2 browser regression.
+// Electronic Keyboard (Model EK-1) v1.0.3 browser regression.
 // Run with: node .github/tests/ek1-browser-smoke.mjs
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
@@ -18,7 +18,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(url, {waitUntil:'load'});
       await page.waitForFunction(() => !!window.EK1);
-      assert.match(await page.title(),/Electronic Keyboard EK-1 v1\.0\.2/);
+      assert.match(await page.title(),/Electronic Keyboard EK-1 v1\.0\.3/);
       const info = await page.evaluate(() => ({
         version: EK1.version,
         tones: EK1.tones,
@@ -27,7 +27,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
         bars: Array.from({length:EK1.demos}, (_,i) => EK1.demoBars(i)),
         events: Array.from({length:EK1.demos}, (_,i) => EK1.demoEvents(i))
       }));
-      assert.equal(info.version, '1.0.2');
+      assert.equal(info.version, '1.0.3');
       assert.deepEqual([info.tones,info.rhythms,info.demos], [12,6,5]);
       assert.deepEqual(info.bars, [16,16,16,16,16]);
       for (const [i,events] of info.events.entries()) {
@@ -54,14 +54,38 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       assert(alignment.every(n=>n<2),'Rail label alignment: '+alignment);
       assert(!(await page.locator('body').innerText()).includes('·'));
       await page.locator('.keyboard-scroll').focus();
-      await page.keyboard.press(',');assert.equal(await page.evaluate(()=>EK1.state.keyboardOctave),-1);
-      assert.equal(await page.locator('[data-midi="48"] .shortcut').innerText(),'B');
-      await page.keyboard.press('.');assert.equal(await page.evaluate(()=>EK1.state.keyboardOctave),0);
-      await page.keyboard.press('.');assert.equal(await page.evaluate(()=>EK1.state.keyboardOctave),1);
-      assert.equal(await page.locator('[data-midi="65"] .shortcut').innerText(),'Z');
-      await page.keyboard.press('.');assert.equal(await page.evaluate(()=>EK1.state.keyboardOctave),1);
-      await page.locator('#octaveDown').click();assert.equal(await page.evaluate(()=>EK1.state.keyboardOctave),0);
-      assert.equal(await page.locator('[data-midi="57"] .shortcut').innerText(),'C');assert.equal(await page.locator('[data-midi="59"] .shortcut').innerText(),'V');assert.equal(await page.locator('[data-midi="60"] .shortcut').innerText(),'B');
+      // Fixed historical mapping, independent of implementation constants.
+      const original='zsxdcvgbhnjmq2w3er5t6y7u';
+      const checkMapping=async octave=>{
+        assert.equal(await page.evaluate(()=>EK1.state.keyboardOctave),octave);
+        const labels=await page.locator('#keys .key').evaluateAll(keys=>keys.map(k=>({midi:Number(k.dataset.midi),shortcut:k.querySelector('.shortcut').textContent,aria:k.getAttribute('aria-label')})));
+        for(const k of labels){
+          const expected=original[k.midi-60-octave*12]||'';
+          assert.equal(k.shortcut,expected.toUpperCase(),'shortcut on '+k.midi+' at octave '+octave);
+          assert.equal(k.aria.includes(', keyboard '),Boolean(expected));
+          if(expected)assert(k.aria.endsWith(', keyboard '+expected));
+        }
+      };
+      await checkMapping(0);
+      await page.keyboard.press('[');await checkMapping(-1);
+      await page.keyboard.press('[');await checkMapping(-1);
+      await page.keyboard.press(']');await checkMapping(0);
+      await page.keyboard.press(']');await checkMapping(1);
+      await page.keyboard.press(']');await checkMapping(1);
+      await page.locator('#octaveDown').click();await checkMapping(0);
+      await page.locator('.keyboard-scroll').focus();
+      for(const key of [',','.','<','>']){await page.keyboard.press(key);await checkMapping(0);}
+      await page.keyboard.down('z');
+      await page.waitForFunction(()=>document.querySelector('[data-midi="60"]').classList.contains('pressed'));
+      await page.keyboard.press(']');
+      await checkMapping(1);
+      assert.equal(await page.locator('[data-midi="60"].pressed').count(),0,'Octave change releases held computer note');
+      await page.keyboard.up('z');
+      await page.keyboard.down('z');
+      await page.waitForFunction(()=>document.querySelector('[data-midi="72"]').classList.contains('pressed'));
+      await page.keyboard.up('z');
+      await page.keyboard.press('[');await checkMapping(0);
+      await page.locator('#stop').click();
       assert.equal(await page.locator('#keys .key.white').count(), 29);
       assert.equal(await page.locator('#keys .key.black').count(), 20);
       assert.equal(await page.locator('#tone option').count(), 20);
@@ -86,7 +110,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
         assert(clippedKeys <= 2, 'All 49 keys should fit a wide desktop screen');
       }
       // Capture desktop/mobile appearances for human review of the physical design.
-      await page.screenshot({path: 'artifacts/ek1-v1.0.2-' + name + '-' + width + '.png', fullPage:true});
+      await page.screenshot({path: 'artifacts/ek1-v1.0.3-' + name + '-' + width + '.png', fullPage:true});
       await page.locator('#tone').selectOption('5');
       assert.match(await page.locator('#displayMain').textContent(),/TRUMPET/);
       await page.locator('#playDemo').click();
@@ -154,7 +178,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       await page.waitForFunction(()=>document.querySelector('[data-midi="60"]').dataset.channels?.split(',').length===1);
       await page.locator('.keyboard-scroll').focus();
       await page.keyboard.down('q');
-      await page.waitForFunction(()=>document.querySelector('[data-midi="65"]').classList.contains('pressed'));
+      await page.waitForFunction(()=>document.querySelector('[data-midi="72"]').classList.contains('pressed'));
       await page.keyboard.up('q');
       await page.locator('#stop').click();
       assert.equal(await page.evaluate(()=>EK1.state.transport),'stopped');
