@@ -2,9 +2,11 @@
 
 **A little bit of 1990s keyboard nostalgia, right in your browser.**
 
+The offline download is the latest published release; the separately hosted edition may follow after deployment verification.
+
 No downloads needed to play online. No installation, accounts, or music theory required. Just pick a voice and make some noise! 🎶
 
-▶ [**Play on McRetro.net**](https://mcretro.net/homepages/ek-1/) | 📦 [**Download v1.0.2**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.0.2)
+▶ [**Play on McRetro.net**](https://mcretro.net/homepages/ek-1/) | 📦 [**Download v1.0.3**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.0.3)
 
 ## ✨ What's Inside?
 
@@ -21,11 +23,11 @@ No downloads needed to play online. No installation, accounts, or music theory r
 
 ## 🚀 Play Offline
 
-1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.0.2/EK-1-v1.0.2-offline.zip).
+1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.0.3/EK-1-v1.0.3-offline.zip).
 2. Extract the whole ZIP.
 3. Double-click `index.html` and play!
 
-Keep all the supporting files together. Your computer keyboard works too. The published v1.0.2 uses **B** for middle C and comma / period for octave shifts. The v1.0.3 development candidate restores **Z** for middle C and uses **[** / **]** for octave shifts.
+Keep all the supporting files together. Your computer keyboard works too. The published v1.0.3 uses **Z** for middle C and **[** / **]** for octave shifts. Earlier v1.0.2 uses B for middle C and comma / period.
 
 🎧 Main volume starts at 50%. Keep your device or headphone volume low when getting started.
 
