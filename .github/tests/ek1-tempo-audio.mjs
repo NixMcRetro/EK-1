@@ -49,20 +49,24 @@ for(const [name,type] of Object.entries({chromium,webkit})){
     osc.frequency.setValueAtTime=(value,time)=>{frequency=value;return set(value,time);};
     const start=osc.start.bind(osc),stop=osc.stop.bind(osc);
     let entry;
-    osc.start=(at=0)=>{entry={id,at,frequency:frequency??osc.frequency.value};starts.push(entry);return start(at);};
+    osc.start=(at=0)=>{entry={id,at,frequency:frequency??osc.frequency.value,scheduledFrequency:frequency!==undefined};starts.push(entry);return start(at);};
     osc.stop=(at=0)=>{stops.push({...entry,stop:at});return stop(at);};
     return osc;
    };
    Audio.prototype.createAnalyser=function(){const a=createAnalyser.call(this);if(!meter)meter=a;return a;};
    window.__timing={starts,stops,clear(){starts.length=stops.length=0;},sample(){
-    if(!meter||meter.context.state!=='running'||!starts.length)return false;
-    const {currentTime,sampleRate}=meter.context,onset=starts[0].at;
+    if(!meter||meter.context.state!=='running')return false;
+    // The output stage creates an unscheduled .32 Hz chorus LFO at startup.
+    // Anchor to the first explicitly scheduled oscillator, irrespective of pitch.
+    const firstNote=starts.find(n=>n.scheduledFrequency);
+    if(!firstNote)return false;
+    const {currentTime,sampleRate}=meter.context,onset=firstNote.at;
     // A held score note can precede a complete rendered analyser frame.
-    // Allow two render quanta after a full frame has elapsed from onset.
+    // Allow four render quanta for output-stage latency and frame alignment.
     const elapsed=currentTime-onset;
-    if(elapsed<(meter.fftSize+256)/sampleRate)return false;
+    if(elapsed<(meter.fftSize+512)/sampleRate)return false;
     const samples=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(samples);
-    return {samples:Array.from(samples),sampleRate,onset,currentTime,elapsed,
+    return {samples:Array.from(samples),sampleRate,onset,currentTime,elapsed,scheduledFrequency:firstNote.frequency,
      held:EK1.state.scoreHeld,transport:EK1.state.transport};
    }};
   });
