@@ -9,6 +9,6 @@
     "test:browser": "node .github/tests/ek1-preferences.mjs && node .github/tests/ek1-keyboard-first.mjs && node .github/tests/ek1-browser-smoke.mjs && node .github/tests/ek1-fm-audio.mjs && node .github/tests/ek1-soundfont-browser.mjs && node .github/tests/ek1-output-levels.mjs && node .github/tests/ek1-pause-browser.mjs && node .github/tests/ek1-midi-override.mjs && node .github/tests/ek1-midi-loop.mjs && node .github/tests/ek1-composition-browser.mjs && node .github/tests/ek1-accompaniment.mjs && node .github/tests/ek1-demo-loop.mjs && node .github/tests/ek1-apple-audio.mjs && node .github/tests/ek1-tempo-browser.mjs && node .github/tests/ek1-tempo-audio.mjs"
   },
   "devDependencies": {
-    "playwright": "1.65.1"
+    "playwright": "1.65.2"
   }
 }
