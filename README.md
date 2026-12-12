@@ -2,7 +2,7 @@
 
 **A little bit of 1990s keyboard nostalgia, right in your browser.**
 
-The offline download is the latest published release; the separately hosted edition may follow after deployment verification.
+The hosted edition and latest published offline download are both v1.0.3.
 
 No downloads needed to play online. No installation, accounts, or music theory required. Just pick a voice and make some noise! 🎶
 
