@@ -4,7 +4,7 @@
 
 EK-1 brings the feel of a classic home keyboard to your browser. Play a few notes, experiment with instruments, enjoy the built-in demo songs, or make a song of your own. No music theory required.
 
-[Project home](README.md) - [Play online](https://mcretro.net/homepages/ek-1/) - [Download EK-1](https://github.com/NixMcRetro/EK-1/releases) - [Quick-start guide](START-HERE.txt) - [Version history](CHANGELOG.md)
+[Project home](README.md) - [Play online](https://mcretro.net/projects/ek-1/) - [Download EK-1](https://github.com/NixMcRetro/EK-1/releases) - [Quick-start guide](START-HERE.txt) - [Version history](CHANGELOG.md)
 
 ## 🚀 Getting started
 
@@ -81,7 +81,11 @@ Song Builder audio export uses the selected SoundFont or built-in Classic sounds
 
 ## 🌙 Make it yours
 
-Choose System, Light, or Dark from the Appearance selector. All five expandable panels start open; collapse whichever ones you do not need. Appearance and panel states are remembered where browser storage is available. Local-file storage can reset when moving to a different folder. MIDI files, SoundFonts, unsaved compositions, favourites, and effects are not automatically restored.
+Choose System, Light, or Dark from the Appearance selector. Secondary panels start collapsed. Open the ones you need. Appearance and panel states are remembered where browser storage is available. Local-file storage can reset when moving to a different folder. MIDI files, SoundFonts, unsaved compositions, favourites, and effects are not automatically restored.
+
+## 🎛️ Play a StepUp Performance
+
+In [StepUp SU-1](https://mcretro.net/projects/su-1/), use EXPORT PERFORMANCE to create a matching MIDI and SoundFont pair from a sample-only pattern. Extract the ZIP, then open the SF2 and MIDI files in EK-1. Select Original instruments in MIDI Options, keep the original tempo, and turn off Loop MIDI to hear one cycle and its natural tails.
 
 ## 🔧 Compatibility and technical notes
 
