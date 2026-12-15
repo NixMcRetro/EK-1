@@ -6,7 +6,7 @@ The hosted edition and latest published offline download are both v1.0.3.
 
 No downloads needed to play online. No installation, accounts, or music theory required. Just pick a voice and make some noise! 🎶
 
-▶ [**Play on McRetro.net**](https://mcretro.net/homepages/ek-1/) | 📦 [**Download v1.0.3**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.0.3)
+▶ [**Play on McRetro.net**](https://mcretro.net/projects/ek-1/) | 📦 [**Download v1.0.3**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.0.3)
 
 ## ✨ What's Inside?
 
@@ -40,6 +40,10 @@ Your SoundFont stays on your device. No sound banks are bundled or automatically
 ## 🎶 Make a Song!
 
 Pick Pop, Rock, Disco, Ska, Reggae, or Electronic in Song Builder, then generate an arrangement. Change the chords, edit the melody, adjust the mix, and export your masterpiece. No need to start with an empty score!
+
+## 🎛️ More Instruments
+
+Try [StepUp SU-1](https://mcretro.net/projects/su-1/) for step sequencing or [SoundBorb SB-1](https://mcretro.net/projects/sb-1/) for the flock's recordings. All three are available through [Goodies](https://mcretro.net/goodies/).
 
 ## 📚 The Useful Bits
 
