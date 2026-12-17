@@ -1,4 +1,7 @@
-EK-1 v1.0.1 - third-party software and sound bank notices
+EK-1 - Third-Party Software and Sound Bank Notices
+
+For the v1.0.3 offline release, see the included vendor/sources/ folder or
+https://github.com/NixMcRetro/EK-1/tree/v1.0.3/vendor/sources
 
 Original EK-1 application: GPL-3.0-or-later (see LICENSE). Third-party works
 retain their own licences, permissions and disclaimers. No restriction on
