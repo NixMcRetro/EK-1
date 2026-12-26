@@ -1,6 +1,6 @@
 # 🎹 EK-1 User Guide
 
-**Version 1.2.0 | Free, open-source, offline browser instrument**
+**Version 1.3.0 | Free, open-source, offline browser instrument**
 
 EK-1 brings the feel of a classic home keyboard to your browser. Play a few notes, experiment with instruments, enjoy the built-in demo songs, or make a song of your own. No music theory required.
 
