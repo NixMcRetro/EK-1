@@ -14,9 +14,9 @@ No downloads needed to play online. No installation, accounts, or music theory r
 
 On the hosted instruments, open **Projects** and choose **Try a Bird Jam** for a separate example. Switch instruments with the keys in the nameplate.
 
-* **SB-1 Sounds** — Tap a pad to audition it, choose a recording in the library and press **Set** to replace it. For listening and queues, visit [Channel Chirp](https://mcretro.net/chirp/listen/).
-* **SU-1 Beats** — Tap steps, adjust the tempo and choose **EK-1 Keyboard**. On phones, scroll below the matrix for track and timing controls.
-* **EK-1 Keyboard** — Tap **Backing** to start or stop the beat. Play a lead voice or select **Bird keys** to play occupied pads on C4–B4.
+1. **SB-1 Sounds** — Tap a pad to hear it. Pick a library recording and press **Set** to swap it. Choose **Send 12 pads to SU-1** (the count follows your kit). For listening and queues, visit [SoundBorb](https://mcretro.net/chirp/soundborb/).
+2. **SU-1 Beats** — Each pad is now a track. Tap squares on a row and press **Play**. Choose **Send beat to EK-1** when the pattern is ready. On phones, scroll below the matrix for track and timing controls.
+3. **EK-1 Keyboard** — Press **Play beat** and play a lead voice. **Bird keys** puts occupied pads on C4–B4. Use **Stop beat** to stop the backing.
 
 **Projects** shows saved sessions in this browser. Export a project to move it to another browser or keep a backup. Opening a file creates a copy. Links alone cannot transfer your work. Clearing site storage deletes local sessions.
 
@@ -43,7 +43,7 @@ The studio needs all three project paths on the same origin. Standalone download
 
 Keep all the supporting files together. Your computer keyboard works too. The published v1.2.0 uses **Z** for middle C and **[** / **]** for octave shifts. Earlier v1.0.2 uses B for middle C and comma / period.
 
-🎧 Main volume starts at 50%. Keep your device or headphone volume low when getting started.
+🎧 Main volume starts at 100%. Keep your device or headphone volume low when getting started.
 
 ## 🎻 More Sounds, Please!
 

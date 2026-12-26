@@ -112,7 +112,7 @@
   let ctx, master, backingPreview, outputStage, outputMeter, noise, transport = null, loop = null, endTimer = null, transportGeneration = 0;
   let paused=false,pauseBusy=false,pauseDisplay=null,followDemoVoice=true,midiOverride='original';
   let tone = 0, rhythm = 0, tempo = 116, volume = EK1Levels.DEFAULT_VOLUME, melodyOff = false, autoChord = false;
-  let backingVolume=.8;
+  let backingVolume=1;
   const backingLevels={1:115,2:120,3:115,9:110};
   let heldChord = null, recording = false, take = [], takeStart = 0, recordTimer = null;
   let importedMidi = null, midiName = '', importRequest = 0;
@@ -232,6 +232,12 @@
     $('displaySub').title = sub;
   }
   function reflectButtons() {
+    const beat=document.querySelector('#mms [title="Play / Stop Backing"]');
+    if(beat){
+      const playing=transport?.type==='midi' && importedMidi===studioSong;
+      beat.textContent=playing?'■ Stop beat':'► Play beat';
+      beat.setAttribute('aria-label',playing?'Stop beat':'Play beat');
+    }
     reflectAudioRecovery();
     reflectTempo(transport);
     $('playDemo').textContent = transport?.type === 'demo' ? 'DEMO ■' : 'DEMO';
@@ -1309,7 +1315,7 @@
     read(project){
       if(recording || bankLoading)throw Error('Finish recording or loading audio first.');
       if(take.length>4096)throw Error('Export your take as MIDI before clearing it. Studio supports 4096 notes.');
-      project.keyboard={fm:{...fmSettings},voice:$('tone').value,level:backingVolume,loop:$('midiLoop').checked,
+      project.keyboard={fm:{...fmSettings},voice:$('tone').value,volume,level:backingVolume,loop:$('midiLoop').checked,
         take:take.map(n=>({...n,studio:n.studio===true || (studioGeneration!==null && n.bankGeneration===studioGeneration)}))};
     },
     load(project,add,status){
@@ -1321,6 +1327,10 @@
           brightness:Math.min(2,Math.max(0,Number(value?.brightness??1)||0))
         });
         Object.assign(fmSettings,settings(saved.fm));
+        if(Number.isFinite(saved.volume) && saved.volume>=0 && saved.volume<=1){
+          $('volume').value=saved.volume*100;
+          $('volume').dispatchEvent(new Event('input'));
+        }
         if(saved.level>=0 && saved.level<=1 && typeof saved.level==='number'){
           $('backingVolume').value=saved.level*100;
           $('backingVolume').dispatchEvent(new Event('input'));
@@ -1346,7 +1356,7 @@
       }
       if(!project.pattern || !MMS.slots(project.pattern).some(Boolean))return 'Choose sounds in SB-1 to play birds.';
       const pattern=StepUpExchange.importPattern(JSON.stringify(project.pattern));
-      const hasBeat=pattern.tracks.some(t=>t.events.length&&!t.mute);
+      const hasBeat=MMS.beatInfo(project).ready;
       let lead=$('tone').value;
       let busy=false;
       function action(label,backing){
@@ -1398,7 +1408,7 @@
       }
       if(hasBeat)action('Play / Stop Backing',true);
       action('Bird Keyboard · C4–B4',false);
-      return hasBeat?'Play the backing and jam along, or play the birds yourself.':'Select Bird Keyboard to load your sounds.';
+      return hasBeat?'Play the backing and jam along, or play the birds yourself.':'Press Bird keys to play the pads on C4–B4.';
     }
   });
 })();

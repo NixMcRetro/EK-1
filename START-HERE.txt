@@ -15,14 +15,14 @@ EK-1 v1.2.0 - offline release
    The selected demo repeats until stopped. Uncheck Loop demonstration song
    in Sound options to play it once.
    MELODY OFF lets you play along; STOP also silences held sample notes.
-   BACKING VOLUME starts at 80% and balances demo backing and auto accompaniment.
+   BACKING VOLUME starts at 100% and balances demo backing and auto accompaniment.
    With a SoundFont loaded, auto accompaniment uses sampled chords, bass and
    percussion (built-in drums if the bank has no drum presets).
 6. Choose Natural or Expressive feel in Song Builder for more musical
    grooves. Original keeps the earlier arrangement engine.
 7. NEW MELODY keeps the chords; NEW CHORDS + MELODY replaces both.
    PLAY SONG returns to the keyboard unless you uncheck the option.
-   Main volume starts at 50%. Keep device/headphone volume low when testing.
+   Main volume starts at 100%. Keep device/headphone volume low when testing.
 8. Use the Song Structure row to select or duplicate a section, and Undo/Redo
    to recover edits. Expand Sound options for favourites and optional effects.
 9. Save your song as an editable .ek1 project, MIDI, WAV or MP3.
