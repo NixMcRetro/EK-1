@@ -38,6 +38,7 @@ try{
   await page.locator('#stop').click();assert.equal(await page.evaluate(()=>EK1.state.transport),'stopped');
  }
  await page.locator('[data-panel="song-builder"] > summary').click();await page.locator('[data-panel="sound-options"] > summary').click();
+ await page.locator('[data-panel="mixer"] > summary').click();
  assert(await page.locator('#composeTracks').isVisible());assert(await page.locator('#effect-reverb').isVisible());
  for(const width of [1280,768,390]){await page.setViewportSize({width,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'layout overflow '+width);}
  assert.deepEqual(errors,[]);console.log('PASS MIDI override, continued position, original default and utility layout');

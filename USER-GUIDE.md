@@ -21,9 +21,9 @@ No installation, local server, account, terminal, or internet connection is requ
 - 49 playable keys (C3-C7), with printed note names and mouse, touch, and computer keyboard input.
 - 12 Classic voices and eight original six-operator FM voices, with adjustable FM brightness, attack, and release.
 - Six rhythm styles, automatic chord accompaniment, five original demonstration songs, and recording/playback.
-- Pause, resume, stop, and play along with the demos. The selected demo repeats by default; uncheck Loop demonstration song in Sound options for one-shot playback. Repeats follow the original musical bar grid without an intentional restart gap, preserving release tails, your chosen voice, backing volume, and melody-off setting. SoundFont playback is still subject to browser scheduling and audio-buffer timing. The demo lead follows the selected voice by default, while the backing instruments retain their assignments. Switch this off in Sound options if you prefer the original lead.
+- Pause, resume, stop, and play along with the demos. The selected demo repeats by default; uncheck Loop demos in Sound Options for one-shot playback. Repeats follow the original musical bar grid without an intentional restart gap, preserving release tails, your chosen voice, backing volume, and melody-off setting. SoundFont playback is still subject to browser scheduling and audio-buffer timing. The demo lead follows the selected voice by default, while the backing instruments retain their assignments. Switch this off in Sound Options if you prefer the original lead.
 - **MELODY ON / OFF** indicates the current demo melody state; it does not mute arbitrary imported MIDI parts.
-- Open **Sound Options** below the instrument for room reverb, chorus, favourites, demo settings, and removing a SoundFont. Open **MIDI Options** for channel overrides, loop and return settings, and saving the original MIDI. Song Builder and Playing Help also start collapsed; your disclosure preferences are remembered.
+- Open **Sound Options** below the instrument for room reverb, chorus, favourites, demo settings, and removing a SoundFont. Open **MIDI Options** for channel overrides, looping, and saving the original MIDI. Song Builder and Quick Start also start collapsed; your disclosure preferences are remembered.
 - Open a SoundFont and MIDI in either order, choose your live VOICE, and press PLAY MIDI on the keyboard. MIDI uses the original instrument assignments unless explicitly overridden. The separate recording controls include EXPORT MIDI.
 - BACKING VOLUME (100% by default) balances demo backing and auto accompaniment independently of live melody. Loaded SoundFonts supply auto-accompaniment bass and chords, and percussion when the bank includes drums; otherwise built-in drums are used.
 
@@ -49,7 +49,7 @@ Loaded instruments appear in the VOICE menu and remain available when switching 
 
 Open a standard MIDI file, press PLAY MIDI, and watch its notes light up on the keyboard. Each channel has its own colour; shared pitches display split colours.
 
-- Looping and return to keyboard are enabled by default.
+- MIDI loops by default. Turn off **Loop MIDI** to play it once.
 - Pause and resume without restarting the song.
 - Keep the original instruments, or make all melodic channels or a specific channel follow VOICE. Drums remain unchanged.
 - Save a copy of the original MIDI without altering its bytes.

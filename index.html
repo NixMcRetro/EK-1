@@ -175,62 +175,67 @@
     <div class="mobile-key-nav" aria-label="Move along the on-screen keyboard"><button id="keyLeft" type="button">◄ LOWER KEYS</button><span>SWIPE KEYS TO SCROLL</span><button id="keyRight" type="button">HIGHER KEYS ►</button></div>
   </section>
 
-  <details class="sound-options utility-panel" data-panel="sound-options"><summary>Sound Options</summary>
-    <div class="midi-controls"><button id="closeBank" type="button" disabled>REMOVE SOUNDFONT</button></div>
-    <p id="demoSound" class="midi-note" role="status" aria-live="polite">Demo playback: Classic</p>
-      <div class="sound-options-row"><button id="favouriteVoice" type="button" aria-pressed="false">FAVOURITE CURRENT VOICE</button><label>FAVOURITES <select id="favouriteList" disabled aria-label="Favourite instruments"><option value="">No favourites yet</option></select></label></div>
-      <div class="sound-options-row"><label>ROOM REVERB <output id="effect-reverbValue" for="effect-reverb">0%</output><input id="effect-reverb" type="range" min="0" max="100" value="0"></label><label>CHORUS <output id="effect-chorusValue" for="effect-chorus">0%</output><input id="effect-chorus" type="range" min="0" max="100" value="0"></label></div>
-      <label class="demo-follow"><input type="checkbox" id="demoFollow" checked> Demo melody follows selected voice</label>
-      <label class="demo-follow"><input type="checkbox" id="demoLoop" checked> Loop demonstration song</label>
-      <p class="midi-note">Effects apply to playback and audio exports, not MIDI. Favourites and effects are session-only. Replacing a SoundFont clears its favourites.</p>
-        <p class="midi-note">Recommended: <a href="https://www.pianobooster.org/download.html" target="_blank" rel="noopener noreferrer">FluidR3 GM</a> by Frank Wen (external download, 148 MB, MIT). Download the SF2 file separately, extract if necessary, then choose OPEN SOUNDFONT. No banks are included or fetched automatically.</p>
-  </details>
-
-  <details class="utility-panel midi-strip" data-panel="midi-options">
-    <summary>MIDI Options</summary>
-    <div class="midi-controls"><button id="saveMidi" type="button" disabled>SAVE MIDI COPY</button></div>
-    <div class="midi-playback-options"><label><input type="checkbox" id="midiLoop" checked> Loop MIDI</label><label><input type="checkbox" id="midiReturn" checked> Return to keyboard on playback</label></div>
-    <div id="midiVoiceOptions" class="midi-voice-options" hidden><label for="midiOverride">MIDI VOICE <select id="midiOverride"><option value="original">Original instruments</option></select></label><p class="midi-note">Choose which melodic channels follow VOICE. Changes apply to the next notes, without restarting playback.</p></div>
-    <div id="midiLegend" class="midi-legend" aria-label="MIDI channel colours" hidden></div>
-    <p class="midi-note">Key colours identify MIDI channels. Shared pitches show split colours; percussion and out-of-range notes are not lit.</p>
-  </details>
-
-  <details class="song-builder utility-panel" data-panel="song-builder">
-    <summary>SONG BUILDER <span>Make your own music</span></summary>
-    <p class="compose-intro">Choose a style, generate an arrangement, and edit any chord or melody note. Play it back or save a MIDI file.</p>
-    <div class="compose-settings">
-      <label>STYLE <select id="composeStyle"></select></label>
-      <label>FEEL <select id="composeFeel" aria-label="Arrangement feel"></select></label>
-      <label>KEY <select id="composeKey"></select></label>
-      <label>CHORD PATTERN <select id="composeProgress"></select></label>
-      <label>LENGTH <select id="composeBars"><option value="4">4 bars</option><option value="8">8 bars</option><option value="16">16 bars</option></select></label>
-      <label>TEMPO (BPM) <input id="composeTempo" type="number" min="60" max="180" value="112"></label>
-      <button type="button" id="composeGenerate">NEW ARRANGEMENT</button>
-    </div>
-    <p class="compose-hint">Key, chord pattern and length are applied by NEW ARRANGEMENT, which replaces the current notes. Style, tempo and feel apply at playback. Natural adds subtle groove; Expressive adds stronger variation; Original retains the earlier arrangement engine.</p>
-    <div class="compose-actions"><button id="composePlay" type="button">PLAY SONG</button><button id="composeMelody" type="button" title="Keep the chord progression and replace the melody">NEW MELODY</button><button id="composeHarmony" type="button">NEW CHORDS + MELODY</button><button id="composeSave" type="button">EXPORT SONG MIDI</button></div>
-    <label class="compose-scroll"><input type="checkbox" id="composeReturn" checked> Return to keyboard on playback</label>
-    <details class="compose-mixer utility-disclosure" data-panel="mixer" open><summary>Instruments and mixer</summary><div id="composeTracks" class="compose-tracks" aria-label="Song parts"></div></details>
-    <div class="compose-overview"><div class="compose-overview-heading"><span>SONG STRUCTURE <output id="composeLengthReadout"></output></span><div><button id="composeUndo" type="button" disabled>UNDO</button> <button id="composeRedo" type="button" disabled>REDO</button></div></div><div id="composeSections" aria-label="Song sections"></div><div class="compose-actions section-actions"><label>SECTION <select id="sectionType"><option>Intro</option><option selected>Verse</option><option>Chorus</option><option>Bridge</option><option>Ending</option></select></label><button id="appendSection" type="button">APPEND SECTION</button><button id="composeDuplicate" type="button" title="Duplicate the selected section directly after itself">DUPLICATE SECTION</button><button id="removeSection" type="button">REMOVE LAST SECTION</button></div></div>
-    <details class="compose-editor" data-panel="notes" open><summary>Edit chords and melody</summary>
-    <div class="compose-table-wrap"><table class="compose-table"><thead><tr><th>BAR</th><th>CHORD</th><th>BEAT 1</th><th>BEAT 2</th><th>BEAT 3</th><th>BEAT 4</th></tr></thead><tbody id="composeRows"></tbody></table></div></details>
-    
-    <p class="compose-hint">NEW MELODY keeps your chords. NEW CHORDS + MELODY selects a different chord pattern and generates a matching melody, keeping the song length, sections, instruments and tempo.</p>
-    <details class="compose-tools utility-disclosure" data-panel="project-audio" open><summary>Project and audio export</summary>
-      <div class="compose-actions"><button id="projectSave" type="button">SAVE PROJECT</button><button id="projectOpen" type="button">OPEN PROJECT</button><input id="projectFile" type="file" accept=".ek1,application/json" hidden></div>
-      <div class="compose-export-settings"><label>FORMAT <select id="audioFormat"><option value="wav">WAV (lossless)</option><option value="mp3">MP3 (compressed)</option></select></label><label>SAMPLE RATE <select id="audioRate"><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option></select></label><label id="wavBitsLabel">BIT DEPTH <select id="audioBits"><option value="16">16-bit</option><option value="24">24-bit</option></select></label><label id="mp3RateLabel" hidden>BITRATE <select id="mp3Rate"><option value="128">128 kbps</option><option value="192">192 kbps</option><option value="256">256 kbps</option><option value="320" selected>320 kbps</option></select></label><button id="exportAudio" type="button">EXPORT AUDIO</button></div>
-      <button type="button" id="cancelExport" hidden>CANCEL EXPORT</button><progress id="audioProgress" max="1" value="0" hidden aria-label="Audio export progress"></progress><p class="compose-hint">Audio uses the loaded SoundFont, or Classic sounds if none is loaded. MP3 uses the bundled LAME encoder. Projects store notes and settings, not the SoundFont file.</p>
+  <section class="utilities" aria-label="Keyboard tools and help">
+    <details class="sound-options utility-panel" data-panel="sound-options"><summary>Sound Options</summary>
+      <p id="demoSound" class="midi-note" role="status" aria-live="polite">Demo playback: Classic</p>
+        <div class="sound-options-row"><button id="favouriteVoice" type="button" aria-pressed="false">FAVOURITE CURRENT VOICE</button><label>FAVOURITES <select id="favouriteList" disabled aria-label="Favourite instruments"><option value="">No favourites yet</option></select></label></div>
+        <div class="sound-options-row"><label>ROOM REVERB <output id="effect-reverbValue" for="effect-reverb">0%</output><input id="effect-reverb" type="range" min="0" max="100" value="0"></label><label>CHORUS <output id="effect-chorusValue" for="effect-chorus">0%</output><input id="effect-chorus" type="range" min="0" max="100" value="0"></label></div>
+        <label class="demo-follow"><input type="checkbox" id="demoFollow" checked> Use selected voice for demos</label>
+        <label class="demo-follow"><input type="checkbox" id="demoLoop" checked> Loop demos</label>
+        <div class="midi-controls"><button id="closeBank" type="button" disabled>REMOVE SOUNDFONT</button></div>
     </details>
-    <p id="composeStatus" role="status" aria-live="polite">Your first arrangement is ready to play. Changes are kept until you close or reload the page.</p>
-  </details>
 
+    <details class="utility-panel midi-strip" data-panel="midi-options">
+      <summary>MIDI Options</summary>
+      <div class="midi-controls"><button id="saveMidi" type="button" disabled>SAVE MIDI COPY</button></div>
+      <div class="midi-playback-options"><label><input type="checkbox" id="midiLoop" checked> Loop MIDI</label></div>
+      <div id="midiVoiceOptions" class="midi-voice-options" hidden><label for="midiOverride">MIDI VOICE <select id="midiOverride"><option value="original">Original instruments</option></select></label><p class="midi-note">Choose which channels use your voice.</p></div>
+      <div id="midiLegend" class="midi-legend" aria-label="MIDI channel colours" hidden></div>
 
+    </details>
 
-  <details class="under-keyboard utility-panel" data-panel="playing-help"><summary>Playing Help</summary>
-    <p class="play-hint"><strong>Just play.</strong> Use the keys above, or your computer keyboard: <kbd>Z</kbd> = middle C (C4), <kbd>X</kbd> = D4, <kbd>C</kbd> = E4, <kbd>Q</kbd> = C5. The two rows cover C4 to B5, including the black keys. Use <kbd>[</kbd> and <kbd>]</kbd> to shift the computer keyboard down or up an octave.</p>
-    <p class="small-print">Choose a voice and play, or press DEMO for one of five original songs. AUTO CHORD uses the lowest octave. Recording is temporary until you close or reload the page.</p>
-  </details>
-  <footer><p>Electronic Keyboard - Model EK-1 - &copy; 2026 NixMcRetro and contributors.</p><p>Original application: <a href="LICENSE">GPL-3.0-or-later</a>, without warranty. <a href="https://github.com/NixMcRetro/EK-1">Source code</a> - <a href="THIRD-PARTY-NOTICES.txt">Licences and credits</a>.</p><p>MP3 encoding: <a href="https://lame.sourceforge.io/">LAME</a> / <a href="https://github.com/zhuker/lamejs">lamejs 1.2.1</a> (LGPL). Encoder source included in the offline ZIP. Not affiliated with Casio or Yamaha.</p></footer>
+    <details class="song-builder utility-panel" data-panel="song-builder">
+      <summary>Song Builder</summary>
+      <div class="compose-settings">
+        <label>STYLE <select id="composeStyle"></select></label>
+        <label>FEEL <select id="composeFeel" aria-label="Arrangement feel"></select></label>
+        <label>KEY <select id="composeKey"></select></label>
+        <label>CHORD PATTERN <select id="composeProgress"></select></label>
+        <label>LENGTH <select id="composeBars"><option value="4">4 bars</option><option value="8">8 bars</option><option value="16">16 bars</option></select></label>
+        <label>TEMPO (BPM) <input id="composeTempo" type="number" min="60" max="180" value="112"></label>
+        <button type="button" id="composeGenerate">NEW ARRANGEMENT</button>
+      </div>
+      <p class="compose-hint">New Arrangement replaces your notes.</p>
+      <div class="compose-actions"><button id="composePlay" type="button">PLAY SONG</button><button id="composeMelody" type="button" title="Keep the chord progression and replace the melody">NEW MELODY</button><button id="composeHarmony" type="button">NEW CHORDS + MELODY</button><button id="composeSave" type="button">EXPORT SONG MIDI</button><button id="composeUndo" type="button" disabled>UNDO</button> <button id="composeRedo" type="button" disabled>REDO</button></div>
+      <details class="compose-mixer utility-disclosure" data-panel="mixer"><summary>Instruments and Mixer</summary><div id="composeTracks" class="compose-tracks" aria-label="Song parts"></div></details>
+      <details class="utility-disclosure" data-panel="structure"><summary>Song Structure</summary>
+      <div class="compose-overview"><div class="compose-overview-heading"><span>LENGTH <output id="composeLengthReadout"></output></span></div><div id="composeSections" aria-label="Song sections"></div><div class="compose-actions section-actions"><label>SECTION <select id="sectionType"><option>Intro</option><option selected>Verse</option><option>Chorus</option><option>Bridge</option><option>Ending</option></select></label><button id="appendSection" type="button">APPEND SECTION</button><button id="composeDuplicate" type="button" title="Duplicate the selected section directly after itself">DUPLICATE SECTION</button><button id="removeSection" type="button">REMOVE LAST SECTION</button></div></div>
+      </details>
+      <details class="compose-editor" data-panel="notes"><summary>Chords and Melody</summary>
+      <div class="compose-table-wrap"><table class="compose-table"><thead><tr><th>BAR</th><th>CHORD</th><th>BEAT 1</th><th>BEAT 2</th><th>BEAT 3</th><th>BEAT 4</th></tr></thead><tbody id="composeRows"></tbody></table></div></details>
+
+      <details class="compose-tools utility-disclosure" data-panel="project-audio"><summary>Save and Export</summary>
+        <div class="compose-actions"><button id="projectSave" type="button">SAVE PROJECT</button><button id="projectOpen" type="button">OPEN PROJECT</button><input id="projectFile" type="file" accept=".ek1,application/json" hidden></div>
+        <div class="compose-export-settings"><label>FORMAT <select id="audioFormat"><option value="wav">WAV (lossless)</option><option value="mp3">MP3 (compressed)</option></select></label><label>SAMPLE RATE <select id="audioRate"><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option></select></label><label id="wavBitsLabel">BIT DEPTH <select id="audioBits"><option value="16">16-bit</option><option value="24">24-bit</option></select></label><label id="mp3RateLabel" hidden>BITRATE <select id="mp3Rate"><option value="128">128 kbps</option><option value="192">192 kbps</option><option value="256">256 kbps</option><option value="320" selected>320 kbps</option></select></label><button id="exportAudio" type="button">EXPORT AUDIO</button></div>
+        <button type="button" id="cancelExport" hidden>CANCEL EXPORT</button><progress id="audioProgress" max="1" value="0" hidden aria-label="Audio export progress"></progress><p class="compose-hint">Save your project before leaving. Keep the SoundFont separately.</p>
+      </details>
+      <p id="composeStatus" role="status" aria-live="polite"></p>
+    </details>
+
+    <details class="under-keyboard utility-panel quick-start" data-panel="playing-help"><summary>Quick Start</summary>
+      <ol class="play-hint">
+        <li>Choose a <b>Voice</b> and tap the keys.</li>
+        <li><span id="rhythmTip">Press <b>Start</b> for a rhythm.</span><span id="beatTip" hidden>Press <b>Play beat</b> to hear your SU-1 beat.</span></li>
+        <li><span id="keyTip">On a computer, <b>Z</b> plays middle C.</span><span id="birdTip" hidden>Press <b>Bird keys</b> to play your pads on C4–B4.</span></li>
+      </ol>
+    </details>
+  </section>
+  <footer>
+    <span>EK-1 &copy; 2026 NixMcRetro and contributors</span>
+    <a href="LICENSE">GPL-3.0-or-later</a>
+    <a href="https://github.com/NixMcRetro/EK-1">Source code</a>
+    <a href="THIRD-PARTY-NOTICES.txt">Licences and Credits</a>
+  </footer>
 </main>
 </body>
 </html>

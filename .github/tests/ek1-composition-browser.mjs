@@ -21,6 +21,11 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(pathToFileURL(resolve('index.html')).href);
  await page.locator('[data-panel="song-builder"] > summary').click();
+ for(const panel of ['mixer','structure','notes','project-audio']){
+   const detail=page.locator('[data-panel="'+panel+'"]');
+   assert.equal(await detail.getAttribute('open'),null);
+   await detail.locator('summary').click();
+ }
  await page.locator('[data-panel="sound-options"] > summary').click();
   await page.waitForFunction(()=>!!window.EK1Composer&&!!window.EK1AudioExport);
   assert(await page.locator('#composeTracks').isVisible());
@@ -78,13 +83,12 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   await first.selectOption(String((Number(await first.inputValue())+1)%7));
   assert(await page.locator('#composeRedo').isDisabled());await page.locator('#composeUndo').click();
   assert.deepEqual(await chords(),before);
-  assert(await page.locator('#composeReturn').isChecked());
+  assert.equal(await page.locator('#composeReturn').count(),0);
+  const scroll=await page.locator('#composePlay').evaluate(el=>{el.scrollIntoView({block:'center'});return scrollY;});
   await page.locator('#composePlay').click();
   await page.waitForFunction(()=>EK1.state.composing);
-  await page.waitForFunction(()=>document.activeElement===document.querySelector('.keyboard-scroll'));
-  await page.locator('#stop').click();
-  await page.locator('#composeReturn').uncheck();await page.locator('#composePlay').click();
-  await page.waitForFunction(()=>EK1.state.composing);assert(await page.locator('#composePlay').evaluate(el=>document.activeElement===el)||!(await page.locator('.keyboard-scroll').evaluate(el=>document.activeElement===el)));
+  assert.equal(await page.evaluate(()=>scrollY),scroll);
+  assert(await page.evaluate(()=>document.activeElement!==document.querySelector('.keyboard-scroll')));
   await page.locator('#stop').click();
   await page.waitForFunction(()=>EK1.state.transport==='stopped');
   assert(await page.locator('#effect-reverb').isVisible());

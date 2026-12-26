@@ -47,7 +47,6 @@ for(const [name,type] of Object.entries({chromium,webkit})){
   }
   await page.locator('#midiFile').setInputFiles({name:'long-tempo-map-fixture.mid',mimeType:'audio/midi',buffer:Buffer.from(bytes)});
   await page.waitForFunction(()=>EK1.state.midiNotes===2);
-  await page.locator('#midiReturn').uncheck();
   await page.locator('#midiLoop').check();
   for(const mode of ['soundfont','fm','classic']){
    if(mode==='classic'){await page.locator('#closeBank').click();await page.waitForFunction(()=>!EK1.state.soundfont);}

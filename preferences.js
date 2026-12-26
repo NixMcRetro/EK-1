@@ -10,6 +10,11 @@
   } catch (_) { /* Storage may be unavailable for local files or private browsing. */ }
   const panels=[...document.querySelectorAll('details[data-panel]')];
   const previous=stored.panels&&typeof stored.panels==='object'?stored.panels:{};
+  // Earlier versions saved all three open defaults on any panel change.
+  // Keep individual choices, but retire that initial all-open layout.
+  if(!('structure' in previous)&&previous.mixer&&previous.notes&&previous['project-audio']){
+    for(const key of ['mixer','notes','project-audio'])delete previous[key];
+  }
   for(const panel of panels){
     if(typeof previous[panel.dataset.panel]==='boolean')panel.open=previous[panel.dataset.panel];
   }
