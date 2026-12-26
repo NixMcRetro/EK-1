@@ -1,7 +1,7 @@
 EK-1 - Third-Party Software and Sound Bank Notices
 
-For the v1.0.3 offline release, see the included vendor/sources/ folder or
-https://github.com/NixMcRetro/EK-1/tree/v1.0.3/vendor/sources
+For the v1.1.0 offline release, see the included vendor/sources/ folder or
+https://github.com/NixMcRetro/EK-1/tree/v1.1.0/vendor/sources
 
 Original EK-1 application: GPL-3.0-or-later (see LICENSE). Third-party works
 retain their own licences, permissions and disclaimers. No restriction on
@@ -58,3 +58,9 @@ private regression fixture, not part of the distribution.
 
 All third-party names are used solely for factual attribution. No affiliation
 or endorsement by Casio, Yamaha, Spessasus, OpenMPT, or LAME is claimed.
+
+stepup/ contains StepUp SU-1 code from NixMcRetro/SU-1
+commit a053848dd62998bb2751ccb5a6be36a1d9aa289e, GPL-3.0-only.
+The MMS-1 integration adds live pads to performance-export.js and adapts
+the build script for this directory.
+The combined distribution uses GPL version 3. See LICENSE.
