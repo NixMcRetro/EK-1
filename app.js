@@ -655,6 +655,7 @@
     clearTimeout(recordTimer); recordTimer = null;
     for (const e of take) if (e.length === null) e.length = Math.max(.08, ctx.currentTime - takeStart - e.t);
     reflectButtons();
+    document.dispatchEvent(new Event('mms-edit'));
     show('RECORDING SAVED', take.length + ' NOTES - PLAY BACK OR CLEAR');
   }
   async function toggleRecord() {
@@ -1290,5 +1291,103 @@
     outputPeak(){if(!outputMeter)return 0;const samples=new Float32Array(outputMeter.fftSize);outputMeter.getFloatTimeDomainData(samples);return samples.reduce((peak,n)=>Math.max(peak,Math.abs(n)),0);},
     demoBars: index => SONGS[index]?.bars,
     parseBar
+  });
+  // A user gesture starts Web Audio. Build the matching kit locally from approved references.
+  let studioGeneration=null,studioSong=null;
+  window.MMS?.mount('ek',{
+    read(project){
+      if(recording || bankLoading)throw Error('Finish recording or loading audio first.');
+      if(take.length>4096)throw Error('Export your take as MIDI before clearing it. Studio supports 4096 notes.');
+      project.keyboard={fm:{...fmSettings},voice:$('tone').value,level:backingVolume,loop:$('midiLoop').checked,
+        take:take.map(n=>({...n,studio:n.studio===true || (studioGeneration!==null && n.bankGeneration===studioGeneration)}))};
+    },
+    load(project,add,status){
+      const saved=project.keyboard;
+      if(saved){
+        const settings=value=>({
+          attack:Math.min(4,Math.max(.25,Number(value?.attack)||1)),
+          release:Math.min(4,Math.max(.25,Number(value?.release)||1)),
+          brightness:Math.min(2,Math.max(0,Number(value?.brightness??1)||0))
+        });
+        Object.assign(fmSettings,settings(saved.fm));
+        if(saved.level>=0 && saved.level<=1 && typeof saved.level==='number'){
+          $('backingVolume').value=saved.level*100;
+          $('backingVolume').dispatchEvent(new Event('input'));
+        }
+        $('midiLoop').checked=saved.loop===true;
+        if([...$('tone').options].some(o=>o.value===saved.voice)){
+          $('tone').value=saved.voice; selectVoice();
+        }
+        const inRange=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max;
+        if(Array.isArray(saved.take)&&saved.take.length<=4096 && saved.take.every(n=>n&&
+          Number.isInteger(n.midi)&&inRange(n.midi,127)&&Number.isInteger(n.tone)&&inRange(n.tone,19)&&
+          inRange(n.t,121)&&inRange(n.length,121))){
+          take=saved.take.map(({midi,tone,t,length,studio,fm})=>{
+            const note={midi,tone,t,length,studio:studio===true};
+            if(Number.isInteger(fm?.index)&&EK1FM.presets[fm.index]){
+              note.fm={index:fm.index,settings:settings(fm.settings)};
+              note.program=EK1FM.presets[fm.index].program;
+            }
+            return note;
+          });
+          reflectButtons();
+        }
+      }
+      if(!project.pattern || !MMS.slots(project.pattern).some(Boolean))return 'Choose sounds in SB-1 to play birds.';
+      const pattern=StepUpExchange.importPattern(JSON.stringify(project.pattern));
+      const hasBeat=pattern.tracks.some(t=>t.events.length&&!t.mute);
+      let lead=$('tone').value;
+      let busy=false;
+      function action(label,backing){
+        add(label,async()=>{
+          if(busy||recording||bankLoading)return;
+          if(bank && bankGeneration!==studioGeneration && !confirm('Replace the current SoundFont with the bird kit?'))return;
+          if(backing && importedMidi && importedMidi!==studioSong && !confirm('Replace the current MIDI song with this beat?'))return;
+          if(engine!=='soundfont')lead=$('tone').value;
+          const existingBank=bank,existingSong=importedMidi;
+          busy=true;
+          try{
+            if(!await audio())throw Error('Enable audio and try again.');
+            if(bank && bankGeneration===studioGeneration){
+              if(!backing){
+                $('tone').value='sf-0';selectVoice();
+                status('Bird keyboard ready · hold C4–B4 to play occupied pads.');
+                return;
+              }
+              if(studioSong && importedMidi===studioSong){
+                await playMidi();
+                status(transport?.type==='midi'?'Playing backing':'Backing stopped');
+                return;
+              }
+            }
+            status('Preparing the flock…');
+            const decoder=new OfflineAudioContext(2,1,44100);
+            const {store}=await StepUpBorb.prepare({pattern,decode:b=>decoder.decodeAudioData(b),localBytes:0});
+            const resolve=ref=>ref.source==='soundborb'?store.resolve({source:'local',id:StepUpBorb.key(ref)}):null;
+            const result=backing?StepUpPerformance.exportPerformance(pattern,resolve,project.master/100,{livePads:true}):null;
+            const bytes=result?.soundfont||StepUpSoundFont.exportSoundFont(pattern,resolve).bytes;
+            if(bank!==existingBank||importedMidi!==existingSong)throw Error('The bank or song changed. Try again.');
+            const file=new File([bytes],'MMS-1.sf2');
+            if(recording||bankLoading)throw Error('Finish recording or loading first.');
+            await loadBank(file);
+            if(bankFileRef!==file)throw Error($('bankStatus').textContent);
+            studioGeneration=bankGeneration;studioSong=null;
+            for(const note of take)if(note.studio)note.bankGeneration=studioGeneration;
+            if(backing){
+              await openMidi(new File([result.midi],'MMS-1.mid'));
+              if(importedMidi===existingSong)throw Error($('midiStatus').textContent);
+              studioSong=importedMidi;
+              $('tone').value=lead;selectVoice();
+              $('midiLoop').checked=saved?.loop!==false;
+              await playMidi();
+              status('Playing backing · choose a lead voice or press Stop.');
+            }else status('Bird keyboard ready · hold C4–B4 to play occupied pads.');
+          }catch(e){status(e.message);}finally{busy=false;document.dispatchEvent(new Event('mms-edit'));}
+        });
+      }
+      if(hasBeat)action('Play / Stop Backing',true);
+      action('Bird Keyboard · C4–B4',false);
+      return hasBeat?'Play the backing and jam along, or play the birds yourself.':'Select Bird Keyboard to load your sounds.';
+    }
   });
 })();
