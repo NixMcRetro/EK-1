@@ -600,3 +600,27 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
 .instrument .mobile-key-nav span{color:#d0dbca}
 @media(max-width:900px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.upper-strip{grid-template-columns:minmax(0,1fr)}}
+
+/* On the hosted instrument keep keys within reach before demo and file controls. */
+.nameplate:has(#mms) .maker {flex:none;white-space:nowrap}
+.nameplate:has(#mms) :is(.model-number,.product-spec){display:none}
+.nameplate:has(#mms) .model-meta {flex:none}
+.nameplate:has(#mms) .appearance-control span{display:none}
+.instrument>.button-panel{background:var(--face);border:1px solid #626963;padding:12px}
+@media(max-width:1250px){
+  .nameplate:has(#mms){flex-wrap:wrap;gap:8px}
+  .nameplate #mms{order:3;width:100%;margin:0}
+  .nameplate #mms .routes{flex:1}
+  .nameplate #mms .routes button{flex:1}
+}
+@media(max-width:620px){
+  .nameplate:has(#mms){padding:6px 0}
+  .nameplate:has(#mms) .version{display:none}
+  .workbench:has(#mms){padding:5px}
+  .instrument:has(#mms) .faceplate{padding:8px}
+  .instrument:has(#mms) .settings{padding-block:9px;gap:8px}
+}
+@media(max-width:370px){
+  .nameplate:has(#mms) .product-type{font-size:8px}
+  .nameplate:has(#mms) .maker{gap:4px}
+}

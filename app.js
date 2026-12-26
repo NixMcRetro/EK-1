@@ -237,7 +237,7 @@
     $('playDemo').textContent = transport?.type === 'demo' ? 'DEMO ■' : 'DEMO';
     $('playDemo').disabled = bankLoading || recording;
     $('pause').disabled=!transport||recording||bankLoading||pauseBusy;
-    $('pause').textContent=paused?'RESUME ▶':'PAUSE Ⅱ';$('pause').setAttribute('aria-pressed',String(paused));
+    $('pause').textContent=paused?'RESUME ►':'PAUSE II';$('pause').setAttribute('aria-pressed',String(paused));
     $('demoSound').textContent='Demo backing: '+(bank?'SoundFont':'Classic')+' - Lead: '+(followDemoVoice?voiceLabel():'Original');
     $('startRhythm').textContent = transport?.type === 'rhythm' ? 'PLAYING' : 'START';
     $('record').textContent = recording ? '■ STOP REC' : '● REC';
@@ -1294,6 +1294,17 @@
   });
   // A user gesture starts Web Audio. Build the matching kit locally from approved references.
   let studioGeneration=null,studioSong=null;
+  if(location.pathname.startsWith('/projects/ek-1/')){
+    const compact=matchMedia('(max-width: 900px)');
+    const controls=document.querySelector('.button-panel');
+    const original=controls.parentElement;
+    function placeControls(){
+      if(compact.matches) document.querySelector('.mobile-key-nav').after(controls);
+      else original.append(controls);
+    }
+    compact.addEventListener('change',placeControls);
+    placeControls();
+  }
   window.MMS?.mount('ek',{
     read(project){
       if(recording || bankLoading)throw Error('Finish recording or loading audio first.');
