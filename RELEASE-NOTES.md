@@ -1,7 +1,7 @@
-# EK-1 v1.3.0
+# EK-1 v1.4.0
 
-Send a bird beat from StepUp SU-1 and press **Play beat** on the hosted keyboard. Play a lead voice, choose **Bird keys** to play the occupied pads on C4–B4, or press **Stop beat** to end the backing.
+MIDI and Song Builder playback now leave the page where you are. The automatic return to the keyboard and its checkboxes have been removed.
 
-Main and backing volume now start at 100%. Check device volume before playing, especially with headphones. The studio remembers your keyboard mix with the project.
+Open **Quick Start** for three short tips. In Song Builder, expand just the mixer, song structure, note editor or export tools you need.
 
-The offline keyboard works independently. Extract the whole ZIP before opening index.html. Shared projects require the hosted studio and access to the flock recordings.
+Extract the entire ZIP and open index.html to play offline. On mcretro.net, Quick Start also shows how to play along with a StepUp SU-1 beat and use Bird keys for your SoundBorb SB-1 pads.

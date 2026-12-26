@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Electronic Keyboard (Model EK-1) v1.3.0. Original, offline-capable Web Audio instrument. */
+/* Electronic Keyboard (Model EK-1) v1.4.0. Original, offline-capable Web Audio instrument. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const VERSION = '1.3.0';
+  const VERSION = '1.4.0';
   const FIRST = 48, LAST = 96, STEPS_PER_BAR = 16;
   const SHARPS = new Set([1, 3, 6, 8, 10]);
   const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -776,13 +776,6 @@
     }
     stopTransport(false);show('MIDI FINISHED','PRESS PLAY TO REPEAT');
   }
-  function returnToKeyboard(){
-    const instrument=document.querySelector('.instrument'),keys=document.querySelector('.keyboard-scroll');
-    const target=instrument.getBoundingClientRect().height>window.innerHeight?keys:instrument;
-    keys.focus({preventScroll:true});
-    // Immediate navigation avoids focus/scroll animation conflicts in Safari.
-    target.scrollIntoView({block:target===keys?'center':'start',behavior:'instant'});
-  }
   // Adjustable transports use one ordered score-time event queue. No
   // irreversible future note-off automation is submitted: held voices and
   // samples release when their authored off event becomes due. This permits
@@ -971,7 +964,6 @@
     beginScoreClock(transport);
     loop=setInterval(midiTick,10);reflectButtons();
     midiDisplay(transport);midiTick();
-    if($('midiReturn').checked)returnToKeyboard();
   }
   async function playComposition(bytes){
     if(recording||bankLoading)throw Error('Finish recording or loading the bank first.');
@@ -1289,7 +1281,6 @@
     tones: TONES.length,
     rhythms: RHYTHMS.length,
     demos: SONGS.length,
-    returnToKeyboard,
     get state() { return { demoLoop:$('demoLoop').checked,demoRepeats:transport?.type==='demo'?(transport.repeatCount||0):0,demoCycleStart:transport?.type==='demo'?transport.start:null,backingVolume, accompanimentEngine:transport?.type==='rhythm'?(transport.sampleBank?'soundfont':'classic'):null, backingSampleKeys:bank?[1,2,3,9].reduce((sum,c)=>sum+bank.songChannelKeys(c),0):0, sampleChordKeys:bank?.songChannelKeys(1)||0,sampleBassKeys:bank?.songChannelKeys(2)||0,sampleDrumKeys:bank?.songChannelKeys(9)||0,midiLoop:$('midiLoop').checked,midiRepeats:transport?.repeatCount||0,midiOverride, lastMidiOverride:transport?.lastOverride||null, keyboardOctave, paused, followDemoVoice, audioTime:ctx?.currentTime||0, demoLeadEngine:transport?.type==='demo'?(followDemoVoice?engine:(transport.sampleBank?'soundfont':'classic')):null, transport: transport?.type || 'stopped', recording, composing:!!transport?.composing, takeNotes: take.length, demoIndex: demoIndex(), demoEngine:transport?.type==='demo'?(transport.sampleBank?'soundfont':'classic'):null, demoLeadKeys:transport?.type==='demo'&&transport.sampleBank?transport.sampleBank.songChannelKeys(0):0, autoChord, melodyOff, midiNotes: importedMidi?.notes.length || 0, midiChannels: importedMidi?.channels.length || 0, soundfont: !!bank, bankLoading, bankPresets: bank?.presets.length || 0, sampleVoices: bank?.voices || 0, sampleKeys:bank?.songKeys||0, midiPosition:transport?.type==='midi'?scorePosition(transport):0, scorePosition:transport?.scoreClock?scorePosition(transport):null, tempoRate:transport?.scoreClock?.rate??1, effectiveBpm:transport?.scoreClock?scoreBpm(transport):tempo, scoreHeld:transport?.scoreNotes?.size||0, engine, fmEnabled:engine==='fm', fmIndex, fmPresets:EK1FM.presets.length, fmSettings:{...fmSettings} }; },
     demoEvents: index => SONGS[index]?.events.map(e => ({...e})),
     demoArrangement,
@@ -1406,6 +1397,10 @@
           }catch(e){status(e.message);}finally{busy=false;document.dispatchEvent(new Event('mms-edit'));}
         });
       }
+      $('rhythmTip').hidden=hasBeat;
+      $('beatTip').hidden=!hasBeat;
+      $('keyTip').hidden=true;
+      $('birdTip').hidden=false;
       if(hasBeat)action('Play / Stop Backing',true);
       action('Bird Keyboard · C4–B4',false);
       return hasBeat?'Play the backing and jam along, or play the birds yourself.':'Press Bird keys to play the pads on C4–B4.';

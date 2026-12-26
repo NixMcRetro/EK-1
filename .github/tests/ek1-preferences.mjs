@@ -28,7 +28,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
   await page.locator('[data-panel="song-builder"] > summary').click();
   const available=await page.evaluate(k=>{try{localStorage.setItem(k+'.probe','1');localStorage.removeItem(k+'.probe');return true;}catch{return false;}},key);
   if(available){
-    await page.waitForFunction(k=>{try{const v=JSON.parse(localStorage.getItem(k));return !('theme' in v)&&v.panels.mixer===false&&v.panels['sound-options']===false&&v.panels['song-builder']===false;}catch{return false;}},key);
+    await page.waitForFunction(k=>{try{const v=JSON.parse(localStorage.getItem(k));return !('theme' in v)&&v.panels.mixer===true&&v.panels['sound-options']===false&&v.panels['song-builder']===false;}catch{return false;}},key);
     // Existing installs can still have a light theme in storage.
     await page.evaluate(k=>localStorage.setItem(k, JSON.stringify({...JSON.parse(localStorage.getItem(k)), theme:'light'})), key);
     await page.reload();
@@ -36,8 +36,14 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
     assert.equal(await page.locator('details[data-panel="song-builder"]').getAttribute('open'),null);
     assert.equal(await page.locator('details[data-panel="sound-options"]').getAttribute('open'),null);
     await page.locator('[data-panel="song-builder"] > summary').click();
-    assert(!(await page.locator('#composeTracks').isVisible()));
-    assert(await page.locator('#composeRows').isVisible());
+    assert(await page.locator('#composeTracks').isVisible());
+    assert(!(await page.locator('#composeRows').isVisible()));
+    await page.evaluate(k=>localStorage.setItem(k,JSON.stringify({panels:{
+      'song-builder':true,mixer:true,notes:true,'project-audio':true
+    }})),key);
+    await page.reload();
+    assert(await page.locator('#composePlay').isVisible());
+    assert.equal(await page.locator('.song-builder details[open]').count(),0);
   }else console.log(name,'file storage unavailable; persistence skipped');
   for(const width of [1280,768,390,320]){
     await page.setViewportSize({width,height:900});

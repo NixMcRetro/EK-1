@@ -13,7 +13,7 @@ try{
  assert(await page.evaluate(()=>['openBank','openMidi','playMidi'].every(id=>document.querySelector('.instrument').contains(document.getElementById(id)))));
  await page.locator('[data-panel="midi-options"] > summary').click();
  assert(await page.locator('#midiLoop').isChecked());
- assert(await page.locator('#midiReturn').isChecked());
+ assert.equal(await page.locator('#midiReturn').count(),0);
  const bytes=EK1MIDI.encodeTake([{midi:60,t:0,length:.45,tone:0},{midi:64,t:.45,length:.45,tone:10}]);
  await page.locator('#midiFile').setInputFiles({name:'loop.mid',mimeType:'audio/midi',buffer:Buffer.from(bytes)});
  await page.waitForFunction(()=>EK1.state.midiNotes===2);
@@ -21,11 +21,13 @@ try{
  assert.match(await page.locator('#displaySub').textContent(),/MIDI READY/);
  for(const sampled of [false,true]){
   if(sampled){await page.locator('#bankFile').setInputFiles({name:'fixture.sf2',mimeType:'application/octet-stream',buffer:testSoundFont()});await page.waitForFunction(()=>EK1.state.soundfont&&!EK1.state.bankLoading);}
-  await page.locator('#midiLoop').check();await page.locator('#midiReturn').check();
+  await page.locator('#midiLoop').check();
   await page.locator('#midiOverride').selectOption('all');
+  const scroll=await page.locator('#playMidi').evaluate(el=>{el.scrollIntoView({block:'center'});return scrollY;});
   await page.locator('#playMidi').click();
-  await page.waitForFunction(()=>EK1.state.transport==='midi'&&document.activeElement===document.querySelector('.keyboard-scroll'));
-  assert(await page.evaluate(()=>{const r=document.querySelector('#keys').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}),'keyboard visible');
+  await page.waitForFunction(()=>EK1.state.transport==='midi');
+  assert(await page.evaluate(()=>document.activeElement!==document.querySelector('.keyboard-scroll')));
+  assert.equal(await page.evaluate(()=>scrollY),scroll);
   await page.waitForFunction(()=>EK1.state.midiRepeats>=1);
   await page.waitForFunction(()=>document.querySelector('#displayMain').textContent==='loop'&&/MIDI 0:\d{2}\//.test(document.querySelector('#displaySub').textContent));
   assert.equal(await page.evaluate(()=>EK1.state.midiOverride),'all');
@@ -35,10 +37,10 @@ try{
   await page.locator('#pause').click();await page.waitForFunction(()=>!EK1.state.paused);
   await page.waitForFunction(n=>EK1.state.midiRepeats>n,before);
   await page.locator('#midiLoop').uncheck();await page.waitForFunction(()=>EK1.state.transport==='stopped');
-  await page.locator('#midiReturn').uncheck();await page.locator('#playMidi').click();
+  await page.locator('#playMidi').click();
   assert(!(await page.locator('.keyboard-scroll').evaluate(el=>el===document.activeElement)));
   await page.locator('#stop').click();await page.waitForFunction(()=>EK1.state.transport==='stopped'&&EK1.state.sampleKeys===0);
   await page.waitForTimeout(1300);assert.equal(await page.evaluate(()=>EK1.state.transport),'stopped');
  }
- assert.deepEqual(errors,[]);console.log('PASS MIDI looping, override retention, pause/resume, opt-outs, STOP and SoundFont section order');
+ assert.deepEqual(errors,[]);console.log('PASS MIDI looping, override retention, pause/resume, stable scroll, STOP and SoundFont section order');
 }finally{await browser.close();}
