@@ -1,4 +1,4 @@
-// Electronic Keyboard (Model EK-1) v1.2.0 browser regression.
+// Electronic Keyboard (Model EK-1) browser regression.
 // Run with: node .github/tests/ek1-browser-smoke.mjs
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
@@ -7,6 +7,7 @@ import {mkdirSync, readFileSync} from 'node:fs';
 import '../../midi.js';
 import {chromium, firefox, webkit} from 'playwright';
 
+const {version} = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
 const url = pathToFileURL(resolve('index.html')).href;
 mkdirSync('artifacts', {recursive:true});
 for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
@@ -18,7 +19,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(url, {waitUntil:'load'});
       await page.waitForFunction(() => !!window.EK1);
-      assert.match(await page.title(),/Electronic Keyboard EK-1 v1\.2\.0/);
+      assert.equal(await page.title(), 'Electronic Keyboard EK-1 v' + version);
       const info = await page.evaluate(() => ({
         version: EK1.version,
         tones: EK1.tones,
@@ -27,7 +28,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
         bars: Array.from({length:EK1.demos}, (_,i) => EK1.demoBars(i)),
         events: Array.from({length:EK1.demos}, (_,i) => EK1.demoEvents(i))
       }));
-      assert.equal(info.version, '1.2.0');
+      assert.equal(info.version, version);
       assert.deepEqual([info.tones,info.rhythms,info.demos], [12,6,5]);
       assert.deepEqual(info.bars, [16,16,16,16,16]);
       for (const [i,events] of info.events.entries()) {
@@ -110,7 +111,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
         assert(clippedKeys <= 2, 'All 49 keys should fit a wide desktop screen');
       }
       // Capture desktop/mobile appearances for human review of the physical design.
-      await page.screenshot({path: 'artifacts/ek1-v1.2.0-' + name + '-' + width + '.png', fullPage:true});
+      await page.screenshot({path: 'artifacts/ek1-v' + version + '-' + name + '-' + width + '.png', fullPage:true});
       await page.locator('#tone').selectOption('5');
       assert.match(await page.locator('#displayMain').textContent(),/TRUMPET/);
       await page.locator('#playDemo').click();
