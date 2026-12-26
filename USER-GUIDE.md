@@ -1,6 +1,6 @@
 # 🎹 EK-1 User Guide
 
-**Version 1.2.0 | Free, open-source, offline browser instrument**
+**Version 1.3.0 | Free, open-source, offline browser instrument**
 
 EK-1 brings the feel of a classic home keyboard to your browser. Play a few notes, experiment with instruments, enjoy the built-in demo songs, or make a song of your own. No music theory required.
 
@@ -14,7 +14,7 @@ EK-1 brings the feel of a classic home keyboard to your browser. Play a few note
 
 No installation, local server, account, terminal, or internet connection is required after downloading. Keep the supporting files beside the HTML file.
 
-**Headphones:** Main volume starts at 50%. Start with low device volume. EK-1 limits digital output peaks, but this cannot guarantee safe headphone loudness.
+**Headphones:** Main volume starts at 100%. Start with low device volume. EK-1 limits digital output peaks, but this cannot guarantee safe headphone loudness.
 
 ## 🎹 Play the keyboard
 
@@ -25,7 +25,7 @@ No installation, local server, account, terminal, or internet connection is requ
 - **MELODY ON / OFF** indicates the current demo melody state; it does not mute arbitrary imported MIDI parts.
 - Open **Sound Options** below the instrument for room reverb, chorus, favourites, demo settings, and removing a SoundFont. Open **MIDI Options** for channel overrides, loop and return settings, and saving the original MIDI. Song Builder and Playing Help also start collapsed; your disclosure preferences are remembered.
 - Open a SoundFont and MIDI in either order, choose your live VOICE, and press PLAY MIDI on the keyboard. MIDI uses the original instrument assignments unless explicitly overridden. The separate recording controls include EXPORT MIDI.
-- BACKING VOLUME (80% by default) balances demo backing and auto accompaniment independently of live melody. Loaded SoundFonts supply auto-accompaniment bass and chords, and percussion when the bank includes drums; otherwise built-in drums are used.
+- BACKING VOLUME (100% by default) balances demo backing and auto accompaniment independently of live melody. Loaded SoundFonts supply auto-accompaniment bass and chords, and percussion when the bank includes drums; otherwise built-in drums are used.
 
 | Computer key | Note or action |
 | --- | --- |
@@ -85,7 +85,9 @@ The page always uses a dark background. Secondary panels start collapsed. EK-1 r
 
 ## 🎛️ Play a StepUp Performance
 
-In [StepUp SU-1](https://mcretro.net/projects/su-1/), use EXPORT PERFORMANCE to create a matching MIDI and SoundFont pair from a sample-only pattern. Extract the ZIP, then open the SF2 and MIDI files in EK-1. Select Original instruments in MIDI Options, keep the original tempo, and turn off Loop MIDI to hear one cycle and its natural tails.
+On mcretro.net, send your pads from SB-1 to SU-1, add steps and choose **Send beat to EK-1**. Press **Play beat** to start the backing. Use a keyboard voice for the melody, or select **Bird keys** to trigger the pads on C4–B4.
+
+For manual file transfer in [StepUp SU-1](https://mcretro.net/projects/su-1/), use EXPORT PERFORMANCE to create a matching MIDI and SoundFont pair from a sample-only pattern. Extract the ZIP, then open the SF2 and MIDI files in EK-1. Select Original instruments in MIDI Options, keep the original tempo, and turn off Loop MIDI to hear one cycle and its natural tails.
 
 ## 🔧 Compatibility and technical notes
 

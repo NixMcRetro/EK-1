@@ -15,7 +15,7 @@ try{
    Audio.prototype.createAnalyser=function(...args){window.__ek1TestAudioContext=this;return createAnalyser.apply(this,args);};
  });
  await page.goto(pathToFileURL(resolve('index.html')).href);
- assert.equal(await page.locator('#backingVolume').inputValue(),'80');
+ assert.equal(await page.locator('#backingVolume').inputValue(),'100');
  assert.equal(await page.evaluate(()=>EK1Levels.SAMPLE_GAIN),1);
  async function waitAudio(seconds){
    const before=await page.evaluate(()=>EK1.state.audioTime);
@@ -30,7 +30,7 @@ try{
      await waitAudio(.05);
      const a=await page.evaluate(()=>({time:EK1.state.audioTime,rms:EK1.outputRms(),peak:EK1.outputPeak()}));
      readings.push(a);sum+=a.rms**2;peak=Math.max(peak,a.peak);
-     assert(peak<=.1752,'default output ceiling '+peak);
+     assert(peak<=.3502,'default output ceiling '+peak);
    }
    return {rms:Math.sqrt(sum/24),peak};
  }

@@ -2,6 +2,12 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.3.0] - Play along
+
+- Start and stop a StepUp beat with Play beat and Stop beat in the hosted studio.
+- Show when a pattern needs editing before it can play as a bird backing.
+- Start main and backing volume at 100% and recall saved levels from a studio project.
+
 ## [1.2.0] - Studio controls
 
 - Add instrument switches and a Projects dialog to the hosted keyboard nameplate.
