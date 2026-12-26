@@ -431,7 +431,6 @@ footer {
 /* Release candidate: usable section labels, visible focus and mobile octave navigation. */
 .compose-table th:first-child{width:68px}.section-bar{overflow-wrap:anywhere}.compose-table select{max-width:100%}.instrument .mobile-key-nav{color:#f1f1e8;padding:6px 10px}.instrument .mobile-key-nav button{color:#222}.song-builder #cancelExport[hidden]{display:none!important}.song-builder #cancelExport{margin-top:8px}.compose-tools a:focus-visible,footer a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:760px){.compose-table th:first-child{width:54px}.compose-table{min-width:420px}}
 
-.compose-scroll{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:12px;font-weight:700}.compose-scroll input{accent-color:#536853}
 
 /* Compact arrangement navigation; the keyboard faceplate stays unchanged. */
 .compose-overview{border-top:1px solid #b4b9ae;padding:8px 0}
@@ -501,7 +500,7 @@ footer {
 .sound-options>summary,.compose-editor>summary,.utility-disclosure>summary{font-size:13px;font-weight:700;line-height:1.5;letter-spacing:0;cursor:pointer;padding:2px 0}
 .sound-options-row{margin:9px 0;align-items:end}
 .sound-options-row label{min-width:150px;max-width:100%}
-.sound-options .demo-follow,.compose-scroll{font-size:13px;font-weight:400;letter-spacing:0}
+.sound-options .demo-follow{font-size:13px;font-weight:400;letter-spacing:0}
 .compose-overview-heading{font-size:11px}
 .compose-table{font-size:12px;min-width:480px}
 .compose-table thead th{font-size:11px}
@@ -532,7 +531,7 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
 :root[data-theme="dark"] :is(.midi-controls button,.song-builder button,.sound-options button,.song-builder select,.song-builder input[type=number],.sound-options select,.midi-voice-options select){background:var(--page-control);color:var(--page-ink);border-color:#6b7a6e}
 :root[data-theme="dark"] :is(.midi-controls button,.song-builder button,.sound-options button):hover:not(:disabled){background:var(--page-control-hover)}
 :root[data-theme="dark"] :is(#composePlay,.song-builder .section-chip[aria-pressed=true],.sound-options button[aria-pressed=true]){background:#87b392;color:#19271d;border-color:#a3c5a9}
-:root[data-theme="dark"] :is(.compose-scroll input,.demo-follow input,.midi-playback-options input,.compose-part input,.sound-options-row input,.compose-tools progress){accent-color:var(--page-accent)}
+:root[data-theme="dark"] :is(.demo-follow input,.midi-playback-options input,.compose-part input,.sound-options-row input,.compose-tools progress){accent-color:var(--page-accent)}
 :root[data-theme="dark"] :is(.midi-strip,.song-builder,.under-keyboard,footer) :focus-visible{outline:2px solid var(--page-accent);outline-offset:2px}
 :root[data-theme="dark"] :is(.midi-strip,.song-builder,.under-keyboard,footer) a{color:var(--page-accent)}
 :root[data-theme="dark"] :is(.midi-strip,.song-builder,.under-keyboard,footer) a:visited{color:#c5b5df}
@@ -573,13 +572,44 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
 .media-cell .control-row button{white-space:normal;max-width:100%}
 .media-cell p,.file-status{margin:5px 0 0;color:#d0dbca;font:11px/1.4 Arial,Helvetica,sans-serif;overflow-wrap:anywhere;min-width:0}
 .file-status:empty{margin:0}
-.utility-panel{display:block;margin:10px 4px 0;padding:8px 0 0;border:0;border-top:1px solid #a5aaa0;color:#303933;font:13px/1.5 Arial,Helvetica,sans-serif}
-.utility-panel>summary{font-size:12px;font-weight:800;letter-spacing:.04em;cursor:pointer;padding:6px 0;min-height:32px}
-.utility-panel[open]>summary{margin-bottom:7px}
-.utility-panel>.midi-controls,.utility-panel>.midi-playback-options,.utility-panel>.midi-voice-options,.utility-panel>.midi-note,.utility-panel>.midi-legend{margin:8px 0}
-.utility-panel>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-:root[data-theme="dark"] .utility-panel{color:var(--page-ink);border-color:var(--page-border)}
-:root[data-theme="dark"] .utility-panel a{color:var(--page-accent)}
+/* Lower controls use the same disclosure rhythm at both levels. */
+.utilities{margin:18px 0 0;border:1px solid var(--page-border);border-radius:5px;background:#2a312e}
+.utilities details{display:block;margin:0;padding:0 14px;border:0;font:14px/1.5 Arial,Helvetica,sans-serif}
+.utilities details+details,.utilities .utility-disclosure{border-top:1px solid var(--page-border)}
+.utilities details>summary{
+  display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:0;
+  font:700 14px/1.35 Arial,Helvetica,sans-serif;letter-spacing:.015em;list-style:none;
+  cursor:pointer;color:var(--page-ink)
+}
+.utilities summary::-webkit-details-marker{display:none}
+.utilities .utility-panel>summary::before{content:"";width:16px;height:3px;background:var(--page-accent)}
+.utilities summary::after{content:"";margin-left:auto;margin-right:4px;width:7px;height:7px;border:solid var(--page-muted);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.utilities details[open]>summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.utilities details[open]>summary,.utilities summary:hover{color:var(--page-accent)}
+.utilities summary:focus-visible{outline:2px solid var(--page-accent);outline-offset:-2px}
+.utilities details[open]{padding-bottom:14px}
+.utilities details details{background:var(--page-bg);padding-inline:12px}
+.utilities .midi-controls,.utilities .midi-playback-options,.utilities .demo-follow{display:inline-flex;align-items:center;margin:4px 16px 4px 0;min-height:36px}
+.utilities .sound-options-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;gap:16px}
+.utilities .sound-options-row label{min-width:0}
+.utilities .sound-options-row :is(input,select){width:100%;max-width:none}
+.utilities .compose-actions{margin:10px 0}
+.utilities #composeStatus:empty{display:none}
+.utilities .compose-overview{border:0;padding:0}
+.utilities .compose-export-settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px}
+.utilities .compose-export-settings :is(label,select){min-width:0;width:100%}
+.utilities [hidden]{display:none!important}
+.utilities+footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;border:0;margin:0;padding:14px 2px;color:var(--page-muted)}
+.utilities+footer span{margin-right:auto}
+@media(max-width:620px){
+  .utilities details{padding-inline:10px}
+  .utilities .compose-settings button{grid-column:1/-1}
+  .utilities .compose-export-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .utilities .compose-actions>*{flex:1 1 40%;min-width:0}
+  .utilities .sound-options-row{gap:8px}
+  .utilities+footer{gap:6px 12px}
+  .utilities+footer span{width:100%}
+}
 @media(max-width:900px) and (min-width:621px){.media-grid{grid-template-columns:1fr}}
 @media(max-width:620px){
   .button-panel{grid-template-columns:minmax(0,1fr);gap:9px}
@@ -588,7 +618,6 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
   .media-grid{grid-template-columns:1fr;gap:8px}
   .media-cell .control-row button{flex:1 1 auto}
   .button-panel .control-row button{min-height:44px}
-  .utility-panel>summary{min-height:44px;display:list-item;align-content:center}
 }
 
 /* Long song titles must not establish a grid's minimum intrinsic width. */

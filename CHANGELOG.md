@@ -2,6 +2,12 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.4.0] - Simpler keyboard controls
+
+- Start MIDI or Song Builder playback without scrolling to the keys or moving focus.
+- Use Quick Start for three short tips that follow the pads and backing available in the hosted studio.
+- Open the mixer, structure, notes and export tools individually in Song Builder.
+
 ## [1.3.0] - Play along
 
 - Start and stop a StepUp beat with Play beat and Stop beat in the hosted studio.

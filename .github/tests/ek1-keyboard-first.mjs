@@ -32,7 +32,8 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
    const midi=async()=>{await choose('#openMidi',{name:'Imported-MIDI-with-a-very-long-filename-for-playing-along.mid',mimeType:'audio/midi',buffer:bytes});await page.waitForFunction(()=>EK1.state.midiNotes===24);};
    if(width===1280){await bank();await midi();}else{await midi();await bank();}
    assert.match(await page.locator('#bankStatus').innerText(),/Custom-SoundFont/);assert.match(await page.locator('#midiStatus').innerText(),/Imported-MIDI/);
-   await page.locator('#playMidi').click();await page.waitForFunction(()=>EK1.state.transport==='midi'&&document.activeElement===document.querySelector('.keyboard-scroll'));
+   await page.locator('#playMidi').click();await page.waitForFunction(()=>EK1.state.transport==='midi');
+  assert(await page.evaluate(()=>document.activeElement!==document.querySelector('.keyboard-scroll')));
    assert.equal(await page.locator('#playMidi').innerText(),'STOP MIDI');
    // A transport flag alone is not evidence of audible playback. Require actual
    // score advancement and analyser output before capturing the playing state.
@@ -53,7 +54,7 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
    assert(await page.locator('#midiOverride').isVisible());assert(await page.locator('#midiLegend').isVisible());
    const downloaded=page.waitForEvent('download');await page.locator('#saveMidi').click();assert.deepEqual(readFileSync(await (await downloaded).path()),bytes);
    await page.locator('[data-panel="sound-options"] > summary').click();assert(await page.locator('#closeBank').isVisible());assert(await page.locator('#effect-reverb').isVisible());
-   await page.locator('[data-panel="song-builder"] > summary').click();assert(await page.locator('#composeRows').isVisible());await checkLayout();
+   await page.locator('[data-panel="song-builder"] > summary').click();await page.locator('[data-panel="notes"] > summary').click();assert(await page.locator('#composeRows').isVisible());await checkLayout();
    await page.locator('[data-panel="playing-help"] > summary').click();assert(await page.locator('.play-hint').isVisible());
    assert.deepEqual(errors,[]);await page.close();
    console.log('PASS',name,width,'keyboard-first layout, file chooser both orders, melody toggle, play along, pause, original MIDI copy and advanced tools');
