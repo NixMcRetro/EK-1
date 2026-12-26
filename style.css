@@ -50,20 +50,18 @@ button:active:not(:disabled) { transform: translateY(2px); }
   padding: 12px 12px 11px;
   border-bottom: 1px solid #626864;
 }
-.maker { display: flex; align-items: baseline; gap: 16px; }
-.product-type { font-size: 12px; color: #e1e5db; font-weight: 800; letter-spacing: .11em; }
-h1 {
-  font-family: Arial, Helvetica, sans-serif;
-  margin: 0;
-  font-size: clamp(26px, 3vw, 38px);
-  letter-spacing: -.065em;
-  line-height: 1;
-  font-weight: 900;
-  color: #f5f5eb;
+.maker { display: flex; align-items: center; gap: 12px; color: #a9dbbc; }
+.maker svg { width: 50px; flex: none; }
+.maker h1 {
+  margin: 0; font-size: 32px; letter-spacing: -.055em; line-height: 1;
+  color: #f5f5eb; white-space: nowrap;
 }
-.model-meta { display: flex; align-items: baseline; gap: 15px; font-size: 10px; letter-spacing: .1em; color: #b8c0bb; }
-.model-number { font-weight: 900; color: #e8ebe3; }
-.version { font-size: 10px; letter-spacing: 0; color: #a1aaa4; }
+.maker h1 span { margin-left: 5px; color: #a9dbbc; }
+.maker p {
+  margin: 4px 0 0; color: #cecfc5; font-size: 11px;
+  font-weight: bold; text-transform: uppercase; letter-spacing: .12em;
+}
+.version { font-size: 11px; color: #c0c8c2; }
 
 .cabinet-top {
   display: grid;
@@ -193,7 +191,7 @@ input[type="range"]:disabled { cursor: not-allowed; }
 }
 .control-row { display: flex; align-items: end; gap: 5px; flex-wrap: wrap; }
 .control-row .select-wrap { flex: 1 1 126px; }
-.control-row button {
+.control-row button, #audioRecovery {
   min-height: 36px; padding: 6px 9px;
   color: #202621; background: var(--button);
   border: 1px solid #929992; border-top-color: #f0f1e8;
@@ -212,11 +210,11 @@ input[type="range"]:disabled { cursor: not-allowed; }
   border-top-color: #ecb0a1; border-bottom-color: #914b41;
 }
 .control-row #playDemo:hover:not(:disabled) { background: #e39585; }
-.control-row #startRhythm {
+.control-row #startRhythm, #audioRecovery {
   background: #9fbaa5; color: #172b20;
   border-top-color: #c0d2c1; border-bottom-color: #668c70;
 }
-.control-row #startRhythm:hover:not(:disabled) { background: #b9d0bc; }
+.control-row #startRhythm:hover:not(:disabled), #audioRecovery:hover { background: #b9d0bc; }
 .control-row #record { color: #752c29; }
 .control-row .arrow-button { min-width: 31px; padding-left: 5px; padding-right: 5px; font-size: 11px; }
 .control-row .chord-wrap { flex-basis: 88px; }
@@ -327,11 +325,11 @@ footer {
 @media (max-width: 620px) {
   .instrument { padding: 0 8px 10px; }
   .nameplate { min-height: 65px; padding: 10px 8px; }
-  .maker { gap: 9px; flex-wrap: wrap; }
-  .product-type { font-size: 9px; letter-spacing: .09em; }
-  h1 { font-size: 29px; }
-  .model-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; font-size: 8px; }
-  .product-spec { display: none; }
+  .maker { gap: 7px; }
+  .maker svg { width: 32px; }
+  .maker h1 { font-size: clamp(17px, 5.5vw, 23px); }
+  .maker p { font-size: 9px; letter-spacing: .055em; }
+  .version { font-size: 9px; }
   .faceplate { padding: 11px 10px; }
   .upper-strip { grid-template-columns: 1fr; }
   .printed-banks { display: none; }
@@ -359,7 +357,7 @@ footer {
 }
 @media (max-width: 360px) {
   .setting-title { font-size: 9px; }
-  .model-number { display: none; }
+  .version { display: none; }
   .mobile-key-nav span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -523,7 +521,7 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
 .midi-playback-options label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .midi-playback-options input{accent-color:#536853;margin:0}
 
-/* Appearance changes the page theme, while its control belongs to the physical nameplate. */
+/* Fixed dark page with the original keyboard control colours. */
 :root[data-theme="dark"]{color-scheme:dark;--page-bg:#202623;--page-ink:#e0e5df;--page-muted:#b6c2b8;--page-border:#56635b;--page-control:#343e37;--page-control-hover:#46554a;--page-accent:#91c4a5}
 :root[data-theme="dark"] body{background:var(--page-bg);color:var(--page-ink)}
 /* Native keyboard controls retain their original light physical appearance. */
@@ -543,26 +541,27 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
 .backing-setting{flex:1 1 100%;min-height:0;gap:2px;margin-top:2px}.backing-setting input{margin:0}.backing-setting .setting-title{font-size:9px}
 
 /* Explicit user-gesture recovery for mobile audio interruptions. */
-.instrument #audioRecovery { width:100%; min-height:44px; margin-top:6px; }
+/* Keep the keys in place when audio starts or needs another tap. */
+.display-well { display: flex; align-items: stretch; gap: 7px; }
+.display-well .display { flex: 1; }
+#audioRecovery {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; width: 68px; padding: 5px; white-space: normal; line-height: 1.25;
+}
+@media(max-width: 360px) {
+  #audioRecovery { width: 57px; font-size: 9px; }
+  .display-well:has(#audioRecovery:not([hidden])) .display { padding-inline: 6px; }
+}
 
-/* Compact demonstration controls and integrated chassis appearance selector. */
-.model-meta { flex-wrap: wrap; justify-content: flex-end; }
-.appearance-control { display: inline-flex; align-items: center; gap: 6px; color: #cdd1c8; font-size: 9px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
-.appearance-control select { -webkit-appearance: none; appearance: none; color-scheme: dark; color: #e7e9e0; background: #434846 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23e7e9e0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center / 10px 7px; border: 1px solid #838e85; border-radius: 3px; min-height: 34px; padding: 4px 25px 4px 8px; font-size: 12px; letter-spacing: 0; cursor: pointer; }
-.appearance-control select:focus-visible { outline: 2px solid #ffe39a; outline-offset: 2px; }
-@media (forced-colors: active) { .appearance-control select { -webkit-appearance: auto; appearance: auto; background: Canvas; color: CanvasText; padding-inline: 8px; } }
+/* Compact demonstration controls. */
 .demo-group .control-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr) minmax(0,2.5fr); }
 .demo-group .demo-song-select { grid-column: 1 / -1; }
 .demo-group .control-row button { min-width: 0; padding-inline: 4px; }
 @media(max-width:620px){
-  .nameplate { gap: 8px; }
+  .nameplate { gap: 8px; padding-inline: 0; }
   .maker { min-width: 0; }
-  .model-meta { flex: 0 0 auto; }
-  .appearance-control { gap: 4px; font-size: 8px; }
-  .appearance-control select { min-height: 44px; font-size: 12px; }
   .demo-group .control-row button,.demo-group select { min-height: 44px; }
 }
-@media(max-width:360px){.appearance-control { flex-direction: column; align-items: flex-end; gap: 2px; }}
 
 /* Keyboard-first performance surface. All file controls keep their original listeners. */
 .button-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
@@ -600,3 +599,18 @@ footer{border-top:1px solid #a5aaa0;padding:12px 0 16px;font-size:12px;line-heig
 .instrument .mobile-key-nav span{color:#d0dbca}
 @media(max-width:900px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.upper-strip{grid-template-columns:minmax(0,1fr)}}
+
+/* On the hosted instrument keep keys within reach before demo and file controls. */
+.instrument>.button-panel{background:var(--face);border:1px solid #626963;padding:12px}
+@media(max-width:1279px){
+  .nameplate:has(#mms){flex-wrap:wrap;gap:8px}
+  .nameplate #mms{order:3;width:100%;margin:0}
+  .nameplate #mms .routes{flex:1}
+  .nameplate #mms .routes button{flex:1}
+}
+@media(max-width:620px){
+  .nameplate:has(#mms){padding:6px 0}
+  .workbench:has(#mms){padding:5px}
+  .instrument:has(#mms) .faceplate{padding:8px}
+  .instrument:has(#mms) .settings{padding-block:9px;gap:8px}
+}

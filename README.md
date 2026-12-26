@@ -2,22 +2,21 @@
 
 **A little bit of 1990s keyboard nostalgia, right in your browser.**
 
-The hosted edition and latest published offline download are both v1.1.0.
+The hosted edition and latest published offline download are both v1.2.0.
 
 No downloads needed to play online. No installation, accounts, or music theory required. Just pick a voice and make some noise! 🎶
 
-▶ [**Play on McRetro.net**](https://mcretro.net/projects/ek-1/) | 📦 [**Download v1.1.0**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.1.0)
+▶ [**Play on McRetro.net**](https://mcretro.net/projects/ek-1/) | 📦 [**Download v1.2.0**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.2.0)
 
 ## McRetro Music Studio · MMS-1
 
 **Pick your birds. Build your beat. Play your tune.**
 
-On a studio-enabled site, choose **Try a Bird Jam** for a separate example project.
-Start in any instrument and use the three buttons above it to switch.
+On the hosted instruments, open **Projects** and choose **Try a Bird Jam** for a separate example. Switch instruments with the keys in the nameplate.
 
-* **SB-1 Sounds** — Listen to a recording, choose a pad and tap **Set Pad**. Use **My Pads** to swap individual sounds.
-* **SU-1 Beats** — Tap steps, set the tempo and choose **Jam Along**. Swapping birds in SB-1 keeps your programmed steps.
-* **EK-1 Keyboard** — Tap **Play / Stop Backing** to start the beat. Play a lead voice or select **Bird Keyboard** to play occupied pads on C4–B4. Audio starts with a tap.
+* **SB-1 Sounds** — Tap a pad to audition it, choose a recording in the library and press **Set** to replace it. For listening and queues, visit [Channel Chirp](https://mcretro.net/chirp/listen/).
+* **SU-1 Beats** — Tap steps, adjust the tempo and choose **EK-1 Keyboard**. On phones, scroll below the matrix for track and timing controls.
+* **EK-1 Keyboard** — Tap **Backing** to start or stop the beat. Play a lead voice or select **Bird keys** to play occupied pads on C4–B4.
 
 **Projects** shows saved sessions in this browser. Export a project to move it to another browser or keep a backup. Opening a file creates a copy. Links alone cannot transfer your work. Clearing site storage deletes local sessions.
 
@@ -34,15 +33,15 @@ The studio needs all three project paths on the same origin. Standalone download
 | 🌈 **MIDI player** | Colour-coded notes, looping, and voice overrides |
 | 🎼 **Song Builder** | Generate and edit melodies, chords, bass, and drums |
 | 💾 **Save your music** | Editable projects, MIDI, WAV, and MP3 |
-| 🌙 **Make it yours** | Light and dark modes, effects, and remembered layout |
+| 🌙 **Make it yours** | Dark background, adjustable effects and remembered panel layout |
 
 ## 🚀 Play Offline
 
-1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.1.0/EK-1-v1.1.0-offline.zip).
+1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.2.0/EK-1-v1.2.0-offline.zip).
 2. Extract the whole ZIP.
 3. Double-click `index.html` and play!
 
-Keep all the supporting files together. Your computer keyboard works too. The published v1.1.0 uses **Z** for middle C and **[** / **]** for octave shifts. Earlier v1.0.2 uses B for middle C and comma / period.
+Keep all the supporting files together. Your computer keyboard works too. The published v1.2.0 uses **Z** for middle C and **[** / **]** for octave shifts. Earlier v1.0.2 uses B for middle C and comma / period.
 
 🎧 Main volume starts at 50%. Keep your device or headphone volume low when getting started.
 

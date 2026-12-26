@@ -32,6 +32,10 @@ for (const [name,type] of Object.entries({chromium,webkit})) {
     await page.waitForFunction(()=>!!window.EK1);
     const unlock=page.locator('#audioRecovery');
     assert.equal(await unlock.isVisible(),true,name+': touch devices must offer Enable Audio before the first gesture');
+    const keysTop = () => page.locator('#keys').evaluate(el=>el.getBoundingClientRect().top+window.scrollY);
+    const initialTop = await keysTop();
+    const target = await unlock.boundingBox();
+    assert.ok(target.width>=44 && target.height>=44, 'Touch target size');
     await unlock.tap();
     await page.waitForFunction(()=>!!window.__audioContext);
     // The first real context may already be running on permissive desktop builds.
@@ -43,6 +47,7 @@ for (const [name,type] of Object.entries({chromium,webkit})) {
     await unlock.tap();
     await page.waitForFunction(()=>window.__audioContext.state==='running');
     await unlock.waitFor({state:'hidden'});
+    assert.ok(Math.abs(await keysTop()-initialTop)<=1, 'Enabling audio keeps keys in place');
     const before=await page.evaluate(()=>EK1.state.audioTime);
     await page.waitForFunction(t=>EK1.state.audioTime>t+.05,before);
     // Each actual engine must advance the audio clock and produce non-zero output.
