@@ -2,6 +2,12 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.2.0] - Studio controls
+
+- Add instrument switches and a Projects dialog to the hosted keyboard nameplate.
+- Put the keys above secondary controls on phones in the studio.
+- Use a fixed dark page and place Enable Audio alongside the display.
+
 ## [1.0.3] - Computer Keyboard Layout
 
 - Restore the original two-row C4-B5 layout with Z as middle C and Q as C5; retain octave shifts and full 49-key touch/mouse access.
