@@ -453,12 +453,16 @@
   function scaledBacking(channel,level=backingLevels[channel]){
     return Math.round(Math.max(0,Math.min(127,level*backingVolume)));
   }
+  function studioBackingLevel(){return Math.round(127*Math.sqrt(backingVolume));}
   function updateBacking(){
     if(ctx){
       backingPreview?.gain.setTargetAtTime(backingVolume*1.25,ctx.currentTime,.02);
       transport?.backingBus?.gain.setTargetAtTime(backingVolume*1.25,ctx.currentTime,.02);
     }
     if(bank){
+      if(studioSong && transport?.song===studioSong && bankGeneration===studioGeneration){
+        for(const channel of studioSong.channels)bank.songControl({channel,control:7,value:studioBackingLevel()});
+      }
       if(transport?.type==='demo'||transport?.type==='rhythm'){
         for(const c of [1,2,9])bank.songControl({channel:c,control:7,value:scaledBacking(c)});
       }
@@ -866,7 +870,10 @@
       if(e.kind==='off'){releaseScoreNote(tr,n);continue;}
       if(e.kind==='control'){
         const control=tr.type==='demo'&&e.control===7&&[1,2,9].includes(e.channel)?{...e,value:scaledBacking(e.channel,e.value)}:e;
-        tr.sampleBank?.songControl(control);applyMidiControl(tr,control,now);continue;
+        if(studioSong && tr.song===studioSong && bankGeneration===studioGeneration && e.control===7){
+          tr.sampleBank?.songControl({...e,value:studioBackingLevel()});
+        }else tr.sampleBank?.songControl(control);
+        applyMidiControl(tr,control,now);continue;
       }
       if(n.time+n.duration<=pos||n.channel===9&&pos-n.time>.12*tr.scoreClock.rate)continue;
       scoreOn(tr,n,now);
@@ -1032,7 +1039,7 @@
     if(!paused)show(voiceLabel(),engine==='fm'?'FM VOICE':engine==='soundfont'?'SOUNDFONT VOICE':'READY TO PLAY');
   }
   function bankMessage(message){$('bankStatus').textContent=message;}
-  async function loadBank(file){
+  async function loadBank(file,studio=false){
     if(!file||bankLoading||recording)return;
     if(file.size>EK1SoundFont.MAX_BYTES){bankMessage('SoundFont is '+(file.size/1048576).toFixed(1)+' MiB. Maximum is '+(EK1SoundFont.MAX_BYTES/1048576)+' MiB.');return;}
     bankLoading=true;reflectButtons();bankMessage('Opening '+file.name+' ('+(file.size/1048576).toFixed(1)+' MiB)… Large banks may take a while.');
@@ -1041,7 +1048,7 @@
       if(transport)stopTransport(false);stopHeld();
       const bytes=await file.arrayBuffer();
       // Keep the previous bank if validation or engine loading fails.
-      const next=await EK1SoundFont.create(ctx,master,bytes);
+      const next=await EK1SoundFont.create(ctx,master,bytes,studio);
       if(transport)stopTransport(false);stopHeld();
       bank?.destroy();clearBankFavourites();bank=next;bankFileRef=file;bankGeneration++;bankVoiceIndex=0;engine='soundfont';rebuildVoices();updateFM();
       bankMessage(file.name+' | '+bank.presets.length+' melodic voices');
@@ -1292,7 +1299,7 @@
   // A user gesture starts Web Audio. Build the matching kit locally from approved references.
   let studioGeneration=null,studioSong=null;
   if(location.pathname.startsWith('/projects/ek-1/')){
-    const compact=matchMedia('(max-width: 900px)');
+    const compact=matchMedia('(max-width: 900px), (max-width: 1199px) and (max-height: 900px)');
     const controls=document.querySelector('.button-panel');
     const original=controls.parentElement;
     function placeControls(){
@@ -1376,12 +1383,12 @@
             const decoder=new OfflineAudioContext(2,1,44100);
             const {store}=await StepUpBorb.prepare({pattern,decode:b=>decoder.decodeAudioData(b),localBytes:0});
             const resolve=ref=>ref.source==='soundborb'?store.resolve({source:'local',id:StepUpBorb.key(ref)}):null;
-            const result=backing?StepUpPerformance.exportPerformance(pattern,resolve,project.master/100,{livePads:true}):null;
+            const result=backing?StepUpPerformance.exportPerformance(pattern,resolve,project.master/100,{livePads:true,separateLevel:true}):null;
             const bytes=result?.soundfont||StepUpSoundFont.exportSoundFont(pattern,resolve).bytes;
             if(bank!==existingBank||importedMidi!==existingSong)throw Error('The bank or song changed. Try again.');
             const file=new File([bytes],'MMS-1.sf2');
             if(recording||bankLoading)throw Error('Finish recording or loading first.');
-            await loadBank(file);
+            await loadBank(file,true);
             if(bankFileRef!==file)throw Error($('bankStatus').textContent);
             studioGeneration=bankGeneration;studioSong=null;
             for(const note of take)if(note.studio)note.bankGeneration=studioGeneration;
