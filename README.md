@@ -33,7 +33,7 @@ The studio needs all three project paths on the same origin. Standalone download
 | 🌈 **MIDI player** | Colour-coded notes, looping, and voice overrides |
 | 🎼 **Song Builder** | Generate and edit melodies, chords, bass, and drums |
 | 💾 **Save your music** | Editable projects, MIDI, WAV, and MP3 |
-| 🌙 **Make it yours** | Light and dark modes, effects, and remembered layout |
+| 🌙 **Make it yours** | Dark background, adjustable effects and remembered panel layout |
 
 ## 🚀 Play Offline
 

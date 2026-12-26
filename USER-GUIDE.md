@@ -81,7 +81,7 @@ Song Builder audio export uses the selected SoundFont or built-in Classic sounds
 
 ## 🌙 Make it yours
 
-Choose System, Light, or Dark from the Appearance selector. Secondary panels start collapsed. Open the ones you need. Appearance and panel states are remembered where browser storage is available. Local-file storage can reset when moving to a different folder. MIDI files, SoundFonts, unsaved compositions, favourites, and effects are not automatically restored.
+The page always uses a dark background. Secondary panels start collapsed. EK-1 remembers which panels you open when browser storage is available. Local-file storage can reset when moving to a different folder. MIDI files, SoundFonts, unsaved compositions, favourites, and effects are not automatically restored.
 
 ## 🎛️ Play a StepUp Performance
 

@@ -1,10 +1,10 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<html lang="en-AU">
+<html lang="en-AU" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#343837">
+  <meta name="theme-color" content="#202623">
   <meta name="description" content="Electronic Keyboard EK-1. A playable 49-key home keyboard with twenty built-in voices, six rhythms and five original demo songs.">
   <title>Electronic Keyboard EK-1 v1.1.0</title>
   <link rel="stylesheet" href="./style.css">
@@ -35,15 +35,15 @@
   <section class="instrument" aria-labelledby="instrumentTitle">
     <header class="nameplate">
       <div class="maker">
-        <span class="product-type">ELECTRONIC KEYBOARD</span>
-        <h1 id="instrumentTitle">EK-1</h1>
+        <svg viewBox="0 0 56 36" aria-hidden="true" fill="currentColor">
+          <path d="M1 1h4v20h2v14H1zm8 20h2V1h2v20h2v14H9zm8 0h2V1h4v34h-6zm8-20h4v20h2v14h-6zm8 20h2V1h2v20h2v14h-6zm8 0h2V1h2v20h2v14h-6zm8 0h2V1h4v34h-6z"/>
+        </svg>
+        <div>
+          <h1 id="instrumentTitle">Electronic Keyboard <span>EK-1</span></h1>
+          <p>49-key digital keyboard</p>
+        </div>
       </div>
-      <div class="model-meta">
-        <span class="model-number">MODEL EK-1</span>
-        <span class="product-spec">49 KEYS - DIGITAL SOUND</span>
-        <span class="version">v1.1.0</span>
-        <label class="appearance-control" for="themePreference"><span>APPEARANCE</span><select id="themePreference" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      </div>
+      <span class="version">v1.1.0</span>
     </header>
 
     <div class="cabinet-top">
@@ -57,7 +57,13 @@
               <strong id="displayMain">01 GRAND PIANO</strong>
               <span id="displaySub">READY TO PLAY</span>
             </div>
-            <button id="audioRecovery" type="button" hidden>ENABLE AUDIO</button>
+            <button id="audioRecovery" type="button" hidden>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/>
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+              </svg>
+              <span>ENABLE AUDIO</span>
+            </button>
           </div>
           <div class="printed-banks">
             <div class="printed-bank">
