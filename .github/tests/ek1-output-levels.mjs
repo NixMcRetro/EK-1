@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 import assert from 'node:assert/strict';
+import {recoverIfVisible} from './ek1-audio-recovery.mjs';
 import {chromium,firefox,webkit} from 'playwright';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
@@ -55,7 +56,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  // Do not count the warm-up note as part of any engine's peak measurement.
  await page.locator('#keys [data-midi="65"]').click();
  const recovery=page.locator('#audioRecovery');
- if(await recovery.isVisible())await recovery.click();
+ await recoverIfVisible(recovery);
  const clock=await page.evaluate(()=>EK1.state.audioTime);
  await page.waitForFunction(t=>EK1.state.audioTime>t+.05,clock,{timeout:15000});
  await recovery.waitFor({state:'hidden'});
