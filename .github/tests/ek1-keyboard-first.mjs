@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 import assert from 'node:assert/strict';
+import {recoverIfVisible} from './ek1-audio-recovery.mjs';
 import {chromium,firefox,webkit} from 'playwright';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
@@ -38,7 +39,7 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
    // A transport flag alone is not evidence of audible playback. Require actual
    // score advancement and analyser output before capturing the playing state.
    const recovery=page.locator('#audioRecovery');
-   if(await recovery.isVisible())await recovery.click();
+   await recoverIfVisible(recovery);
    await page.waitForFunction(()=>EK1.state.midiPosition>.15&&EK1.outputRms()>.0001,null,{timeout:15000});
    await recovery.waitFor({state:'hidden'});
    await page.waitForFunction(()=>document.querySelector('#displayMain').textContent.startsWith('Imported-MIDI'));
