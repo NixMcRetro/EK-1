@@ -2,6 +2,11 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.8.0] - Flexible Studio Loops
+
+- Play only the active steps of a shortened SU-1 beat.
+- Preserve inactive steps and mark generated Bird Jam hits so SU-1 can shuffle them again.
+
 ## [1.7.0] - Shared Studio Tempo
 
 - Set the tempo before or during backing playback and keep it when you stop or return to SU-1.

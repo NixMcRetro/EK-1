@@ -1,4 +1,4 @@
-EK-1 v1.7.0 - offline release
+EK-1 v1.8.0 - offline release
 
 1. Extract the entire ZIP (do not open the HTML inside a ZIP preview).
 2. Double-click index.html. Keep the other files and folders beside it.
