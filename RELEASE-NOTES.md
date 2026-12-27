@@ -1,7 +1,9 @@
-# EK-1 v1.4.0
+# EK-1 v1.5.0
 
-MIDI and Song Builder playback now leave the page where you are. The automatic return to the keyboard and its checkboxes have been removed.
+Narrower speaker grilles and a more compact control panel give the keys more space on laptops. On smaller screens, the hosted keyboard puts the keys above the extra controls.
 
-Open **Quick Start** for three short tips. In Song Builder, expand just the mixer, song structure, note editor or export tools you need.
+In McRetro Music Studio, Bird Keys and Play Beat are louder. Turn down **Backing Volume** to practise over a quieter beat while keeping the keys at full level. Built-in voices and external SoundFonts retain their previous levels.
 
-Extract the entire ZIP and open index.html to play offline. On mcretro.net, Quick Start also shows how to play along with a StepUp SU-1 beat and use Bird keys for your SoundBorb SB-1 pads.
+**Projects → Try a Bird Jam** now loads all 12 birds in First Flock. Delete individual projects or choose automatic removal after 7, 30 or 90 days without edits. Existing projects have no expiry by default.
+
+Extract the entire ZIP and open index.html to play offline. Automatic transfers require the hosted studio on mcretro.net.

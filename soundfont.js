@@ -19,7 +19,7 @@
     if(text(0,4)!=='RIFF'||text(8,4)!=='sfbk')throw Error('Choose a valid SF2 or SF3 SoundFont.');
     if(new DataView(buffer).getUint32(4,true)+8!==buffer.byteLength)throw Error('Incomplete SoundFont file.');
   }
-  async function create(context,destination,buffer){
+  async function create(context,destination,buffer,studio=false){
     validate(buffer);
     if(!root.EK1LocalAudio)throw Error('Missing local audio files. Extract the entire ZIP before opening index.html.');
     let synth;
@@ -35,7 +35,10 @@
       await waitFor(()=>synth.midiChannels.length>=17,'Could not create a play-along channel.');
       const live=16, counts=new Map(), songKeys=new Map(), patches=new Map();
       let selected=presets[0], disposed=false;
-      const trim=context.createGain();trim.gain.value=EK1Levels.SAMPLE_GAIN;
+      // Compensate the measured ~12 dB loss on internal bird kits before
+      // the existing compressor, safety ceiling and master volume.
+      const trim=context.createGain();
+      trim.gain.value=studio?4:EK1Levels.SAMPLE_GAIN;
       synth.connect(trim);trim.connect(destination);
       function select(p){
         synth.controllerChange(live,120,0);for(let k=0;k<128;k++)counts.delete(live*128+k);selected=p;
