@@ -2,6 +2,12 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.6.0] - Bird Jam and sound names
+
+- Show the pad name on the keyboard display when playing Bird Keys.
+- Align the studio buttons and move Play Beat and Bird Keys beside Play Along.
+- Generate a fresh kit and beat with optional expiry for new jams.
+
 ## [1.5.0] - Studio playback and keyboard layout
 
 - Narrowed the speaker grilles and rearranged controls to keep the keys within reach.

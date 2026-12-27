@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Electronic Keyboard (Model EK-1) v1.5.0. Original, offline-capable Web Audio instrument. */
+/* Electronic Keyboard (Model EK-1) v1.6.0. Original, offline-capable Web Audio instrument. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const VERSION = '1.5.0';
+  const VERSION = '1.6.0';
   const FIRST = 48, LAST = 96, STEPS_PER_BAR = 16;
   const SHARPS = new Set([1, 3, 6, 8, 10]);
   const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -232,7 +232,7 @@
     $('displaySub').title = sub;
   }
   function reflectButtons() {
-    const beat=document.querySelector('#mms [title="Play / Stop Backing"]');
+    const beat=document.querySelector('.mms-guide [title="Play / Stop Backing"]');
     if(beat){
       const playing=transport?.type==='midi' && importedMidi===studioSong;
       beat.textContent=playing?'■ Stop beat':'► Play beat';
@@ -646,7 +646,10 @@
         take.push({ midi, tone:engine==='fm'?EK1FM.presets[fmIndex].tone:engine==='soundfont'&&bank?EK1MIDI.toneFor(bank.selected.program):tone, ...(engine==='fm'?{fm:{index:fmIndex,settings:{...fmSettings}},program:EK1FM.presets[fmIndex].program}:{}), ...(engine==='soundfont'&&bank ? {program:bank.selected.program,bankMSB:bank.selected.bankMSB,bankLSB:bank.selected.bankLSB,bankGeneration} : {}), t: Math.max(0, ctx.currentTime - takeStart), length: null });
         held.get(token).takeIndex = take.length - 1;
       }
-      if (transport?.type !== 'demo' && transport?.type !== 'midi') show(voiceLabel(), 'KEY ' + label(midi) + (recording ? ' - RECORDING' : ''));
+      if (transport?.type !== 'demo' && transport?.type !== 'midi') {
+        const bird=engine==='soundfont' && bank && bankGeneration===studioGeneration && studioLabels[midi-60];
+        show(bird || voiceLabel(), 'KEY ' + label(midi) + (recording ? ' - RECORDING' : ''));
+      }
     }
     keyElements.get(midi)?.classList.add('pressed');
   }
@@ -1297,7 +1300,7 @@
     parseBar
   });
   // A user gesture starts Web Audio. Build the matching kit locally from approved references.
-  let studioGeneration=null,studioSong=null;
+  let studioGeneration=null,studioSong=null,studioLabels=[];
   if(location.pathname.startsWith('/projects/ek-1/')){
     const compact=matchMedia('(max-width: 900px), (max-width: 1199px) and (max-height: 900px)');
     const controls=document.querySelector('.button-panel');
@@ -1381,7 +1384,7 @@
             }
             status('Preparing the flock…');
             const decoder=new OfflineAudioContext(2,1,44100);
-            const {store}=await StepUpBorb.prepare({pattern,decode:b=>decoder.decodeAudioData(b),localBytes:0});
+            const {store,pattern:kit}=await StepUpBorb.prepare({pattern,decode:b=>decoder.decodeAudioData(b),localBytes:0});
             const resolve=ref=>ref.source==='soundborb'?store.resolve({source:'local',id:StepUpBorb.key(ref)}):null;
             const result=backing?StepUpPerformance.exportPerformance(pattern,resolve,project.master/100,{livePads:true,separateLevel:true}):null;
             const bytes=result?.soundfont||StepUpSoundFont.exportSoundFont(pattern,resolve).bytes;
@@ -1391,6 +1394,7 @@
             await loadBank(file,true);
             if(bankFileRef!==file)throw Error($('bankStatus').textContent);
             studioGeneration=bankGeneration;studioSong=null;
+            studioLabels=kit.tracks.map(t=>t.sample?.source==='soundborb'?t.name:null);
             for(const note of take)if(note.studio)note.bankGeneration=studioGeneration;
             if(backing){
               await openMidi(new File([result.midi],'MMS-1.mid'));
