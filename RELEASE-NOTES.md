@@ -1,7 +1,7 @@
-# EK-1 v1.6.2
+# EK-1 v1.7.0
 
-This update aligns the release documentation with the published version. All three studio instruments now show the next step below the nameplate. The footers share the same layout and links. Find the keyboard credit under **Licences and Credits**. Choose **Play Beat** or **Bird Keys** in the instruction strip when a project is loaded.
+Use **Tempo** before or during **Play Beat** to set the speed from 30 to 300 BPM. Stop and restart the beat or return to SU-1 and your project keeps the new tempo.
 
-New Bird Jam names use a space before the short project ID. The original recording IDs and sounds are unchanged. Older automatic labels can follow reviewed names without replacing your custom track names.
+You can also start at the keyboard and take your tempo to SU-1. Demos and imported MIDI keep their own timing.
 
-Extract the complete ZIP and open index.html to play offline. Use mcretro.net to move between the three instruments automatically.
+Open the studio on [McRetro.net](https://mcretro.net/projects/ek-1/) to share a project between instruments. For standalone use, extract the complete ZIP and open index.html.

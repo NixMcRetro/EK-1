@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Electronic Keyboard (Model EK-1) v1.6.2. Original, offline-capable Web Audio instrument. */
+/* Electronic Keyboard (Model EK-1) v1.7.0. Original, offline-capable Web Audio instrument. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const VERSION = '1.6.2';
+  const VERSION = '1.7.0';
   const FIRST = 48, LAST = 96, STEPS_PER_BAR = 16;
   const SHARPS = new Set([1, 3, 6, 8, 10]);
   const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -111,7 +111,8 @@
   ];
   let ctx, master, backingPreview, outputStage, outputMeter, noise, transport = null, loop = null, endTimer = null, transportGeneration = 0;
   let paused=false,pauseBusy=false,pauseDisplay=null,followDemoVoice=true,midiOverride='original';
-  let tone = 0, rhythm = 0, tempo = 116, volume = EK1Levels.DEFAULT_VOLUME, melodyOff = false, autoChord = false;
+  const studioPage = /^https?:$/.test(location.protocol) && location.pathname.startsWith('/projects/ek-1/');
+  let tone = 0, rhythm = 0, tempo = studioPage ? 120 : 116, volume = EK1Levels.DEFAULT_VOLUME, melodyOff = false, autoChord = false;
   let backingVolume=1;
   const backingLevels={1:115,2:120,3:115,9:110};
   let heldChord = null, recording = false, take = [], takeStart = 0, recordTimer = null;
@@ -789,7 +790,9 @@
   // changes during a sustained note without retriggering or changing pitch.
   function beginScoreClock(tr){
     tr.clockStart=tr.start;
-    tr.scoreClock=EK1MIDI.transportClock(tr.start);
+    // A cached studio MIDI file keeps its original time map. Resume at the project BPM.
+    const rate=tr.song===studioSong ? tempo/EK1MIDI.tempoAt(tr.song,0) : 1;
+    tr.scoreClock=EK1MIDI.transportClock(tr.start,rate);
     tr.cycle=0;tr.index=0;tr.scoreNotes=new Map();
     tr.events=EK1MIDI.timeline(tr.song);
   }
@@ -798,9 +801,13 @@
   }
   function scoreBpm(tr){return EK1MIDI.tempoAt(tr.song,scorePosition(tr))*tr.scoreClock.rate;}
   function reflectTempo(tr){
-    const bpm=tr?.scoreClock?Math.round(scoreBpm(tr)):tempo;
+    const otherScore=tr?.scoreClock && tr.song!==studioSong;
+    const bpm=otherScore?Math.round(scoreBpm(tr)):tempo;
+    const shared=studioPage && !otherScore;
     const el=$('tempo');
-    el.min=String(Math.min(60,bpm));el.max=String(Math.max(180,bpm));el.value=String(bpm);
+    el.min=String(shared?30:Math.min(60,bpm));
+    el.max=String(shared?300:Math.max(180,bpm));
+    el.value=String(bpm);
     $('tempoValue').textContent=bpm+' BPM';
   }
   function releaseScoreNote(tr,n){
@@ -1198,8 +1205,10 @@
     $('tempo').addEventListener('input', () => {
       if(transport?.scoreClock){
         const tr=transport, requested=Number($('tempo').value);
-        const rate=Math.max(.125,Math.min(8,requested/EK1MIDI.tempoAt(tr.song,scorePosition(tr))));
-        tr.scoreClock.setRate(rate,Math.max(ctx.currentTime,tr.clockStart));
+        const rate=requested/EK1MIDI.tempoAt(tr.song,scorePosition(tr));
+        const backing=tr.song===studioSong;
+        tr.scoreClock.setRate(backing?rate:Math.max(.125,Math.min(8,rate)),Math.max(ctx.currentTime,tr.clockStart));
+        if(backing)tempo=requested;
         reflectTempo(tr);midiDisplay(tr);if(tr.type==='demo'&&!paused)demoDisplay(tr,tr.demoBar);
         return;
       }
@@ -1301,7 +1310,7 @@
   });
   // A user gesture starts Web Audio. Build the matching kit locally from approved references.
   let studioGeneration=null,studioSong=null,studioLabels=[];
-  if(location.pathname.startsWith('/projects/ek-1/')){
+  if(studioPage){
     const compact=matchMedia('(max-width: 900px), (max-width: 1199px) and (max-height: 900px)');
     const controls=document.querySelector('.button-panel');
     const original=controls.parentElement;
@@ -1316,10 +1325,17 @@
     read(project){
       if(recording || bankLoading)throw Error('Finish recording or loading audio first.');
       if(take.length>4096)throw Error('Export your take as MIDI before clearing it. Studio supports 4096 notes.');
+      // Carry edits from an EK-1 session even when it started without a kit.
+      if(!project.pattern && tempo!==120)project.pattern=MMS.build(null,[],'original');
+      if(project.pattern)project.pattern.tempo=tempo;
       project.keyboard={fm:{...fmSettings},voice:$('tone').value,volume,level:backingVolume,loop:$('midiLoop').checked,
         take:take.map(n=>({...n,studio:n.studio===true || (studioGeneration!==null && n.bankGeneration===studioGeneration)}))};
     },
     load(project,add,status){
+      if(project.pattern){
+        tempo=StepUpExchange.importPattern(JSON.stringify(project.pattern)).tempo;
+        reflectTempo(transport);
+      }
       const saved=project.keyboard;
       if(saved){
         const settings=value=>({
@@ -1356,7 +1372,6 @@
         }
       }
       if(!project.pattern || !MMS.slots(project.pattern).some(Boolean))return 'Choose sounds in SB-1 to play birds.';
-      const pattern=StepUpExchange.importPattern(JSON.stringify(project.pattern));
       const hasBeat=MMS.beatInfo(project).ready;
       let lead=$('tone').value;
       let busy=false;
@@ -1384,6 +1399,7 @@
             }
             status('Preparing the flock...');
             const decoder=new OfflineAudioContext(2,1,44100);
+            const pattern=StepUpExchange.importPattern(JSON.stringify({...project.pattern,tempo}));
             const {store,pattern:kit}=await StepUpBorb.prepare({pattern,decode:b=>decoder.decodeAudioData(b),localBytes:0});
             const resolve=ref=>ref.source==='soundborb'?store.resolve({source:'local',id:StepUpBorb.key(ref)}):null;
             const result=backing?StepUpPerformance.exportPerformance(pattern,resolve,project.master/100,{livePads:true,separateLevel:true}):null;
