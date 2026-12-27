@@ -1,6 +1,7 @@
 // Electronic Keyboard (Model EK-1) browser regression.
 // Run with: node .github/tests/ek1-browser-smoke.mjs
 import assert from 'node:assert/strict';
+import {recoverIfVisible} from './ek1-audio-recovery.mjs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {mkdirSync, readFileSync} from 'node:fs';
@@ -171,7 +172,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       assert.equal(await page.locator('#midiLegend .channel-swatch').count(),2);
       // Allow the real audio context to resume, including explicit recovery when offered.
       const recovery=page.locator('#audioRecovery');
-      if(await recovery.isVisible())await recovery.click();
+      await recoverIfVisible(recovery);
       const clock=await page.evaluate(()=>EK1.state.audioTime);
       await page.waitForFunction(t=>EK1.state.audioTime>t+.05,clock,{timeout:15000});
       await recovery.waitFor({state:'hidden'});
