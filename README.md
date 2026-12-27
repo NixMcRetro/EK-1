@@ -2,23 +2,23 @@
 
 **A little bit of 1990s keyboard nostalgia, right in your browser.**
 
-The hosted edition and latest published offline download are both v1.6.0.
+The hosted edition and latest published offline download are both v1.6.1.
 
 No downloads needed to play online. No installation, accounts, or music theory required. Just pick a voice and make some noise! 🎶
 
-▶ [**Play on McRetro.net**](https://mcretro.net/projects/ek-1/) | 📦 [**Download v1.6.0**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.6.0)
+▶ [**Play on McRetro.net**](https://mcretro.net/projects/ek-1/) | 📦 [**Download v1.6.1**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.6.1)
 
-## McRetro Music Studio · MMS-1
+## McRetro Music Studio (MMS-1)
 
 **Pick your birds. Build your beat. Play your tune.**
 
 On the hosted instruments, open **Projects** and choose **Try a Bird Jam** for a fresh beat with 12 randomly selected sounds. Each jam is saved as a separate project. Switch instruments with the keys in the nameplate.
 
-1. **SB-1 Sounds** — Tap a pad to hear it. Pick a library recording and press **Set** to swap it. Choose **Send 12 pads to SU-1** (the count follows your kit). For listening and queues, visit [SoundBorb](https://mcretro.net/chirp/soundborb/).
-2. **SU-1 Beats** — Each pad is now a track. Tap squares on a row and press **Play**. Choose **Send beat to EK-1** when the pattern is ready. On phones, scroll below the matrix for track and timing controls.
-3. **EK-1 Keyboard** — Press **Play beat** and play a lead voice. **Bird keys** puts occupied pads on C4–B4. Use **Stop beat** to stop the backing.
+1. **SB-1 Sounds**. Tap a pad to hear it. Pick a library recording and press **Set** to swap it. Choose **Send 12 Pads to SU-1** (the count follows your kit). For listening and queues, visit [SoundBorb](https://mcretro.net/chirp/soundborb/).
+2. **SU-1 Beats**. Each pad is now a track. Tap squares on a row and press **Play**. Choose **Send Beat to EK-1** when the pattern is ready. On phones, scroll below the matrix for track and timing controls.
+3. **EK-1 Keyboard**. Press **Play Beat** and play a lead voice. **Bird Keys** puts occupied pads on C4 to B4. Use **Stop Beat** to stop the backing.
 
-**Projects** shows saved sessions in this browser. Choose **Delete** to remove a session, or set it to expire 7, 30 or 90 days after its last edit. Expired sessions disappear the next time you open a studio instrument. The default is **Keep indefinitely**. Export a project to move it to another browser or keep a backup. Opening a file creates a copy. Links alone cannot transfer your work. Clearing site storage deletes local sessions.
+**Projects** shows saved sessions in this browser. Choose **Delete** to remove a session, or set it to expire 7, 30 or 90 days after its last edit. Expired sessions disappear the next time you open a studio instrument. The default is **Keep Indefinitely**. Export a project to move it to another browser or keep a backup. Opening a file creates a copy. Links alone cannot transfer your work. Clearing site storage deletes local sessions.
 
 The studio needs all three project paths on the same origin. Standalone downloads retain their own controls and file formats. The automatic backing uses SoundBorb samples and the SU-1 performance format, including final sample tails. Keep external audio, MIDI and SoundFonts separately. Local samples require reattachment. See [the project format and test guide](MMS-1.md).
 
@@ -37,11 +37,11 @@ The studio needs all three project paths on the same origin. Standalone download
 
 ## 🚀 Play Offline
 
-1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.6.0/EK-1-v1.6.0-offline.zip).
+1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.6.1/EK-1-v1.6.1-offline.zip).
 2. Extract the whole ZIP.
 3. Double-click `index.html` and play!
 
-Keep all the supporting files together. Your computer keyboard works too. The published v1.6.0 uses **Z** for middle C and **[** / **]** for octave shifts. Earlier v1.0.2 uses B for middle C and comma / period.
+Keep all the supporting files together. Your computer keyboard works too. The published v1.6.1 uses **Z** for middle C and **[** / **]** for octave shifts. Earlier v1.0.2 uses B for middle C and comma / period.
 
 🎧 Main volume starts at 100%. Keep your device or headphone volume low when getting started.
 

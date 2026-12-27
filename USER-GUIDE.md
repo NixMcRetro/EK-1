@@ -1,6 +1,6 @@
 # 🎹 EK-1 User Guide
 
-**Version 1.6.0 | Free, open-source, offline browser instrument**
+**Version 1.6.1 | Free, open-source, offline browser instrument**
 
 EK-1 brings the feel of a classic home keyboard to your browser. Play a few notes, experiment with instruments, enjoy the built-in demo songs, or make a song of your own. No music theory required.
 
@@ -85,7 +85,7 @@ The page always uses a dark background. Secondary panels start collapsed. EK-1 r
 
 ## 🎛️ Play a StepUp Performance
 
-On mcretro.net, send your pads from SB-1 to SU-1, add steps and choose **Send beat to EK-1**. Press **Play beat** to start the backing. Use a keyboard voice for the melody, or select **Bird keys** to trigger the pads on C4–B4.
+On mcretro.net, send your pads from SB-1 to SU-1, add steps and choose **Send Beat to EK-1**. Press **Play Beat** to start the backing. Use a keyboard voice for the melody, or select **Bird Keys** to trigger the pads on C4 to B4.
 
 For manual file transfer in [StepUp SU-1](https://mcretro.net/projects/su-1/), use EXPORT PERFORMANCE to create a matching MIDI and SoundFont pair from a sample-only pattern. Extract the ZIP, then open the SF2 and MIDI files in EK-1. Select Original instruments in MIDI Options, keep the original tempo, and turn off Loop MIDI to hear one cycle and its natural tails.
 

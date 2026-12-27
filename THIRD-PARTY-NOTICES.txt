@@ -1,7 +1,10 @@
-EK-1 - Third-Party Software and Sound Bank Notices
+Electronic Keyboard EK-1
+Copyright © 2026 Nix McRetro and contributors
 
-For the v1.6.0 offline release, see the included vendor/sources/ folder or
-https://github.com/NixMcRetro/EK-1/tree/v1.6.0/vendor/sources
+Third-Party Software and Sound Bank Notices
+
+For the v1.6.1 offline release, see the included vendor/sources/ folder or
+https://github.com/NixMcRetro/EK-1/tree/v1.6.1/vendor/sources
 
 Original EK-1 application: GPL-3.0-or-later (see LICENSE). Third-party works
 retain their own licences, permissions and disclaimers. No restriction on
