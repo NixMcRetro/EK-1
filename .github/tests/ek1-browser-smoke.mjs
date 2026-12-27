@@ -20,7 +20,7 @@ for (const [name, browserType] of Object.entries({chromium, firefox, webkit})) {
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(url, {waitUntil:'load'});
       await page.waitForFunction(() => !!window.EK1);
-      assert.equal(await page.title(), 'Electronic Keyboard EK-1 v' + version);
+      assert.equal(await page.title(), 'Electronic Keyboard EK-1 - McRetro Music Studio');
       const info = await page.evaluate(() => ({
         version: EK1.version,
         tones: EK1.tones,
