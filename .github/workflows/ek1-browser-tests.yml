@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ek1-check-${{ github.ref }}
+  group: ek1-check-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && inputs.publish_version != '' && '-publish' || '' }}
   cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_version == '' }}
 jobs:
   offline:
@@ -147,6 +147,7 @@ jobs:
           set -euo pipefail
           test "$VERSION" = "$REQUESTED_VERSION"
           test "$VERSION" = "$(node -p "require('./package.json').version")"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           tag="v$VERSION"
           zip="EK-1-$tag-offline.zip"
           sha256sum -c "$zip.sha256"
@@ -161,4 +162,4 @@ jobs:
             test "$status" = 2
           fi
           grep -Fxq "# EK-1 $tag" RELEASE-NOTES.md
-          gh release create "$tag" "$zip" "$zip.sha256" --target "$GITHUB_SHA" --title "EK-1 $tag" --notes-file RELEASE-NOTES.md
+          gh release create "$tag" "$zip" "$zip.sha256" --target "$GITHUB_SHA" --title "EK-1 $tag" --notes-file RELEASE-NOTES.md --latest
