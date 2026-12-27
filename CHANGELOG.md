@@ -2,6 +2,10 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.6.2] - Release Documentation
+
+- Use final version numbers throughout the offline package and release workflow.
+
 ## [1.6.1] - Studio Layout and Credits
 
 - Align the instructions and navigation across the studio.
@@ -44,7 +48,7 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - Move octave shortcuts to [ and ]; keep the on-screen controls and release held computer notes when changing octave.
 - Increase shortcut letter legibility at the key tips and update the guide and mapping regression tests.
 
-## [1.0.2] - Audio recovery, tempo and layout candidate
+## [1.0.2] - Audio recovery, tempo and layout
 
 - Add an explicit Enable Audio gesture for touch devices and blocked or interrupted contexts.
 - Retry audio activation on touch release without changing note pitch, scheduling, or SoundFont processing.
@@ -140,7 +144,7 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - STOP silences held sampled notes; sampled melody muting releases the lead channel immediately.
 - Display the active demo sound engine and add regression coverage.
 
-## [0.9.0] - Offline release candidate
+## [0.9.0] - Offline release
 
 - Refined note holds, rests and melody variation; unsaved-arrangement protection.
 - Cancellable audio export and clearer mobile octave navigation.
@@ -150,20 +154,20 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - Updated offline documentation; removed obsolete server-based setup instructions.
 - Original application licensed under GPL-3.0-or-later, with visible licence and source links.
 
-## [0.8.0] - Project and audio preview
+## [0.8.0] - Project and audio
 
 - Editable `.ek1` projects, labelled song sections, per-part volume and pan.
 - Quarter, eighth and sixteenth-note grids with rests and holds.
 - Faster-than-real-time stereo PCM WAV rendering using the actual loaded SoundFont or classic synthesis.
 - Local stereo MP3 export via pinned lamejs 1.2.1, with upstream source and licence.
 
-## [0.7.0] - Composition preview
+## [0.7.0] - Composition
 
 - Four-part song builder, six styles, four chord patterns and editable 4/8/16-bar songs.
 - Per-part mute, instrument selection, chord and melody editing, MIDI format-1 export.
 - Retains the direct-file SoundFont bridge and ordered MIDI playback fix.
 
-## [0.6.1] - Playback fix preview
+## [0.6.1] - Playback fix
 
 - Ordered MIDI note-off/on queue and per-note sampled voice tracking.
 - Channel volume, expression and pan playback; classic audio node cleanup.
@@ -175,21 +179,21 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - FM shaping controls integrated into the faceplate and visible only when needed.
 - SoundFonts remain loaded when the player chooses another engine; MIDI playback continues to use the bank.
 - Recordings retain their engine and bank metadata, with an explicit approximation warning if a sampled recording's original bank is unavailable.
-- Updated browser regression coverage and downloadable previews.
+- Updated browser regression coverage and downloads.
 
-## [0.5.0] - Verified development baseline
+## [0.5.0] - Verified baseline
 
 ### Added
 - Native six-operator FM engine with eight original voices and independent envelopes.
 - Brightness, attack and release controls with reset and selectable FM mode.
 - In-memory FM recording playback with voice settings; standard approximate MIDI program numbers on export.
-- Offline audio render checks across browser engines, plus updated downloadable previews.
+- Offline audio render checks across browser engines, plus updated downloads.
 
 ### Limitations
 - No DX7 patch compatibility or emulation yet.
 - Imported MIDI and accompaniment use the established engines; FM mode targets live keyboard and recorded performances.
 
-## [0.4.0] - Verified development baseline
+## [0.4.0] - Verified baseline
 
 ### Added
 - Optional user-supplied SF2/SF3 instrument banks through a locally bundled SpessaSynth AudioWorklet.
@@ -202,7 +206,7 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - Built-in demos, rhythm and accompaniment retain the original synthesizer. The MIDI scheduler still does not implement all controllers.
 - No automatic publishing to McRetro.
 
-## [0.3.0] - Verified development baseline
+## [0.3.0] - Verified baseline
 
 ### Added
 - Local Standard MIDI File format 0 and 1 import with multichannel playback, tempo changes, sustain and program approximations.
@@ -217,7 +221,7 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - MIDI playback uses twelve original synthesized sounds, not a full General MIDI SoundFont.
 - Export saves performed notes only. Song editing, hardware MIDI and full controller support are deferred.
 
-## [0.2.0] - Verified development baseline
+## [0.2.0] - Verified baseline
 
 ### Changed
 - Replaced the card-based web application layout with one physical keyboard-inspired faceplate.
@@ -230,7 +234,7 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - Twelve tones, six rhythms, five original sixteen-bar demo songs and in-memory recording.
 - Standalone source repository, with no automatic McRetro website publication.
 
-## [0.1.0] - Initial development baseline
+## [0.1.0] - Initial baseline
 
 ### Added
 - Independent electronic keyboard application with 49 playable keys.
@@ -241,5 +245,4 @@ All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - Cross-browser automated tests.
 
 ### Notes
-- This is a development version and is not yet the `1.0.0` release.
 - EK-1 is now developed independently in its own repository.
