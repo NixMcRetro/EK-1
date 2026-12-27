@@ -232,7 +232,7 @@
     $('displaySub').title = sub;
   }
   function reflectButtons() {
-    const beat=document.querySelector('#mms [title="Play / Stop Backing"]');
+    const beat=document.querySelector('.mms-guide [title="Play / Stop Backing"]');
     if(beat){
       const playing=transport?.type==='midi' && importedMidi===studioSong;
       beat.textContent=playing?'■ Stop beat':'► Play beat';

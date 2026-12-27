@@ -12,7 +12,7 @@ No downloads needed to play online. No installation, accounts, or music theory r
 
 **Pick your birds. Build your beat. Play your tune.**
 
-On the hosted instruments, open **Projects** and choose **Try a Bird Jam** for a separate example. Switch instruments with the keys in the nameplate.
+On the hosted instruments, open **Projects** and choose **Try a Bird Jam** for a fresh beat with 12 randomly selected sounds. Each jam is saved as a separate project. Switch instruments with the keys in the nameplate.
 
 1. **SB-1 Sounds** — Tap a pad to hear it. Pick a library recording and press **Set** to swap it. Choose **Send 12 pads to SU-1** (the count follows your kit). For listening and queues, visit [SoundBorb](https://mcretro.net/chirp/soundborb/).
 2. **SU-1 Beats** — Each pad is now a track. Tap squares on a row and press **Play**. Choose **Send beat to EK-1** when the pattern is ready. On phones, scroll below the matrix for track and timing controls.
