@@ -2,11 +2,11 @@
 
 **A little bit of 1990s keyboard nostalgia, right in your browser.**
 
-The hosted edition and latest published offline download are both v1.4.0.
+The hosted edition and latest published offline download are both v1.5.0.
 
 No downloads needed to play online. No installation, accounts, or music theory required. Just pick a voice and make some noise! 🎶
 
-▶ [**Play on McRetro.net**](https://mcretro.net/projects/ek-1/) | 📦 [**Download v1.4.0**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.4.0)
+▶ [**Play on McRetro.net**](https://mcretro.net/projects/ek-1/) | 📦 [**Download v1.5.0**](https://github.com/NixMcRetro/EK-1/releases/tag/v1.5.0)
 
 ## McRetro Music Studio · MMS-1
 
@@ -37,11 +37,11 @@ The studio needs all three project paths on the same origin. Standalone download
 
 ## 🚀 Play Offline
 
-1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.4.0/EK-1-v1.4.0-offline.zip).
+1. [Download the offline ZIP](https://github.com/NixMcRetro/EK-1/releases/download/v1.5.0/EK-1-v1.5.0-offline.zip).
 2. Extract the whole ZIP.
 3. Double-click `index.html` and play!
 
-Keep all the supporting files together. Your computer keyboard works too. The published v1.4.0 uses **Z** for middle C and **[** / **]** for octave shifts. Earlier v1.0.2 uses B for middle C and comma / period.
+Keep all the supporting files together. Your computer keyboard works too. The published v1.5.0 uses **Z** for middle C and **[** / **]** for octave shifts. Earlier v1.0.2 uses B for middle C and comma / period.
 
 🎧 Main volume starts at 100%. Keep your device or headphone volume low when getting started.
 
