@@ -1,7 +1,7 @@
-# EK-1 v1.6.0
+# EK-1 v1.6.1
 
-**Try a Bird Jam** picks 12 new short recordings and generates a two-bar beat. New jams get a name based on the lead sound and a short identifier. Set **Keep new jams** to choose an optional expiry for future jams. Existing projects keep their settings.
+All three studio instruments now show the next step below the nameplate. The footers share the same layout and links. Find the keyboard credit under **Licences and Credits**. Choose **Play Beat** or **Bird Keys** in the instruction strip when a project is loaded.
 
-The sampler, sequencer and Bird Keys now use the same sound labels. The MMS-1 buttons stay in place when switching instruments. Quick Start and project links share a compact layout.
+New Bird Jam names use a space before the short project ID. The original recording IDs and sounds are unchanged. Older automatic labels can follow reviewed names without replacing your custom track names.
 
-Extract the entire ZIP to play offline. Automatic transfers require the hosted studio on mcretro.net. Keep local samples separately.
+Extract the complete ZIP and open index.html to play offline. Use mcretro.net to move between the three instruments automatically.

@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Electronic Keyboard (Model EK-1) v1.6.0. Original, offline-capable Web Audio instrument. */
+/* Electronic Keyboard (Model EK-1) v1.6.1. Original, offline-capable Web Audio instrument. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const VERSION = '1.6.0';
+  const VERSION = '1.6.1';
   const FIRST = 48, LAST = 96, STEPS_PER_BAR = 16;
   const SHARPS = new Set([1, 3, 6, 8, 10]);
   const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -235,8 +235,8 @@
     const beat=document.querySelector('.mms-guide [title="Play / Stop Backing"]');
     if(beat){
       const playing=transport?.type==='midi' && importedMidi===studioSong;
-      beat.textContent=playing?'■ Stop beat':'► Play beat';
-      beat.setAttribute('aria-label',playing?'Stop beat':'Play beat');
+      beat.textContent=playing?'■ Stop Beat':'► Play Beat';
+      beat.setAttribute('aria-label',playing?'Stop Beat':'Play Beat');
     }
     reflectAudioRecovery();
     reflectTempo(transport);
@@ -1001,7 +1001,7 @@
     toggle.disabled=recording||bankLoading||(!favourites.has(id)&&favourites.size>=64);
     const previous=menu.value;
     const choices=[...favourites.values()].filter(p=>[...toneMenu.options].some(o=>o.value===p.value)&&(!p.value.startsWith('sf-')||p.generation===bankGeneration));
-    menu.replaceChildren(new Option(choices.length?'Choose a favourite…':'No favourites yet',''),...choices.map(p=>new Option(p.label,p.value)));
+    menu.replaceChildren(new Option(choices.length?'Choose a favourite...':'No favourites yet',''),...choices.map(p=>new Option(p.label,p.value)));
     menu.value=choices.some(p=>p.value===previous)?previous:'';
     menu.disabled=recording||bankLoading||!choices.length;
   }
@@ -1045,7 +1045,7 @@
   async function loadBank(file,studio=false){
     if(!file||bankLoading||recording)return;
     if(file.size>EK1SoundFont.MAX_BYTES){bankMessage('SoundFont is '+(file.size/1048576).toFixed(1)+' MiB. Maximum is '+(EK1SoundFont.MAX_BYTES/1048576)+' MiB.');return;}
-    bankLoading=true;reflectButtons();bankMessage('Opening '+file.name+' ('+(file.size/1048576).toFixed(1)+' MiB)… Large banks may take a while.');
+    bankLoading=true;reflectButtons();bankMessage('Opening '+file.name+' ('+(file.size/1048576).toFixed(1)+' MiB)... Large banks may take a while.');
     try{
       if(!await audio())throw Error('Web Audio is unavailable.');
       if(transport)stopTransport(false);stopHeld();
@@ -1252,7 +1252,7 @@
     $('accomp').addEventListener('click', () => {
       autoChord = !autoChord;
       if (!autoChord) {heldChord=null;for(const [token,entry] of held)if(entry.chord)release(token);if(transport?.type==='rhythm'){bank?.stopSongChannel(1);bank?.stopSongChannel(2);} }
-      reflectButtons(); show('AUTO CHORD ' + (autoChord ? 'ON' : 'OFF'), autoChord ? 'PLAY C3–B3 TO CHOOSE A CHORD' : 'NORMAL KEYBOARD');
+      reflectButtons(); show('AUTO CHORD ' + (autoChord ? 'ON' : 'OFF'), autoChord ? 'PLAY C3 TO B3 TO CHOOSE A CHORD' : 'NORMAL KEYBOARD');
     });
     $('chordType').addEventListener('change', () => { if (autoChord && heldChord) heldChord = heldChord.replace(/m$/, '') + ($('chordType').value === 'minor' ? 'm' : ''); });
     $('record').addEventListener('click', toggleRecord);
@@ -1373,7 +1373,7 @@
             if(bank && bankGeneration===studioGeneration){
               if(!backing){
                 $('tone').value='sf-0';selectVoice();
-                status('Bird keyboard ready · hold C4–B4 to play occupied pads.');
+                status('Bird Keyboard ready. Hold C4 to B4 to play occupied pads.');
                 return;
               }
               if(studioSong && importedMidi===studioSong){
@@ -1382,7 +1382,7 @@
                 return;
               }
             }
-            status('Preparing the flock…');
+            status('Preparing the flock...');
             const decoder=new OfflineAudioContext(2,1,44100);
             const {store,pattern:kit}=await StepUpBorb.prepare({pattern,decode:b=>decoder.decodeAudioData(b),localBytes:0});
             const resolve=ref=>ref.source==='soundborb'?store.resolve({source:'local',id:StepUpBorb.key(ref)}):null;
@@ -1403,8 +1403,8 @@
               $('tone').value=lead;selectVoice();
               $('midiLoop').checked=saved?.loop!==false;
               await playMidi();
-              status('Playing backing · choose a lead voice or press Stop.');
-            }else status('Bird keyboard ready · hold C4–B4 to play occupied pads.');
+              status('Playing backing. Choose a lead voice or press Stop.');
+            }else status('Bird Keyboard ready. Hold C4 to B4 to play occupied pads.');
           }catch(e){status(e.message);}finally{busy=false;document.dispatchEvent(new Event('mms-edit'));}
         });
       }
@@ -1413,8 +1413,8 @@
       $('keyTip').hidden=true;
       $('birdTip').hidden=false;
       if(hasBeat)action('Play / Stop Backing',true);
-      action('Bird Keyboard · C4–B4',false);
-      return hasBeat?'Play the backing and jam along, or play the birds yourself.':'Press Bird keys to play the pads on C4–B4.';
+      action('Bird Keyboard (C4 to B4)',false);
+      return hasBeat?'Play the backing and jam along, or play the birds yourself.':'Press Bird Keys to play the pads on C4 to B4.';
     }
   });
 })();
