@@ -425,7 +425,7 @@ footer {
 
 .melody-stack{display:grid;gap:3px}.compose-table td>select+select{display:block;margin-top:3px;font-size:10px;max-width:100%}
 
-/* Release candidate: usable section labels, visible focus and mobile octave navigation. */
+/* Usable section labels, visible focus and mobile octave navigation. */
 .compose-table th:first-child{width:68px}.section-bar{overflow-wrap:anywhere}.compose-table select{max-width:100%}.instrument .mobile-key-nav{color:#f1f1e8;padding:6px 10px}.instrument .mobile-key-nav button{color:#222}.song-builder #cancelExport[hidden]{display:none!important}.song-builder #cancelExport{margin-top:8px}.compose-tools a:focus-visible,footer a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:760px){.compose-table th:first-child{width:54px}.compose-table{min-width:420px}}
 
 

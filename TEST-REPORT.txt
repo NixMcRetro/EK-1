@@ -1,4 +1,4 @@
-EK-1 0.9.0 release candidate verification
+EK-1 0.9.0 verification
 
 PASS: syntax checks for application JavaScript.
 PASS: Chromium, in-memory HTML document with local scripts embedded solely for testing; no web server.
@@ -12,17 +12,17 @@ PASS: GitHub Actions run 45553778163 on commit 966b152c3ad65cf22b0420aacb833deda
 LIMIT: native macOS Safari and physical touch hardware remain untested; the full Casino Night song was not played in real time.
 LICENCE: original EK-1 application GPL-3.0-or-later; no deployment made.
 
-0.9.1 candidate: see current GitHub Actions for new sampled-demo and STOP regression results. Earlier results above refer to 0.9.0.
+0.9.1 tests: see current GitHub Actions for new sampled-demo and STOP regression results. Earlier results above refer to 0.9.0.
 
-0.9.2 candidate: see current GitHub Actions for deterministic groove, backwards-compatible project and playback/export checks.
+0.9.2 tests: see current GitHub Actions for deterministic groove, backwards-compatible project and playback/export checks.
 
 0.9.3: see current CI for output ceiling and Song Builder navigation tests. Digital peak limits do not measure headphone sound pressure levels.
 
-0.9.4 candidate: see current CI for edit history, section duplication, favourites and effect-rendering checks.
+0.9.4 tests: see current CI for edit history, section duplication, favourites and effect-rendering checks.
 
-0.9.5 candidate: new tests cover note rails, collapsed panels, octave mapping and simultaneous MIDI channel highlights.
+0.9.5 tests: new tests cover note rails, collapsed panels, octave mapping and simultaneous MIDI channel highlights.
 
-0.9.6 candidate: see CI for mapping, demo voice and pause/resume checks.
+0.9.6 tests: see CI for mapping, demo voice and pause/resume checks.
 
 0.9.7: see CI for nominal-signal linearity and demo playback regressions. Actual Safari headphone distortion remains unverified.
 
@@ -40,6 +40,6 @@ LICENCE: original EK-1 application GPL-3.0-or-later; no deployment made.
 
 1.0.1 demo-loop revision passed CI (45580702373). Follow-up verifies all five scores fit their loop period, exact scheduled loop origin, and reduced FM RMS for all eight presets. Actual sample callback timing and subjective balance in Safari remain unverified.
 
-1.0.2 candidate: dedicated touch activation, simulated blocked resume and real suspend/resume recovery tests in Chromium and WebKit. Native iOS interruptions, physical touch hardware and subjective sound quality remain unverified. The published v1.0.1 release is frozen.
+1.0.2 tests: dedicated touch activation, simulated blocked resume and real suspend/resume recovery tests in Chromium and WebKit. Native iOS interruptions, physical touch hardware and subjective sound quality remain unverified. The published v1.0.1 release is frozen.
 
 1.0.3 published release: GitHub Actions run 48123678229 passed offline release verification, including browser checks and ZIP verification. Source commit ff33afb870a4e42dfe0dcedbe177ce22b6baa0a7. Physical Apple device validation and visual review remain outstanding. Earlier entries are historical.
