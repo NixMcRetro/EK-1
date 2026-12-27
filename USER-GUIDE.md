@@ -87,6 +87,8 @@ The page always uses a dark background. Secondary panels start collapsed. EK-1 r
 
 On mcretro.net, send your pads from SB-1 to SU-1, add steps and choose **Send Beat to EK-1**. Press **Play Beat** to start the backing. Use a keyboard voice for the melody, or select **Bird Keys** to trigger the pads on C4 to B4.
 
+Use **Tempo** before or during **Play Beat** to change the project speed from 30 to 300 BPM. SU-1 uses the new tempo when you return. SB-1 keeps the tempo when you change pads and plays each recording at its original speed.
+
 For manual file transfer in [StepUp SU-1](https://mcretro.net/projects/su-1/), use EXPORT PERFORMANCE to create a matching MIDI and SoundFont pair from a sample-only pattern. Extract the ZIP, then open the SF2 and MIDI files in EK-1. Select Original instruments in MIDI Options, keep the original tempo, and turn off Loop MIDI to hear one cycle and its natural tails.
 
 ## 🔧 Compatibility and technical notes
