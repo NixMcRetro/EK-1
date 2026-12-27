@@ -2,6 +2,12 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.6.1] - Studio Layout and Credits
+
+- Align the instructions and navigation across the studio.
+- Match the footer links, correct the Nix McRetro credit and use consistent control names.
+- Recognise earlier automatic sound names when loading reviewed recordings.
+
 ## [1.6.0] - Bird Jam and sound names
 
 - Show the pad name on the keyboard display when playing Bird Keys.
