@@ -2,6 +2,12 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.7.0] - Shared Studio Tempo
+
+- Set the tempo before or during backing playback and keep it when you stop or return to SU-1.
+- Start a project at the keyboard and carry the tempo through SB-1 and SU-1.
+- Keep standalone playback and imported MIDI tempo maps independent of the project.
+
 ## [1.6.2] - Release Documentation
 
 - Use final version numbers throughout the offline package and release workflow.
