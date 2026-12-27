@@ -2,6 +2,12 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.5.0] - Studio playback and keyboard layout
+
+- Narrowed the speaker grilles and rearranged controls to keep the keys within reach.
+- Balanced the hosted bird kit and separated backing volume from live playing.
+- Expanded First Flock to 12 sounds and added project deletion and optional expiry.
+
 ## [1.4.0] - Simpler keyboard controls
 
 - Start MIDI or Song Builder playback without scrolling to the keys or moving focus.
