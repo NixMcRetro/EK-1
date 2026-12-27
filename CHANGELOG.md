@@ -2,6 +2,10 @@
 
 All notable EK-1 changes follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.8.1] - Studio Tab Title
+
+- Match the other studio instruments in browser tabs, including offline.
+
 ## [1.8.0] - Flexible Studio Loops
 
 - Play only the active steps of a shortened SU-1 beat.
